@@ -25,20 +25,6 @@
 // or implied, of the University of San Francisco
 
 
-Function.prototype.bind = function() {
-	var _function = this;
-	
-	var args = Array.prototype.slice.call(arguments);
-	var scope = args.shift()
-	return function() {
-		for (var i = 0; i < arguments.length; i++)
-		{
-			args.push(arguments[i]);
-		}
-		return _function.apply(scope, args);
-	}
-}
-
 function EventListener()
 {
 	this.events = [];
@@ -126,51 +112,3 @@ EventListener.prototype.fireEvent = function(kind, event)
 	}
 
 }
-
-
-/*
-function Source()
-{
-	
-}
-
-Source.prototype = new EventListener();
-Source.prototype.constructor = Source;
-Source.prototype.testFire = function()
-{
-	this.fireEvent("test","testcontents");
-	this.fireEvent("test2","test2contents");
-}
-
-
-
-function Client(eventSource)
-{
-		
-	this.first = function(blah)
-	{
-		alert("first:" + blah);
-	}
-	
-	this.second = function(blah)
-	{
-		alert("second:" + blah);
-	}
-	eventSource.addListener("test", this, this.first);
-	eventSource.addListener("test", this, this.first);
-	eventSource.addListener("test", this, this.second);
-	eventSource.removeListener("test", this, this.first);
-	
-							
-}
-							
-							
-function init()
-{
-	var src = new Source;
-	var c = new Client(src);
-	src.testFire();
-}
-							
-*/
-
