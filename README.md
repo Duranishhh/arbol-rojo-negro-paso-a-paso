@@ -46,6 +46,7 @@ Atajos: `→` siguiente · `←` anterior · `Espacio` reproducir/pausar · `Ini
 | Motor de animación y cámara del lienzo | [`viz/animation/`](viz/animation/) |
 | Entrada HTML | [`viz/index.html`](viz/index.html) |
 | Estilos | [`viz/css/visualization.css`](viz/css/visualization.css) |
+| Pruebas automáticas | [`tests/`](tests/) |
 
 ### Cómo funciona la narración
 
@@ -62,6 +63,14 @@ Todos los textos visibles viven en [`viz/ui/idiomas.js`](viz/ui/idiomas.js), con
 ### Validación de propiedades
 
 Al terminar cada operación, `validarPropiedades()` comprueba las invariantes del árbol (raíz negra, sin dos rojos consecutivos, sin dobles negros pendientes y altura negra uniforme). El resultado se muestra como `✓ Propiedades verificadas` o como un aviso en el panel de pasos.
+
+### Pruebas
+
+```bash
+node --test
+```
+
+Se lanzan desde la raíz del proyecto y solo necesitan Node.js (probado con la versión 24), sin instalar nada. Insertan y eliminan miles de valores al azar comprobando las propiedades del árbol y que el dibujo coincide con la estructura, y revisan también el deshacer, el historial, la cámara, el campo numérico y los textos de los dos idiomas.
 
 ### Casos del algoritmo
 
