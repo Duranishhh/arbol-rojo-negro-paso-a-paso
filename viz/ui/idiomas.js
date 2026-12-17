@@ -12,6 +12,8 @@ var Idioma = (function () {
 			// ---- Interfaz ----
 			"ui.idioma": "English",
 			"ui.idiomaTitulo": "Switch to English",
+			"ui.tituloPagina": "Visualización — Árbol rojo-negro",
+			"ui.titulo": "Árbol rojo-negro",
 			"ui.subtitulo": "Visualización paso a paso",
 			"ui.reglasBtn": "Reglas y atajos",
 			"ui.reglasBtnTitulo": "Reglas del árbol rojo-negro y atajos de teclado",
@@ -235,6 +237,8 @@ var Idioma = (function () {
 			// ---- Interface ----
 			"ui.idioma": "Español",
 			"ui.idiomaTitulo": "Cambiar a español",
+			"ui.tituloPagina": "Visualization — Red-black tree",
+			"ui.titulo": "Red-black tree",
 			"ui.subtitulo": "Step-by-step visualization",
 			"ui.reglasBtn": "Rules & shortcuts",
 			"ui.reglasBtnTitulo": "Red-black tree rules and keyboard shortcuts",
