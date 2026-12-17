@@ -675,55 +675,14 @@ body.VisualizationMainPage {
 	text-decoration: underline;
 }
 
-/* ---------- Deslizador de velocidad (jQuery UI, sin imágenes externas) ---------- */
+/* ---------- Deslizador de velocidad ---------- */
 
-.VisualizationMainPage .ui-widget-content {
-	border-color: var(--border-subtle) !important;
-	background: rgba(0, 0, 0, 0.3) !important;
-	color: var(--text-primary) !important;
-}
-
-.VisualizationMainPage .ui-widget-header {
-	border: none !important;
-	background: linear-gradient(90deg, #fb923c 0%, var(--accent) 100%) !important;
-}
-
-.VisualizationMainPage .ui-state-default,
-.VisualizationMainPage .ui-widget-content .ui-state-default {
-	border-color: var(--border-subtle) !important;
-	background: var(--bg-panel-alt) !important;
-	color: var(--text-primary) !important;
-}
-
-.VisualizationMainPage .ui-slider-horizontal {
-	height: 10px !important;
-	width: 100% !important;
-	border-radius: 999px !important;
-	box-sizing: border-box;
-	touch-action: none;
-}
-
-.VisualizationMainPage .ui-slider .ui-slider-handle {
-	width: 18px !important;
-	height: 18px !important;
-	top: 50% !important;
-	margin-top: -9px !important;
-	margin-left: -9px !important;
-	border-radius: 50% !important;
-	background: #fff !important;
-	border: 2px solid var(--accent) !important;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
-	cursor: grab !important;
-}
-
-.VisualizationMainPage .ui-slider .ui-slider-handle:active {
-	cursor: grabbing !important;
-}
-
-.VisualizationMainPage .ui-icon {
-	background-image: none !important;
-	width: 0 !important;
-	height: 0 !important;
+.VisualizationMainPage input[type="range"] {
+	display: block;
+	width: 100%;
+	margin: 0;
+	accent-color: var(--accent);
+	cursor: pointer;
 }
 
 /* ---------- Pantallas pequeñas ---------- */

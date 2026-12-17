@@ -9,7 +9,7 @@ El resto conserva la licencia de sus autores originales, tal y como se detalla a
 
 ---
 
-## 1. Data Structure Visualizations — David Galles (University of San Francisco)
+## Data Structure Visualizations — David Galles (University of San Francisco)
 
 **Ficheros afectados:** todo `viz/animation/`, `viz/algorithm/Algorithm.js` y la
 estructura base de `viz/algorithm/RedBlack.js`.
@@ -46,19 +46,3 @@ The views and conclusions contained in the software and documentation are those 
 authors and should not be interpreted as representing official policies, either expressed
 or implied, of the University of San Francisco
 ```
-
----
-
-## 2. jQuery 1.5.2
-
-**Fichero:** `viz/vendor/jquery.min.js`
-
-Copyright 2011, John Resig. Incluye Sizzle.js, Copyright 2011 The Dojo Foundation.
-Con licencia dual MIT o GPL versión 2 — <https://jquery.org/license>.
-
-## 3. jQuery UI 1.8.11
-
-**Ficheros:** `viz/vendor/jquery-ui.min.js`, `viz/css/jquery-ui.css`
-
-Copyright 2011, AUTHORS.txt (<https://jqueryui.com/about>).
-Con licencia dual MIT o GPL versión 2 — <https://jquery.org/license>.

@@ -336,6 +336,10 @@
 			if (evento.key === " " && navegaConTab && foco !== document.body && foco !== algoritmo.valueField) {
 				return;
 			}
+			// Las flechas mueven el deslizador de velocidad si está enfocado.
+			if (foco && foco.type === "range" && evento.key !== " " && evento.key !== "Escape") {
+				return;
+			}
 			switch (evento.key) {
 				case "ArrowRight": gestor.step(); break;
 				case "ArrowLeft": gestor.stepBack(); break;

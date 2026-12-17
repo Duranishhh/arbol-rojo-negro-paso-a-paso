@@ -74,10 +74,9 @@ Más contexto sobre el sistema de visualizaciones original: [source / tutorial U
 
 ## Licencia
 
-Este proyecto es una obra derivada y combina varias licencias:
+Este proyecto es una obra derivada y combina dos licencias:
 
 - Las **aportaciones de este repositorio** (rediseño de la interfaz, narración paso a paso, cámara del lienzo, validador de propiedades y correcciones del algoritmo) se publican bajo licencia MIT — ver [`LICENSE`](LICENSE).
 - El **motor de animación original** de David Galles (Copyright 2011, University of San Francisco) se distribuye bajo licencia FreeBSD / BSD de 2 cláusulas. Cada fichero afectado conserva su cabecera de licencia original.
-- **jQuery** y **jQuery UI** mantienen su licencia dual MIT / GPLv2.
 
 El detalle completo, con los textos de licencia y los ficheros que cubre cada una, está en [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).

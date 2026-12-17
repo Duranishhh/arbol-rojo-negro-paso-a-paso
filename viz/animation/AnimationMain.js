@@ -27,7 +27,6 @@
 // Global timer used for doing animation callbacks.
 //  TODO:  Make this an instance variable of Animation Manager.
 var timer;
-var swapped = false;
 
 // Sistema de coordenadas "de mundo" en el que el algoritmo coloca los nodos.
 // El lienzo real se adapta al hueco disponible y la cámara del ObjectManager
@@ -87,56 +86,35 @@ function traducirControlesAnimacion()
 }
 
 
-function reorderSibling(node1, node2) 
+var ANIMATION_SPEED_DEFAULT = 75;
+
+
+// Velocidad elegida en la última visita. Sin almacenamiento disponible (por
+// ejemplo, con las cookies bloqueadas) simplemente no se recuerda.
+function leerVelocidad()
 {
-    node1.parentNode.replaceChild(node1, node2);
-    node1.parentNode.insertBefore(node2, node1); 
-}
-
-
-function swapControlDiv()
-{
-    swapped = !swapped;
-    if (swapped) {
-	reorderSibling(document.getElementById('canvas'), document.getElementById('generalAnimationControlSection'));
-        setCookie("VisualizationControlSwapped", "true", 30);
-
-    } else {
-	reorderSibling(document.getElementById('generalAnimationControlSection'), document.getElementById('canvas'));
-        setCookie("VisualizationControlSwapped", "false", 30);
-
-    }
-}
-
-
-// Utility funciton to read a cookie
-function getCookie(cookieName)
-{
-	var i, x, y;
-	var cookies=document.cookie.split(";");
-	for (i=0; i < cookies.length; i++)
+	try
 	{
-		x=cookies[i].substr(0,cookies[i].indexOf("="));
-		y=cookies[i].substr(cookies[i].indexOf("=")+1);
-		x=x.replace(/^\s+|\s+$/g,"");
-		if (x==cookieName)
-		{
-			return unescape(y);
-		}
+		var guardada = parseInt(localStorage.getItem("rbVelocidad"), 10);
+		return guardada >= 0 && guardada <= 100 ? guardada : ANIMATION_SPEED_DEFAULT;
+	}
+	catch (e)
+	{
+		return ANIMATION_SPEED_DEFAULT;
 	}
 }
 
-// Utility funciton to write a cookie
-function setCookie(cookieName,value,expireDays)
+
+function guardarVelocidad(velocidad)
 {
-	var exdate=new Date();
-	exdate.setDate(exdate.getDate() + expireDays);
-	var cookieValue=escape(value) + ((expireDays==null) ? "" : "; expires="+exdate.toUTCString());
-	document.cookie=cookieName + "=" + value;
+	try
+	{
+		localStorage.setItem("rbVelocidad", String(velocidad));
+	}
+	catch (e)
+	{
+	}
 }
-
-
-var ANIMATION_SPEED_DEFAULT = 75;
 
 
 // TODO:  Move these out of global space into animation manager?
@@ -376,39 +354,30 @@ function initCanvas()
 
 	var txtNode = document.createElement("label");
 	txtNode.className = "campo-etiqueta";
+	txtNode.htmlFor = "velocidad";
 	etiquetaVelocidad = txtNode;
 
-	var element = document.createElement("div"); // el deslizador
+	var deslizador = document.createElement("input");
+	deslizador.type = "range";
+	deslizador.id = "velocidad";
+	deslizador.min = 0;
+	deslizador.max = 100;
+	deslizador.value = leerVelocidad();
+	deslizador.oninput = function()
+	{
+		animationManager.SetSpeed(Number(deslizador.value));
+		guardarVelocidad(deslizador.value);
+	};
+	// Tras moverlo con el ratón o el dedo suelta el foco, para que las flechas
+	// vuelvan a avanzar y retroceder pasos.
+	deslizador.onpointerup = function() { deslizador.blur(); };
 
 	sliderGroup.appendChild(txtNode);
-	sliderGroup.appendChild(element);
+	sliderGroup.appendChild(deslizador);
 
 	controlBar.appendChild(sliderGroup);
 
-	var speed = getCookie("VisualizationSpeed");
-	if (speed == null || speed == "")
-	{
-		speed = ANIMATION_SPEED_DEFAULT;
-	}
-	else
-	{
-		speed = parseInt(speed);
-	}
-	
-	$(element).slider({
-					  animate: true,
-					  value: speed,
-					  change: function(e, ui)
-					  {
-						setCookie("VisualizationSpeed", String(ui.value), 30);
-					  },
-					  slide : function(e, ui){
-					  animationManager.SetSpeed(ui.value); 
-					  }
-
-					  }); 
-	
-	animationManager.SetSpeed(speed);
+	animationManager.SetSpeed(Number(deslizador.value));
 
 	traducirControlesAnimacion();
 
