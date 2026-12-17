@@ -319,6 +319,23 @@ RedBlack.prototype.reset = function () {
 	this.nextIndex = 1;
 	this.treeRoot = null;
 	this.faseActual = "";
+	this.salidaRecorrido = null;
+}
+
+
+// Arranque común de toda operación. Los números que imprimió el último
+// recorrido se quedan en el lienzo para poder leerlos, y se borran aquí, cuando
+// empieza la operación siguiente.
+RedBlack.prototype.empezar = function (fase) {
+	this.commands = [];
+	this.faseActual = fase;
+	if (this.salidaRecorrido) {
+		for (var i = this.salidaRecorrido.desde; i < this.salidaRecorrido.hasta; i++) {
+			this.cmd("Delete", i);
+		}
+		this.nextIndex = this.salidaRecorrido.desde;   // Reutilizamos identificadores.
+		this.salidaRecorrido = null;
+	}
 }
 
 
@@ -403,8 +420,7 @@ RedBlack.prototype.borrarTodosLosNodos = function () {
 
 
 RedBlack.prototype.clearTree = function (ignorado) {
-	this.commands = [];
-	this.faseActual = FASE_LIMPIAR;
+	this.empezar(FASE_LIMPIAR);
 	if (this.treeRoot == null) {
 		this.paso("", "lim.yaVacio");
 		return this.commands;
@@ -416,8 +432,7 @@ RedBlack.prototype.clearTree = function (ignorado) {
 
 
 RedBlack.prototype.demoElements = function (ignorado) {
-	this.commands = [];
-	this.faseActual = FASE_DEMO;
+	this.empezar(FASE_DEMO);
 
 	if (this.treeRoot != null) {
 		this.borrarTodosLosNodos();
@@ -427,7 +442,7 @@ RedBlack.prototype.demoElements = function (ignorado) {
 		this.paso("", "demo.inicio");
 	}
 
-	// insertElement() reinicia this.commands y devuelve su propio bloque, así
+	// insertElement() vacía this.commands y devuelve su propio bloque, así
 	// que hay que ir acumulando (y todos los elementos deben ser cadenas: el
 	// motor de animación hace split("<;>") sobre cada uno).
 	var acumulado = this.commands;
@@ -446,8 +461,7 @@ RedBlack.prototype.demoElements = function (ignorado) {
 /////////////////////////////////////////////////////////////////////////////////
 
 RedBlack.prototype.printTree = function (unused) {
-	this.commands = [];
-	this.faseActual = FASE_IMPRIMIR;
+	this.empezar(FASE_IMPRIMIR);
 
 	if (this.treeRoot == null) {
 		this.paso("", "rec.vacio");
@@ -482,10 +496,7 @@ RedBlack.prototype.printTree = function (unused) {
 
 	this.cmd("Delete", this.highlightID);
 	this.paso("", "rec.fin", [], "ok");
-	for (var i = firstLabel; i < this.nextIndex; i++) {
-		this.cmd("Delete", i);
-	}
-	this.nextIndex = this.highlightID;   // Reutilizamos identificadores. No es imprescindible.
+	this.salidaRecorrido = { desde: firstLabel, hasta: this.nextIndex };
 	return this.commands;
 }
 
@@ -526,8 +537,7 @@ RedBlack.prototype.printTreeRec = function (tree) {
 /////////////////////////////////////////////////////////////////////////////////
 
 RedBlack.prototype.findElement = function (findValue) {
-	this.commands = [];
-	this.faseActual = FASE_BUSCAR;
+	this.empezar(FASE_BUSCAR);
 	this.highlightID = this.nextIndex++;
 	this.doFind(this.treeRoot, findValue);
 	return this.commands;
@@ -641,8 +651,7 @@ RedBlack.prototype.attachNullLeaves = function (node) {
 /////////////////////////////////////////////////////////////////////////////////
 
 RedBlack.prototype.insertElement = function (insertedValue) {
-	this.commands = new Array();
-	this.faseActual = FASE_INSERTAR;
+	this.empezar(FASE_INSERTAR);
 	this.highlightID = this.nextIndex++;
 	var treeNodeID;
 
@@ -967,8 +976,7 @@ RedBlack.prototype.resetHeight = function (tree) {
 /////////////////////////////////////////////////////////////////////////////////
 
 RedBlack.prototype.deleteElement = function (deletedValue) {
-	this.commands = new Array();
-	this.faseActual = FASE_ELIMINAR;
+	this.empezar(FASE_ELIMINAR);
 	this.highlightID = this.nextIndex++;
 
 	if (this.treeRoot == null) {
