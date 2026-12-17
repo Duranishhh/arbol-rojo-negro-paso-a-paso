@@ -381,6 +381,11 @@ function ObjectManager()
 	
 	
 	
+	this.getLayer = function(objectID)
+	{
+		return this.Nodes[objectID] != null ? this.Nodes[objectID].layer : 0;
+	}
+	
 	this.setLayer = function(objectID, layer)
 	{
 		if (this.Nodes[objectID] != null && this.Nodes[objectID] != undefined)

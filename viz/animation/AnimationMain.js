@@ -882,8 +882,9 @@ function AnimationManager(objectManager)
 			}
 			else if (nextCommand[0].toUpperCase() == "SETLAYER")
 			{
+				var oldLayer = this.animatedObjects.getLayer(parseInt(nextCommand[1]));
 				this.animatedObjects.setLayer(parseInt(nextCommand[1]), parseInt(nextCommand[2]));
-				//TODO: Add undo information here
+				undoBlock.push(new UndoSetLayer(parseInt(nextCommand[1]), oldLayer));
 			}
 			
 			

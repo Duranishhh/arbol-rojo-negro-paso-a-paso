@@ -216,6 +216,24 @@ UndoSetNull.prototype.undoInitialStep = function(world)
 }
 
 ////////////////////////////////////////////////////////////
+// UndoSetLayer
+////////////////////////////////////////////////////////////
+
+function UndoSetLayer(id, layer)
+{
+	this.objectID = id;
+	this.layer = layer;
+}
+
+UndoSetLayer.prototype = new UndoBlock();
+UndoSetLayer.prototype.constructor = UndoSetLayer;
+
+UndoSetLayer.prototype.undoInitialStep = function(world) 
+{
+	world.setLayer(this.objectID, this.layer);
+}
+
+////////////////////////////////////////////////////////////
 // UndoSetForegroundColor
 ////////////////////////////////////////////////////////////
 
