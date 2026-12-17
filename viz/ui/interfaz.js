@@ -318,14 +318,22 @@
 	}
 
 	function configurarTeclado() {
+		var navegaConTab = false;
+		document.addEventListener("pointerdown", function () { navegaConTab = false; });
 		document.addEventListener("keydown", function (evento) {
-			// El campo de valor se queda con el foco para poder encadenar
-			// inserciones, así que los atajos solo se desactivan mientras haya
-			// algo escrito en él.
+			// Con el foco en el campo de valor los atajos siguen activos, salvo
+			// que haya algo escrito en él.
 			var foco = document.activeElement;
-			var enCampoTexto = foco && foco.tagName === "INPUT" && foco.getAttribute("type") !== "button";
-			var escribiendo = enCampoTexto && foco.value !== "";
+			var escribiendo = foco === algoritmo.valueField && foco.value !== "";
 			if (escribiendo || evento.ctrlKey || evento.altKey || evento.metaKey) {
+				return;
+			}
+			if (evento.key === "Tab") {
+				navegaConTab = true;
+			}
+			// Quien llega a un botón con el tabulador espera que Espacio lo pulse;
+			// tras un clic de ratón, en cambio, Espacio sigue siendo reproducir.
+			if (evento.key === " " && navegaConTab && foco !== document.body && foco !== algoritmo.valueField) {
 				return;
 			}
 			switch (evento.key) {
