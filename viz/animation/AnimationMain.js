@@ -363,11 +363,11 @@ function initCanvas()
 
 	skipBackButton = createButton("⏮", animationManager.skipBack.bind(animationManager),
 		"", "boton-icono");
-	stepBackButton = createButton("", animationManager.stepBack.bind(animationManager), "");
 	playPauseBackButton = createButton("", doPlayPause, "", "boton-reproducir");
-	stepForwardButton = createButton("", animationManager.step.bind(animationManager), "");
 	skipForwardButton = createButton("⏭", animationManager.skipForward.bind(animationManager),
 		"", "boton-icono");
+	stepBackButton = createButton("", animationManager.stepBack.bind(animationManager), "");
+	stepForwardButton = createButton("", animationManager.step.bind(animationManager), "");
 
 	controlBar.appendChild(buttonGroup);
 
