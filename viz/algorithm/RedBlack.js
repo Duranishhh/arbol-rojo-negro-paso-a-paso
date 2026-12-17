@@ -135,7 +135,7 @@ RedBlack.prototype.init = function (am, w, h) {
 RedBlack.NUMERIC_INPUT_MAX_LEN = 16;
 
 RedBlack.parseNumericInput = function (raw) {
-	var s = String(raw).trim();
+	var s = String(raw).trim().replace(",", ".");
 	if (s === "" || s === "-" || s === "." || s === "-.") {
 		return null;
 	}

@@ -237,32 +237,11 @@ function controlKey(keyASCII)
 	keyASCII == 39 || keyASCII == 40 || keyASCII == 46;
 }
 
-function numericInputHasRoom(field, maxsize)
+// ¿Puede este texto llegar a ser un número? Acepta estados intermedios como
+// "-" o "3.", y tanto punto como coma decimal.
+function esNumeroParcial(texto)
 {
-	if (maxsize === undefined)
-	{
-		return true;
-	}
-	return field.value.length < maxsize;
-}
-
-function numericCaretAtStart(field)
-{
-	if (typeof field.selectionStart === "number")
-	{
-		return field.selectionStart === 0;
-	}
-	return field.value.length === 0;
-}
-
-function isMinusKey(keyASCII)
-{
-	return keyASCII === 109 || keyASCII === 189 || keyASCII === 173 || keyASCII === 45;
-}
-
-function isDecimalKey(keyASCII)
-{
-	return keyASCII === 190 || keyASCII === 110;
+	return /^-?\d*([.,]\d*)?$/.test(texto);
 }
 
 
@@ -273,48 +252,29 @@ Algorithm.prototype.returnSubmitFloat = function(field, funct, maxsize)
 	{
 		field.size = maxsize;
 	}
+	// Se filtra el texto que se va a escribir, no la tecla pulsada: así vale
+	// igual para la fila de números, el teclado numérico y el portapapeles, y
+	// los atajos del navegador (F5, Ctrl+V, Ctrl+A...) quedan libres.
+	field.addEventListener("beforeinput", function(event)
+	{
+		if (event.data == null)
+		{
+			return;   // borrar, deshacer...
+		}
+		var nuevo = event.inputType === "insertFromPaste" ? event.data.trim() : event.data;
+		var resultado = field.value.slice(0, field.selectionStart) + nuevo + field.value.slice(field.selectionEnd);
+		if (!esNumeroParcial(resultado) || (maxsize != undefined && resultado.length > maxsize))
+		{
+			event.preventDefault();
+		}
+	});
+
 	return function(event)
 	{
-		var keyASCII = 0;
-		if(window.event) // IE
-		{
-			keyASCII = event.keyCode
-		}
-		else if (event.which) // Netscape/Firefox/Opera
-		{
-			keyASCII = event.which
-		} 
-		// Submit on return
-		if (keyASCII == 13)
+		if (event.key === "Enter")
 		{
 			funct();
 		}
-		// Control keys (arrows, del, etc) are always OK
-		else if (controlKey(keyASCII))
-		{
-			return;
-		}
-		else if (isMinusKey(keyASCII))
-		{
-			if (field.value.indexOf("-") < 0 && numericCaretAtStart(field) && numericInputHasRoom(field, maxsize))
-			{
-				return;
-			}
-			return false;
-		}
-		else if (keyASCII >= 48 && keyASCII <= 57 && numericInputHasRoom(field, maxsize))
-		{
-			return;
-		}
-		else if (isDecimalKey(keyASCII) && field.value.indexOf(".") == -1 && numericInputHasRoom(field, maxsize))
-		{
-			return;
-		}
-		else 		
-		{
-			return false;
-		}
-		
 	}
 }
 
