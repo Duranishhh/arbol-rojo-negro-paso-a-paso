@@ -1,6 +1,6 @@
 # Árbol rojo-negro, paso a paso
 
-**[▶ Demo en vivo](https://red-black-tree-step-by-step.netlify.app/)**
+**[▶ Demo en vivo](https://duranishhh.github.io/arbol-rojo-negro-paso-a-paso/)**
 
 Visualización interactiva y **paso a paso** de un árbol rojo-negro (insertar, buscar, eliminar y recorrido en orden), pensada para explicarlo en clase.
 
@@ -8,7 +8,7 @@ Es un *fork* mejorado de las [Data Structure Visualizations de David Galles (USF
 
 ## Cómo ejecutarlo
 
-**En línea** — entra en **[red-black-tree-step-by-step.netlify.app](https://red-black-tree-step-by-step.netlify.app/)** (se actualiza automáticamente con cada push a `main`).
+**En línea** — entra en **[duranishhh.github.io/arbol-rojo-negro-paso-a-paso](https://duranishhh.github.io/arbol-rojo-negro-paso-a-paso/)**. GitHub Pages la actualiza con cada push a `main`, siempre que pasen las pruebas.
 
 **Local** — todo el código está en la carpeta [`viz/`](viz/).
 
@@ -47,6 +47,7 @@ Atajos: `→` siguiente · `←` anterior · `Espacio` reproducir/pausar · `Ini
 | Entrada HTML | [`viz/index.html`](viz/index.html) |
 | Estilos | [`viz/css/visualization.css`](viz/css/visualization.css) |
 | Pruebas automáticas | [`tests/`](tests/) |
+| Publicación en GitHub Pages | [`.github/workflows/publicar.yml`](.github/workflows/publicar.yml) |
 
 ### Cómo funciona la narración
 
