@@ -77,7 +77,9 @@ function ObjectManager()
 	this.viewInicializada = false;
 	this.margenMundo = 45;
 	this.escalaMin = 0.28;
-	this.escalaMax = 1.6;
+	this.escalaMax = 1.6;      // tope del encuadre automático (árboles pequeños)
+	this.escalaMaxZoom = 4;    // tope al ampliar a mano
+	this.temporizadorCamara = null;
 
 	this.limitesMundo = function()
 	{
@@ -117,6 +119,7 @@ function ObjectManager()
 		};
 	}
 
+	// Acerca la cámara a su objetivo. Devuelve true cuando ya ha llegado.
 	this.actualizarCamara = function()
 	{
 		var anchoVista = this.width;
@@ -132,28 +135,33 @@ function ObjectManager()
 			var altoMundo = Math.max(lim.maxY - lim.minY, 1);
 			if (this.autoFit)
 			{
-				objetivoEscala = Math.min(anchoVista / anchoMundo, altoVista / altoMundo);
+				// El tope se aplica antes del zoom manual: si no, en un árbol
+				// pequeño los botones + y − no tendrían efecto.
+				objetivoEscala = Math.min(anchoVista / anchoMundo, altoVista / altoMundo, this.escalaMax) * this.userZoom;
 			}
-			objetivoEscala = objetivoEscala * (this.autoFit ? this.userZoom : 1);
-			objetivoEscala = Math.max(this.escalaMin, Math.min(this.escalaMax, objetivoEscala));
+			objetivoEscala = Math.max(this.escalaMin, Math.min(this.escalaMaxZoom, objetivoEscala));
 			objetivoX = anchoVista / 2 - ((lim.minX + lim.maxX) / 2) * objetivoEscala;
 			objetivoY = altoVista / 2 - ((lim.minY + lim.maxY) / 2) * objetivoEscala;
 		}
 
-		if (!this.viewInicializada || this.runFast)
+		var llega = Math.abs(objetivoEscala - this.viewScale) < 0.002 &&
+			Math.abs(objetivoX - this.viewX) < 0.5 &&
+			Math.abs(objetivoY - this.viewY) < 0.5;
+
+		if (!this.viewInicializada || this.runFast || llega)
 		{
 			this.viewScale = objetivoEscala;
 			this.viewX = objetivoX;
 			this.viewY = objetivoY;
 			this.viewInicializada = true;
+			return true;
 		}
-		else
-		{
-			var k = 0.16;
-			this.viewScale += (objetivoEscala - this.viewScale) * k;
-			this.viewX += (objetivoX - this.viewX) * k;
-			this.viewY += (objetivoY - this.viewY) * k;
-		}
+
+		var k = 0.16;
+		this.viewScale += (objetivoEscala - this.viewScale) * k;
+		this.viewX += (objetivoX - this.viewX) * k;
+		this.viewY += (objetivoY - this.viewY) * k;
+		return false;
 	}
 
 	this.draw = function()
@@ -166,7 +174,15 @@ function ObjectManager()
 		this.ctx.setTransform(1, 0, 0, 1, 0, 0);
 		this.ctx.clearRect(0, 0, lienzo.width, lienzo.height); // clear canvas
 
-		this.actualizarCamara();
+		// El temporizador de la animación se para al terminar cada operación. Si
+		// la cámara aún no ha llegado, se sigue redibujando por su cuenta; si la
+		// animación está en marcha, su próximo draw() cancela este.
+		clearTimeout(this.temporizadorCamara);
+		if (!this.actualizarCamara())
+		{
+			var self = this;
+			this.temporizadorCamara = setTimeout(function () { self.draw(); }, 30);
+		}
 		var s = this.viewScale * this.dpr;
 		this.ctx.setTransform(s, 0, 0, s, this.viewX * this.dpr, this.viewY * this.dpr);
 
