@@ -20,8 +20,6 @@
 	var algoritmo = null;
 	var gestor = null;
 
-	// Pasos ya mostrados en la operación en curso, indexados por número de paso.
-	var historial = [];
 	var pasoActual = 0;
 	var totalPasos = 0;
 	// Última narración recibida, guardada como claves para poder repintarla al
@@ -89,6 +87,11 @@
 	function pintarNarracion() {
 		var n = narracionActual;
 		if (n === null) {
+			el.fase.textContent = t("ui.listo");
+			el.fase.className = "chip chip--fase";
+			el.caso.hidden = true;
+			el.estado.hidden = true;
+			el.texto.innerHTML = t("ui.bienvenida");
 			return;
 		}
 
@@ -120,19 +123,8 @@
 		}
 	}
 
-	function registrarEnHistorial(n) {
-		// Al retroceder, el paso actual baja: todo lo que quede por delante deja
-		// de ser válido.
-		historial = historial.filter(function (entrada) {
-			return entrada.paso < pasoActual;
-		});
-		historial.push({ paso: pasoActual, fase: n.fase, caso: n.caso, clave: n.clave, args: n.args });
-		if (!el.historialLista.hidden) {
-			pintarHistorial();
-		}
-	}
-
 	function pintarHistorial() {
+		var historial = gestor.narraciones().map(parsearNarracion);
 		el.historialLista.innerHTML = "";
 		if (historial.length === 0) {
 			var vacio = document.createElement("li");
@@ -157,14 +149,11 @@
 		el.historialLista.scrollTop = el.historialLista.scrollHeight;
 	}
 
+	// Una narración vacía significa que se ha deshecho todo: no queda ninguna
+	// operación que explicar y se vuelve al mensaje de bienvenida.
 	function alNarrar(bruto) {
-		var n = parsearNarracion(bruto);
-		if (n === null || !n.clave) {
-			return;
-		}
-		narracionActual = n;
+		narracionActual = parsearNarracion(bruto);
 		pintarNarracion();
-		registrarEnHistorial(n);
 	}
 
 	/////////////////////////////////////////////////////////////////////////
@@ -175,6 +164,9 @@
 		pasoActual = actual;
 		totalPasos = total;
 		pintarContador();
+		if (!el.historialLista.hidden) {
+			pintarHistorial();
+		}
 	}
 
 	function pintarContador() {
@@ -235,12 +227,7 @@
 		traducirControlesAnimacion();
 		pintarContador();
 		pintarEstadoAnimacion();
-		if (narracionActual === null) {
-			el.texto.innerHTML = t("ui.bienvenida");
-		}
-		else {
-			pintarNarracion();
-		}
+		pintarNarracion();
 		if (!el.historialLista.hidden) {
 			pintarHistorial();
 		}

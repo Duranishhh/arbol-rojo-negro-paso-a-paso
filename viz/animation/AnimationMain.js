@@ -520,6 +520,16 @@ function AnimationManager(objectManager)
 		return total;
 	}
 
+	// Narraciones emitidas hasta el paso actual. Se leen de los propios comandos,
+	// así que valen igual avanzando, retrocediendo o saltando al final.
+	this.narraciones = function()
+	{
+		var prefijo = ["SetText", this.animatedObjects.narrationNodeID, ""].join("<;>");
+		return (this.AnimationSteps || []).slice(0, this.currentAnimation)
+			.filter(function(comando) { return comando.indexOf(prefijo) === 0; })
+			.map(function(comando) { return comando.slice(prefijo.length); });
+	}
+
 	this.reportarProgreso = function()
 	{
 		if (typeof onProgresoAnimacion !== "function" || this.animatedObjects.runFast)
@@ -571,11 +581,6 @@ function AnimationManager(objectManager)
 	{
 		this.awaitingStep = false;
 		this.currentBlock = [];
-		// Se informa del progreso ANTES de procesar el bloque: así la narración
-		// que se emita dentro queda etiquetada con el número de paso correcto
-		// (el historial del panel se apoya en eso para saber qué descartar al
-		// retroceder).
-		this.reportarProgreso();
 		var undoBlock = []
 		if (this.currentAnimation == this.AnimationSteps.length )
 		{
@@ -1228,6 +1233,9 @@ function AnimationManager(objectManager)
 			this.currentlyAnimating = false;
 			this.undoAnimationStepIndices = this.undoAnimationStepIndicesStack.pop();
 			this.AnimationSteps = this.previousAnimationSteps.pop();
+			// Estamos al final de la operación anterior, no al principio.
+			this.currentAnimation = this.AnimationSteps != null ? this.AnimationSteps.length : 0;
+			this.reportarProgreso();
 			this.fireEvent("AnimationEnded","NoData");
 			this.fireEvent("AnimationUndo","NoData");
 			this.currentBlock = [];
