@@ -706,23 +706,105 @@ body.VisualizationMainPage {
 	.VisualizationMainPage #container {
 		height: auto;
 		min-height: 100dvh;
+		gap: 8px;
+		padding: 8px 10px 10px;
 	}
 
+	.VisualizationMainPage #header {
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 8px;
+		padding: 7px 10px;
+		white-space: nowrap;
+	}
+
+	.VisualizationMainPage #header h1 {
+		font-size: 1rem;
+	}
+
+	.VisualizationMainPage .header-tagline {
+		display: none;
+	}
+
+	.VisualizationMainPage .header-acciones {
+		gap: 6px;
+	}
+
+	.VisualizationMainPage .header-acciones .boton-fantasma {
+		min-width: 0;
+		padding: 4px 8px;
+	}
+
+	/* Una sola columna, en el orden en que se usa: operación, árbol, botones de
+	   avance y explicación. Las dos columnas se disuelven para poder ordenar
+	   sus paneles entre sí. El árbol ocupa el alto que dejan libre los demás,
+	   de modo que todo se vea a la vez. */
 	.VisualizationMainPage .workspace {
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		height: auto;
 	}
 
-	.VisualizationMainPage .controls-column {
-		overflow: visible;
+	.VisualizationMainPage .controls-column,
+	.VisualizationMainPage .canvas-column {
+		display: contents;
 	}
+
+	.VisualizationMainPage #algoControlSection { order: 1; }
+	.VisualizationMainPage .canvas-shell { order: 2; }
+	.VisualizationMainPage #generalAnimationControlSection { order: 3; }
+	.VisualizationMainPage .panel-pasos { order: 4; }
+	.VisualizationMainPage .leyenda { order: 5; }
 
 	.VisualizationMainPage .canvas-shell {
-		height: 58vh;
+		flex: none;
+		height: max(240px, calc(100svh - 550px));
+	}
+
+	.VisualizationMainPage #algoControlSection .panel-title,
+	.VisualizationMainPage #generalAnimationControlSection .panel-title {
+		display: none;
+	}
+
+	.VisualizationMainPage .panel-inner {
+		padding: 8px 10px;
+	}
+
+	.VisualizationMainPage #algoControlSection .panel-inner {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 6px;
+	}
+
+	/* Con menos de 16 px, Safari en iPhone amplía la página al enfocar el campo. */
+	.VisualizationMainPage input[type="text"] {
+		padding: 7px 11px;
+		font-size: 16px;
+	}
+
+	.VisualizationMainPage .reproduccion-velocidad {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: 8px;
+	}
+
+	.VisualizationMainPage .campo-etiqueta {
+		margin-bottom: 0;
+	}
+
+	.VisualizationMainPage .panel-pasos {
+		padding: 10px 12px;
 	}
 
 	.VisualizationMainPage .pasos-progreso {
 		width: 100%;
 		margin-left: 0;
+	}
+
+	.VisualizationMainPage .barra {
+		flex: 1;
+		width: auto;
 	}
 }
 
