@@ -60,15 +60,7 @@ AnimatedObject.prototype.setForegroundColor = function(newColor)
 	this.foregroundColor = newColor;
 }
 
-AnimatedObject.prototype.setNull = function()
-{
-	
-}
 
-AnimatedObject.prototype.getNull = function()
-{
-	return false;
-}
 
 AnimatedObject.prototype.setAlpha = function(newAlpha)
 {

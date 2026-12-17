@@ -141,45 +141,6 @@ UndoSetWidth.prototype.undoInitialStep = function(world)
 
 
 ////////////////////////////////////////////////////////////
-// UndoSetNumElements
-////////////////////////////////////////////////////////////
-function UndoSetNumElements(obj, newNumElems)
-{
-	this.objectID = obj.objectID;
-	this.sizeBeforeChange = obj.getNumElements();
-	this.sizeAfterChange = newNumElems;
-	if (this.sizeBeforeChange > this.sizeAfterChange)
-	{
-		this.labels = new Array(this.sizeBeforeChange - this.sizeAfterChange);
-		this.colors = new Array(this.sizeBeforeChange - this.sizeAfterChange);
-		for (var i = 0; i < this.sizeBeforeChange - this.sizeAfterChange; i++)
-		{
-			this.labels[i] = obj.getText(i+this.sizeAfterChange);
-			this.colors[i] = obj.getTextColor(i+this.sizeAfterChange);
-		}
-		
-	}	
-}
-
-UndoSetNumElements.prototype = new UndoBlock();
-UndoSetNumElements.prototype.constructor = UndoSetNumElements;
-
-
-UndoSetNumElements.prototype.undoInitialStep = function(world)
-{
-	world.setNumElements(this.objectID, this.sizeBeforeChange);
-	if (this.sizeBeforeChange > this.sizeAfterChange)
-	{
-		for (var i = 0; i < this.sizeBeforeChange - this.sizeAfterChange; i++)
-		{
-			world.setText(this.objectID, this.labels[i], i+this.sizeAfterChange);
-			world.setTextColor(this.objectID, this.colors[i], i+this.sizeAfterChange);
-		}
-	}
-}
-
-
-////////////////////////////////////////////////////////////
 // UndoSetAlpha
 ////////////////////////////////////////////////////////////
 
@@ -195,24 +156,6 @@ UndoSetAlpha.prototype.constructor = UndoSetAlpha;
 UndoSetAlpha.prototype.undoInitialStep = function(world) 
 {
 	world.setAlpha(this.objectID, this.alphaVal);
-}
-
-////////////////////////////////////////////////////////////
-// UndoSetNull
-////////////////////////////////////////////////////////////
-
-function UndoSetNull(id, nv)
-{
-	this.objectID = id;
-	this.nullVal = nv;
-}
-
-UndoSetNull.prototype = new UndoBlock();
-UndoSetNull.prototype.constructor = UndoSetNull;
-
-UndoSetNull.prototype.undoInitialStep = function(world) 
-{
-	world.setNull(this.objectID, this.nullVal);
 }
 
 ////////////////////////////////////////////////////////////

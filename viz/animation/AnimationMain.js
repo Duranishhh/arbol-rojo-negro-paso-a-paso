@@ -646,38 +646,7 @@ function AnimationManager(objectManager)
 				}
 				undoBlock.push(new UndoConnect(parseInt(nextCommand[1]), parseInt (nextCommand[2]), false));
 			}
-			else if (nextCommand[0].toUpperCase() == "CREATERECTANGLE")
-			{
-				if (nextCommand.length == 9)
-				{
-					this.animatedObjects.addRectangleObject(parseInt(nextCommand[1]), // ID
-															nextCommand[2], // Label
-															parseInt(nextCommand[3]), // w
-															parseInt(nextCommand[4]), // h
-															nextCommand[7], // xJustify
-															nextCommand[8],// yJustify
-															"#ffffff", // background color
-					                                        "#000000"); // foreground color
-				}
-				else
-				{
-					this.animatedObjects.addRectangleObject(parseInt(nextCommand[1]), // ID
-															nextCommand[2], // Label
-															parseInt(nextCommand[3]), // w
-															parseInt(nextCommand[4]), // h
-															"center", // xJustify
-															"center",// yJustify
-															"#ffffff", // background color
-					                                        "#000000"); // foreground color
-					
-				}
-				if (nextCommand.length > 6)
-				{
-					this.animatedObjects.setNodePosition(parseInt(nextCommand[1]), parseInt(nextCommand[5]), parseInt(nextCommand[6]));
-				}
-				undoBlock.push(new UndoCreate(parseInt(nextCommand[1])));
-			}
-			
+
 			else if (nextCommand[0].toUpperCase() == "MOVE")
 			{
 				var objectID = parseInt(nextCommand[1]);
@@ -862,31 +831,6 @@ function AnimationManager(objectManager)
 			}
 			
 			
-			else if (nextCommand[0].toUpperCase() == "CREATELINKEDLIST")
-			{
-				if (nextCommand.length == 11)
-				{
-					this.animatedObjects.addLinkedListObject(parseInt(nextCommand[1]), nextCommand[2], 
-			               parseInt(nextCommand[3]), parseInt(nextCommand[4]), parseFloat(nextCommand[7]), 
-			               this.parseBool(nextCommand[8]), this.parseBool(nextCommand[9]),parseInt(nextCommand[10]), "#FFFFFF", "#000000");
-				}
-				else
-				{
-					this.animatedObjects.addLinkedListObject(parseInt(nextCommand[1]), nextCommand[2], parseInt(nextCommand[3]), parseInt(nextCommand[4]), 0.25, true, false, 1, "#FFFFFF", "#000000");
-				}
-				if (nextCommand.length > 6)
-				{
-					this.animatedObjects.setNodePosition(parseInt(nextCommand[1]), parseInt(nextCommand[5]), parseInt(nextCommand[6]));
-					undoBlock.push(new UndoCreate(parseInt(nextCommand[1])));
-				}
-				
-			}
-			else if (nextCommand[0].toUpperCase() == "SETNULL")
-			{
-				var oldNull = this.animatedObjects.getNull(parseInt(nextCommand[1]));
-				this.animatedObjects.setNull(parseInt(nextCommand[1]), this.parseBool(nextCommand[2]));
-				undoBlock.push(new UndoSetNull(parseInt(nextCommand[1]), oldNull));					
-			}
 			else if (nextCommand[0].toUpperCase() == "SETTEXTCOLOR")
 			{
 				if (nextCommand.length > 3)
@@ -904,14 +848,6 @@ function AnimationManager(objectManager)
 			}
 			
 			
-			else if (nextCommand[0].toUpperCase() == "CREATEBTREENODE")
-			{
-
-				this.animatedObjects.addBTreeNode(parseInt(nextCommand[1]), parseFloat(nextCommand[2]), parseFloat(nextCommand[3]), 
-			                 parseInt(nextCommand[4]),this.parseColor(nextCommand[7]), this.parseColor(nextCommand[8]));
-				this.animatedObjects.setNodePosition(parseInt(nextCommand[1]), parseInt(nextCommand[5]), parseInt(nextCommand[6]));
-				undoBlock.push(new UndoCreate(parseInt(nextCommand[1])));
-			}
 
 			else if (nextCommand[0].toUpperCase() == "SETWIDTH")
 			{
@@ -919,12 +855,6 @@ function AnimationManager(objectManager)
 				this.animatedObjects.setWidth(id, parseInt(nextCommand[2]));
 				var oldWidth = this.animatedObjects.getWidth(id);
 				undoBlock.push(new UndoSetWidth(id, oldWidth));
-			}
-			else if (nextCommand[0].toUpperCase() == "SETNUMELEMENTS")
-			{
-				var oldElem = this.animatedObjects.getObject(parseInt(nextCommand[1]));
-				undoBlock.push(new UndoSetNumElements(oldElem, parseInt(nextCommand[2])));
-				this.animatedObjects.setNumElements(parseInt(nextCommand[1]), parseInt(nextCommand[2]));
 			}
 			else if (nextCommand[0].toUpperCase() == "SETPOSITION")
 			{

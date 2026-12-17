@@ -771,26 +771,8 @@ function ObjectManager()
 	}
 	
 	
-	this.setNull = function(objectID, nullVal)
-	{
-		if (this.Nodes[objectID] != null && this.Nodes[objectID] != undefined)
-		{
-			this.Nodes[objectID].setNull(nullVal);
-			
-		}
-	}
-	
-	this.getNull = function(objectID)
-	{
-		if (this.Nodes[objectID] != null && this.Nodes[objectID] != undefined)
-		{
-			return this.Nodes[objectID].getNull();
-		}
-		return false;  // TODO:  Error here?
-	}
-	
-	
-	
+
+
 	this.setEdgeColor = function(fromID, toID, color) // returns old color
 	{
 		var oldColor ="#000000";
@@ -917,56 +899,10 @@ function ObjectManager()
 	}
 	
 		
-	this.addLinkedListObject = function(objectID, nodeLabel, width, height, linkPer, verticalOrientation, linkPosEnd, numLabels, backgroundColor, foregroundColor)
-	{
-		if (this.Nodes[objectID] != null)
-		{
-			throw new Error("addLinkedListObject:Object with same ID already Exists!");
-			return;
-		}
-		var newNode  = new AnimatedLinkedList(objectID, nodeLabel, width, height, linkPer, verticalOrientation, linkPosEnd, numLabels, backgroundColor, foregroundColor);
-		this.Nodes[objectID] = newNode;
-	}
-	
-	 
-	this.getNumElements = function(objectID)
-	{
-		return this.Nodes[objectID].getNumElements();
-	}
-	 
-	
-	this.setNumElements = function(objectID, numElems)
-	{
-		this.Nodes[objectID].setNumElements(numElems);
-	}
-	this.addBTreeNode = function(objectID, widthPerElem, height, numElems, backgroundColor, foregroundColor)
-	 {
-		 backgroundColor = (backgroundColor == undefined) ? "#FFFFFF" : backgroundColor;
-		 foregroundColor = (foregroundColor == undefined) ? "#FFFFFF" : foregroundColor;
-		 
-		 if (this.Nodes[objectID] != null && Nodes[objectID] != undefined)
-		 {
-			 throw "addBTreeNode:Object with same ID already Exists!";
-		 }
 
-		 var newNode = new AnimatedBTreeNode(objectID,widthPerElem, height, numElems, backgroundColor, foregroundColor);
-		 this.Nodes[objectID] = newNode;
-	 }
-	
-	 this.addRectangleObject = function(objectID,nodeLabel, width, height, xJustify , yJustify , backgroundColor, foregroundColor)
-	 {
-		 if (this.Nodes[objectID] != null || this.Nodes[objectID] != undefined)
-		 {
-			 throw new Error("addRectangleObject:Object with same ID already Exists!");
-		 }
-		 var newNode = new AnimatedRectangle(objectID, nodeLabel, width, height, xJustify, yJustify, backgroundColor, foregroundColor);
-		 this.Nodes[objectID] = newNode;
-		 
-	 }
-	 
-	 
-	
-	
+
+
+
 	this.setNodePosition = function(nodeID, newX, newY)
 	{
 		if (this.Nodes[nodeID] == null || this.Nodes[nodeID] == undefined)
