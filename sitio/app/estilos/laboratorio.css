@@ -218,3 +218,32 @@
 	.panel { border-width: 0; border-radius: 0; }
 	.vecinas { padding: 12px; }
 }
+
+/* ---- Comparador ---- */
+
+.pagina-comparar { max-width: 1680px; margin: 0 auto; padding: 0 18px 40px; }
+.pagina-comparar .titular { display: block; }
+.mando-comun { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-panel); }
+.mando-comun .operaciones { border: 0; }
+.mando-comun .reproduccion { border: 0; }
+.lados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.lado h2 { margin-bottom: 7px; font-size: 1.1rem; }
+.lado h2 a { color: var(--texto); text-underline-offset: 4px; }
+.lado .laboratorio { grid-template-rows: minmax(260px, 46vh) auto auto; }
+.lado .operaciones { display: none; }
+.lado .botones-paso, .lado .modos { display: none; }
+.totales { margin-top: 24px; max-width: 900px; }
+.totales h2 { margin-bottom: 8px; font-size: 1.1rem; }
+.cantidad { display: grid; grid-template-columns: 3ch minmax(0, 1fr); align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.barra-total { height: 12px; border-radius: 3px; background: linear-gradient(90deg, var(--acento) calc(var(--n) * 100%), transparent 0); }
+.parejas { display: grid; gap: 12px; padding: 14px 0; font-size: 1.08rem; }
+.parejas a { display: flex; gap: 10px; }
+.costes th, .totales td { vertical-align: middle; }
+
+@media (max-width: 860px) {
+	.lados { gap: 8px; }
+	.lado .laboratorio { grid-template-rows: 240px auto auto; border-width: 1px; border-radius: var(--radio); }
+	.lado .frase { font-size: 0.94rem; }
+	.lado .subtitulo { padding: 8px 10px; min-height: 150px; }
+	.pagina-comparar { padding: 0 8px 30px; }
+}
