@@ -10,6 +10,7 @@ export const NIVELES = { 1: 'Básica', 2: 'Intermedia', 3: 'Avanzada' };
 
 /** Cómo crece el trabajo, en palabras. La barra va de 1 a 6. */
 export const COSTES = {
+	'n√n': ['algo más que lineal', 5],
 	'1': ['constante', 1], '1 amortizado': ['constante de media', 1], 'α(n)': ['casi constante', 1], 'log log n': ['casi constante', 1], 'log n': ['logarítmico', 2], 'log n amortizado': ['logarítmico de media', 2],
 	'log² n': ['logarítmico al cuadrado', 2], '√n': ['raíz cuadrada', 3], 'n': ['lineal', 4], 'n log n': ['casi lineal', 5], 'n²': ['cuadrático', 6], 'n³': ['cúbico', 6], '2ⁿ': ['exponencial', 6], 'n!': ['factorial', 6]
 };

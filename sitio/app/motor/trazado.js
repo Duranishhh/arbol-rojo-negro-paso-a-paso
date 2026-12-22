@@ -77,11 +77,12 @@ export function trazar(arista, origen, cajaO, destino, cajaD, avance = 1) {
 	const { ruta } = arista;
 
 	if (ruta === 'lazo') {
-		const [x, y] = [cajaO.x + cajaO.w * 0.2, cajaO.y - cajaO.h / 2 + 2];
-		const fin = [cajaO.x + cajaO.w / 2 + 1, cajaO.y - cajaO.h * 0.12];
+		// Por la izquierda: arriba a la derecha va la insignia del estado.
+		const [x, y] = [cajaO.x - cajaO.w * 0.2, cajaO.y - cajaO.h / 2 + 2];
+		const fin = [cajaO.x - cajaO.w / 2 - 1, cajaO.y - cajaO.h * 0.12];
 		return {
-			d: `M${n(x)} ${n(y)}C${n(x + 4)} ${n(y - 34)} ${n(fin[0] + 36)} ${n(fin[1] - 14)} ${n(fin[0])} ${n(fin[1])}`,
-			fin, angulo: 165, medio: [x + 30, y - 18]
+			d: `M${n(x)} ${n(y)}C${n(x - 4)} ${n(y - 34)} ${n(fin[0] - 36)} ${n(fin[1] - 14)} ${n(fin[0])} ${n(fin[1])}`,
+			fin, angulo: 15, medio: [x - 30, y - 18]
 		};
 	}
 

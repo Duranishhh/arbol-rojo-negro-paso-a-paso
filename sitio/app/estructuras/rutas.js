@@ -16,6 +16,10 @@ export const COMPARACIONES = [
 	{ a: 'arreglo-dinamico.duplicar', b: 'arreglo-dinamico.sumar', texto: 'Crecer al doble o de poco en poco: cuántas copias cuesta' },
 	{ a: 'arreglo-ordenado.lineal', b: 'arreglo-ordenado.binaria', texto: 'Buscar uno a uno o por mitades' },
 	{ a: 'hash-abierto.lineal', b: 'hash-abierto.doble', texto: 'Sondeo lineal y doble hash: cómo se forman los racimos' },
+	{ a: 'cola-dos-pilas.cola', b: 'cola-dos-pilas.vuelta', texto: 'Cola con dos pilas: trasvasar cuando hace falta o en cada operación' },
+	{ a: 'ordenacion-simple.insercion', b: 'ordenacion-shell.saltos', texto: 'Inserción y Shell: lo que se gana dando saltos' },
+	{ a: 'conjuntos-disjuntos.unionRapida', b: 'conjuntos-disjuntos.porTamano', texto: 'Unir sin mirar o colgar el pequeño del grande' },
+	{ a: 'expresiones.convertir', b: 'expresiones.infija', texto: 'Convertir una expresión o calcularla directamente' },
 	{ a: 'abb.predecesor', b: 'avl.clasico', texto: 'Árbol de búsqueda y AVL con los mismos datos en orden' },
 	{ a: 'avl.clasico', b: 'rojo-negro.clasico', texto: 'AVL y rojo-negro: altura frente a número de giros' },
 	{ a: 'monticulo.minimo', b: 'abb.predecesor', texto: 'Montículo y árbol de búsqueda: dos órdenes que se confunden' }

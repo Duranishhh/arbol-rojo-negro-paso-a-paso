@@ -76,19 +76,26 @@ export class Operaciones {
 	formulario(nombre, op) {
 		const m = this.sesion.modelo;
 		const error = h('p.aviso-campo', { role: 'alert', hidden: true });
+		const juntos = op.proponer?.(m, this.azar) || {};
+		const ancho = op.campos.some(c => c.largo > 24 || c.tipo === 'lista');
+		let elementos = 0;
 		const controles = op.campos.map(campo => {
 			let control;
 			if (campo.tipo === 'opcion' || campo.tipo === 'elemento') {
 				control = h('select.campo', { name: campo.nombre }, opcionesDe(campo, m).map(([v, rotulo]) => h('option', { value: String(v) }, rotulo)));
+				// Dos elementos seguidos no salen iguales: unir A con A no tiene sentido.
+				if (campo.tipo === 'elemento' && control.options.length > 0) {
+					control.selectedIndex = Math.min(elementos++, control.options.length - 1);
+				}
 			}
 			else {
-				const propuesta = campo.tipo === 'texto' && !campo.proponer ? '' : proponerCampo(campo, m, this.azar);
+				const propuesta = juntos[campo.nombre] ?? (campo.tipo === 'texto' && !campo.proponer ? '' : proponerCampo(campo, m, this.azar));
 				control = h('input.campo', { type: 'text', name: campo.nombre, autocomplete: 'off', value: Array.isArray(propuesta) ? propuesta.join(', ') : propuesta ?? '' });
 			}
 			control.dataset.campo = campo.nombre;
 			return h('label.fila-campo', {}, h('span', {}, campo.titulo), control);
 		});
-		return h('form.formulario', {
+		return h(`form.formulario${ancho ? '.ancho' : ''}`, {
 			onsubmit: e => {
 				e.preventDefault();
 				const args = {};
@@ -170,8 +177,9 @@ export class Operaciones {
 			libre.dataset.tocado = 'si';
 			return;
 		}
-		if (this.entrada && texto) {
-			this.entrada.value = texto.replace('−', '-');
+		const limpio = texto?.replace('−', '-');
+		if (this.entrada && limpio && !leerCampo(this.compartido, limpio, this.sesion.modelo).error) {
+			this.entrada.value = limpio;
 			this.avisar(null);
 		}
 	}

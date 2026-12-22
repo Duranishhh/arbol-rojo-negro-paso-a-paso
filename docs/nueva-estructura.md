@@ -161,6 +161,8 @@ export default definir({
 ```
 
 - **Campos**: `numero()`, `presente(m => valores)` (para buscar o eliminar), `posicion(m => última)`, `texto('nombre', 'Título', { patron, largo, proponer, ayuda })`, `opcion('nombre', 'Título', [[valor, rótulo]])`, `elemento(...)`, `lista('valores', 'Valores')`.
+- Si dos campos tienen que casar entre sí (dos recorridos del mismo árbol), la operación lleva `proponer: (m, azar) => ({ campo1, campo2 })`.
+- Los identificadores de los elementos que se eligen (`elemento`) tienen que ser texto, para que sobrevivan al enlace compartido.
 - **Reglas**: lo que siempre es cierto al terminar una operación. `revisar(m)` devuelve `true` o la lista de culpables. Se comprueban en cada paso y el alumno ve cuándo se rompen por un momento. Elige las que definen la estructura; dos o tres bastan. Tienen que poder evaluarse también a mitad de una operación, sin fallar.
 - **Escenarios**: de 3 a 6. El primero es lo que se ve al entrar: el caso más representativo, no el trivial. Los demás enseñan los casos especiales. `muestra` son las claves que promete enseñar, y se comprueba.
 - **Retos**: 1 o 2, con un objetivo que se pueda verificar y una solución que funcione.

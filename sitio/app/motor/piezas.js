@@ -198,10 +198,11 @@ export const DIBUJOS = {
 	tramo(p) {
 		const s = p.lado === 'arriba' ? 1 : -1;
 		const m = p.w / 2;
-		return [
-			svg('path', { class: 'corchete', d: `M${-m} ${s * 6}V0H${m}V${s * 6}` }),
-			texto('nombre', p.texto, -s * 14)
-		];
+		const nombre = p.texto && texto(`nombre ancla-${p.ancla}`, p.texto, -s * 14);
+		if (nombre && p.ancla !== 'medio') {
+			nombre.setAttribute('x', p.ancla === 'inicio' ? -m : m);
+		}
+		return [svg('path', { class: 'corchete', d: `M${-m} ${s * 6}V0H${m}V${s * 6}` }), nombre];
 	},
 
 	region(p) {

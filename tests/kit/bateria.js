@@ -101,9 +101,12 @@ export function alAzar(estructura, idVariante, { semilla = 1, operaciones = 40, 
 	const bolsa = Object.entries(variante.operaciones).flatMap(([nombre, op]) => Array(op.frecuencia ?? (nombre === 'vaciar' ? 1 : op.principal ? 9 : 4)).fill(nombre));
 	for (let k = 0; k < operaciones; k++) {
 		const nombre = azar.elegir(bolsa);
-		const args = {};
+		const args = { ...variante.operaciones[nombre].proponer?.(sesion.modelo, azar) };
 		let posible = true;
 		for (const campo of variante.operaciones[nombre].campos || []) {
+			if (args[campo.nombre] !== undefined) {
+				continue;
+			}
 			const maximo = typeof campo.max === 'function' ? campo.max(sesion.modelo) : campo.max;
 			if (campo.tipo === 'numero' && maximo < (typeof campo.min === 'function' ? campo.min(sesion.modelo) : campo.min)) {
 				posible = false;

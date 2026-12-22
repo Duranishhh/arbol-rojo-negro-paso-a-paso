@@ -59,10 +59,11 @@ export class Lapiz {
 	}
 
 	/** Un dato del modelo, que puede viajar de una casilla a otra. */
-	valor(dato, x, y, { w = CELDA - 10, h = CELDA - 10, tono = 'normal', texto, estado, insignia, forma } = {}) {
+	valor(dato, x, y, { w = CELDA - 10, h = CELDA - 10, tono = 'normal', texto, estado, insignia, forma, clave } = {}) {
 		const t = texto ?? mostrar(dato.v);
-		return this.poner('valor', dato.id, {
-			x, y, w: Math.max(w, Math.ceil(medir(t) + 12)), h, texto: String(t), tono, estado, forma, insignia: aTexto(insignia), desde: dato.desde
+		// Con clave, el mismo dato se dibuja otra vez en otro sitio y comparte su marca.
+		return this.poner('valor', clave ?? dato.id, {
+			x, y, w: Math.max(w, Math.ceil(medir(t) + 12)), h, texto: String(t), tono, estado: estado ?? this.estados.get(dato.id), forma, insignia: aTexto(insignia), desde: dato.desde
 		});
 	}
 
@@ -126,8 +127,8 @@ export class Lapiz {
 	}
 
 	/** Corchete que abarca un tramo, con su nombre. */
-	tramo(id, x1, x2, y, texto, { lado = 'arriba', estado, tono = 'normal' } = {}) {
-		return this.poner('tramo', id, { x: (x1 + x2) / 2, y, w: Math.abs(x2 - x1), h: 10, texto: mostrar(texto), lado, estado, tono });
+	tramo(id, x1, x2, y, texto = '', { lado = 'arriba', ancla = 'medio', estado, tono = 'normal' } = {}) {
+		return this.poner('tramo', id, { x: (x1 + x2) / 2, y, w: Math.abs(x2 - x1), h: 10, texto: mostrar(texto), lado, ancla, estado, tono });
 	}
 
 	/** Marca invisible a la que puede apuntar un puntero o un enlace. */
@@ -173,7 +174,8 @@ export class Lapiz {
 
 	/**
 	 * Dibuja una zona aparte (la pila auxiliar, la tabla de distancias, la misma
-	 * estructura vista como arreglo) y la coloca junto a lo que ya hay.
+	 * estructura vista como arreglo) y la coloca junto a lo que ya hay. Con
+	 * donde: 'aqui' se queda en las coordenadas en que se dibuja.
 	 */
 	grupo(nombre, titulo, dibujar, { donde = 'abajo', separacion = 44, alinear = 'centro' } = {}) {
 		const hijo = new Lapiz(this.estados, `${this.prefijo}${nombre}/`);
@@ -190,7 +192,7 @@ export class Lapiz {
 		const aqui = this.limites();
 		let dx = 0;
 		let dy = 0;
-		if (aqui) {
+		if (aqui && donde !== 'aqui') {
 			if (donde === 'abajo' || donde === 'arriba') {
 				dy = donde === 'abajo' ? aqui.y2 + separacion - caja.y1 : aqui.y1 - separacion - caja.y2;
 				dx = alinear === 'inicio' ? aqui.x1 - caja.x1 : (aqui.x1 + aqui.x2 - caja.x1 - caja.x2) / 2;
@@ -214,7 +216,7 @@ export class Lapiz {
 	 * datos: lista de datos del modelo o null. Las casillas se llaman nombre[i].
 	 */
 	fila(nombre, datos, {
-		x = 0, y = 0, w, h = CELDA, indices = true, vertical = false, tono, tonoValor, texto, base = 0, insignia, extremos = false
+		x = 0, y = 0, w, h = CELDA, indices = true, ladoIndice, vertical = false, tono, tonoValor, texto, base = 0, insignia, extremos = false
 	} = {}) {
 		// Casillas iguales, tan anchas como pida el valor más largo.
 		const largo = Math.max(0, ...datos.map((d, i) => (d ? medir(texto?.(d, i) ?? mostrar(d.v)) : 0)));
@@ -225,7 +227,7 @@ export class Lapiz {
 			const [cx, cy] = pos(i);
 			const lados = n === 1 ? 'todos' : i === 0 ? (vertical ? 'abajo' : 'izq') : i === n - 1 ? (vertical ? 'arriba' : 'der') : 'ninguno';
 			this.casilla(`${nombre}[${i}]`, cx, cy, {
-				w, h, indice: indices ? base + i : undefined, ladoIndice: vertical ? 'izq' : 'abajo', lados,
+				w, h, indice: indices ? base + i : undefined, ladoIndice: ladoIndice ?? (vertical ? 'izq' : 'abajo'), lados,
 				tono: tono?.(i, dato) ?? (dato ? 'normal' : 'vacio')
 			});
 		});
@@ -249,7 +251,7 @@ export class Lapiz {
 	 */
 	arbol(raiz, {
 		hijos = n => [n.izq, n.der], campos = ['izq', 'der'], x = 0, y = 0, nivel = NIVEL, separacion = 16,
-		texto = n => n.v, tono, insignia, insigniaEn, insigniaGrande, pie, doble, forma, flecha = false, nulos = false, peso, tonoArista, estado, w
+		texto = n => n.v, tono, insignia, insigniaEn, insigniaGrande, pie, doble, forma, flecha = false, haciaArriba = false, nulos = false, peso, tonoArista, estado, w
 	} = {}) {
 		const nombreCampo = i => campos[i] ?? `h${i}`;
 		const conHojas = n => (hijos(n) || []).map((h, i) => h || (nulos ? { hoja: true, hueco: true, id: `${n.id}.${nombreCampo(i)}.nulo` } : null));
@@ -267,7 +269,11 @@ export class Lapiz {
 					doble: doble?.(nodo), forma: forma?.(nodo), estado: estado?.(nodo), desde: nodo.desde, w
 				});
 			}
-			if (padre) {
+			if (padre && haciaArriba) {
+				// Cada hijo señala a su padre, como en los conjuntos disjuntos.
+				this.arista(`${nodo.id}.padre`, nodo.id, padre.id, { flecha: true, peso: peso?.(padre, nodo, indice), tono: tonoArista?.(padre, nodo, indice) });
+			}
+			else if (padre) {
 				this.arista(`${padre.id}.${nombreCampo(indice)}`, padre.id, nodo.id, {
 					flecha, peso: peso?.(padre, nodo, indice), tono: tonoArista?.(padre, nodo, indice)
 				});
@@ -598,10 +604,10 @@ export class Lapiz {
 			}
 			else {
 				const s = p.lado === 'izq' ? -1 : 1;
-				const extra = d.ladoIndice === p.lado ? 20 : 0;
-				p.x = d.x + s * (d.w / 2 + 20 + extra + p.w / 2 + previos);
-				p.y = d.y;
-				ocupados.set(sitio, previos + p.w + 6);
+				const extra = d.indice !== undefined && d.ladoIndice === p.lado ? 20 : 0;
+				p.x = d.x + s * (d.w / 2 + 20 + extra + p.w / 2);
+				p.y = d.y + previos * (p.h + 4);
+				ocupados.set(sitio, previos + 1);
 			}
 			p.primero = previos === 0;
 		}
