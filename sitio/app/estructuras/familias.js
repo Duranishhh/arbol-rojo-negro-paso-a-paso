@@ -826,7 +826,7 @@ export const FAMILIAS = [
 				alias: ['grid', 'flood fill', 'relleno', 'maze']
 			},
 			{
-				id: 'dijkstra', titulo: 'Dijkstra', nivel: 2, antes: ['anchura', 'monticulo'], pendiente: true,
+				id: 'dijkstra', titulo: 'Dijkstra', nivel: 2, antes: ['anchura', 'monticulo'],
 				resumen: 'El camino más barato cuando cada arista tiene su peso.',
 				alias: ['shortest path', 'camino mínimo']
 			},
