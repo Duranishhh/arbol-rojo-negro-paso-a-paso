@@ -1,0 +1,155 @@
+/* Todo lo que se dibuja dentro de la escena. Cada estado tiene color y, además,
+   un patrón de anillo propio, para que no dependa solo del color. */
+
+.escena {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: var(--lienzo);
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	cursor: grab;
+}
+
+.escena:active { cursor: grabbing; }
+.escena:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+.trama-puntos circle { fill: var(--lienzo-punto); }
+.escena.lejos .reticula { display: none; }
+#rayas path { stroke: var(--nulo); stroke-width: 1.6; opacity: 0.55; }
+
+.escena text {
+	font-family: var(--letra);
+	font-size: 16px;
+	font-weight: 600;
+	fill: var(--tinta);
+	text-anchor: middle;
+	dominant-baseline: central;
+	pointer-events: none;
+}
+
+.escena .mono { font-family: var(--letra-mono); font-size: 12px; font-weight: 400; fill: var(--texto-3); }
+.escena .indice { font-size: 12px; }
+.escena .pie { fill: var(--texto-2); font-size: 12.5px; }
+.escena .nombre { font-size: 13px; }
+.escena .pequeno { font-size: 13px; }
+.escena .esquina { text-anchor: start; }
+
+.cuerpo { fill: var(--nodo); stroke: var(--tinta); stroke-width: 2; transition: fill 0.18s, stroke 0.18s; }
+.interior { fill: none; stroke: var(--tinta); stroke-width: 1.5; }
+.divisor { stroke: var(--tinta); stroke-width: 1.5; fill: none; }
+.divisor.libre { stroke: var(--borde-fuerte); stroke-width: 1; stroke-dasharray: 3 3; }
+.diagonal { stroke: var(--nulo); stroke-width: 1.75; }
+.punto { fill: var(--arista); }
+.anillo { fill: none; stroke: transparent; stroke-width: 3; }
+
+/* Piezas concretas */
+.casilla .cuerpo { stroke-width: 1.5; }
+.valor .cuerpo { stroke: none; fill: transparent; }
+.circulo .cuerpo { fill: none; stroke: var(--borde-fuerte); stroke-width: 1.5; }
+.region .cuerpo { fill: transparent; stroke: var(--borde-fuerte); stroke-width: 1.25; }
+.sector .cuerpo { stroke-width: 1.5; }
+.barra .cuerpo { stroke: none; fill: var(--borde-fuerte); }
+.nulo.forma-hoja .cuerpo { fill: var(--dato-negro); stroke: var(--tinta); stroke-width: 1; }
+.barra-nulo { stroke: var(--nulo); stroke-width: 2.5; }
+.corchete { fill: none; stroke: var(--texto-2); stroke-width: 1.5; }
+.trama { fill: url(#rayas); }
+
+.trazo { fill: none; stroke: var(--arista); stroke-width: 1.75; stroke-linecap: round; transition: stroke 0.18s, stroke-width 0.18s; }
+.punta { fill: var(--arista); transition: fill 0.18s; }
+.trazo-punteado .trazo { stroke-dasharray: 2 5; }
+.trazo-discontinuo .trazo, .trazo-discontinuo .cuerpo { stroke-dasharray: 6 4; }
+.peso rect { fill: var(--lienzo); stroke: var(--borde); }
+
+.puntero .cuerpo { fill: var(--lienzo); stroke: var(--tinta); stroke-width: 1.5; }
+.puntero .tallo { fill: none; stroke: var(--tinta); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.puntero.fijo .cuerpo { fill: var(--tinta); }
+.puntero.fijo .nombre { fill: var(--sobre-tinta); }
+
+.rotulo .nota { font-size: 13px; font-weight: 400; fill: var(--texto-2); }
+.rotulo .titulo { font-size: 14px; font-weight: 700; fill: var(--texto-2); }
+.rotulo .fuerte { font-weight: 700; }
+.escena .ancla-inicio { text-anchor: start; }
+.escena .ancla-fin { text-anchor: end; }
+
+.chip-nodo rect { fill: var(--superficie-2); stroke: var(--borde-fuerte); }
+.chip-nodo .mono { font-size: 11px; fill: var(--texto); font-weight: 500; }
+
+/* Tonos: el color es parte del dato */
+.tono-rojo .cuerpo { fill: var(--dato-rojo); }
+.tono-rojo .dato { fill: var(--sobre-rojo); }
+.tono-negro .cuerpo { fill: var(--dato-negro); }
+.tono-negro .dato { fill: var(--sobre-negro); }
+.tono-doble .cuerpo { fill: var(--dato-negro); stroke: var(--comparando); stroke-width: 4; }
+.tono-doble .dato { fill: var(--sobre-negro); }
+.tono-tinta .cuerpo { fill: var(--tinta); }
+.tono-tinta .dato { fill: var(--sobre-tinta); }
+.tono-a .cuerpo { fill: var(--dato-a); }
+.tono-b .cuerpo { fill: var(--dato-b); }
+.tono-c .cuerpo { fill: var(--dato-c); }
+.tono-d .cuerpo { fill: var(--dato-d); }
+.tono-vacio .cuerpo { fill: var(--vacia); }
+.casilla.tono-vacio .cuerpo, .sector.tono-vacio .cuerpo { stroke: var(--borde-fuerte); }
+.tono-borrada .cuerpo { fill: var(--vacia); }
+.tono-tenue .cuerpo { fill: transparent; stroke: var(--borde-fuerte); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.tono-tenue .dato, .tono-tenue .nombre { fill: var(--texto-3); }
+.arista.tono-rojo .trazo { stroke: var(--dato-rojo); stroke-width: 3.5; }
+.arista.tono-tenue .trazo, .linea.tono-tenue .trazo { stroke: var(--borde-fuerte); stroke-width: 1.25; stroke-dasharray: 4 4; }
+.arista.tono-tenue .punta { fill: var(--borde-fuerte); }
+.arista.tono-fuerte .trazo { stroke-width: 3; }
+
+/* Estados: anillo + tinte + insignia */
+.estado-activo .anillo { stroke: var(--activo); }
+.estado-comparando .anillo { stroke: var(--comparando); stroke-dasharray: 7 4; }
+.estado-encontrado .anillo, .estado-solucion .anillo { stroke: var(--positivo); stroke-width: 4; }
+.estado-nuevo .anillo { stroke: var(--positivo); }
+.estado-borrar .anillo { stroke: var(--borrar); stroke-dasharray: 3 3; }
+.estado-error .anillo { stroke: var(--borrar); stroke-width: 4; }
+.estado-frontera .anillo { stroke: var(--activo); stroke-dasharray: 0.1 6; stroke-linecap: round; }
+
+.tono-normal.estado-activo .cuerpo { fill: var(--activo-suave); }
+.tono-normal.estado-comparando .cuerpo { fill: var(--comparando-suave); }
+.tono-normal.estado-encontrado .cuerpo, .tono-normal.estado-nuevo .cuerpo, .tono-normal.estado-solucion .cuerpo { fill: var(--positivo-suave); }
+.tono-normal.estado-borrar .cuerpo, .tono-normal.estado-error .cuerpo { fill: var(--borrar-suave); }
+.tono-normal.estado-frontera .cuerpo { fill: var(--frontera-suave); }
+.tono-normal.estado-visitado .cuerpo { fill: var(--visitado); }
+.estado-descartado .cuerpo { fill: transparent; stroke: var(--borde-fuerte); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.estado-descartado .dato, .estado-descartado .nombre { fill: var(--texto-3); }
+.valor.estado-descartado .cuerpo { stroke: none; }
+
+.barra.estado-activo .cuerpo { fill: var(--activo); }
+.barra.estado-comparando .cuerpo { fill: var(--comparando); }
+.barra.estado-encontrado .cuerpo, .barra.estado-nuevo .cuerpo, .barra.estado-solucion .cuerpo { fill: var(--positivo); }
+.barra.estado-borrar .cuerpo { fill: var(--borrar); }
+
+.arista.estado-activo .trazo, .linea.estado-activo .trazo { stroke: var(--activo); stroke-width: 3; }
+.arista.estado-activo .punta { fill: var(--activo); }
+.arista.estado-comparando .trazo, .linea.estado-comparando .trazo { stroke: var(--comparando); stroke-width: 3; stroke-dasharray: 7 5; }
+.arista.estado-comparando .punta { fill: var(--comparando); }
+.arista.estado-nuevo .trazo, .arista.estado-encontrado .trazo, .linea.estado-nuevo .trazo { stroke: var(--positivo); stroke-width: 3; }
+.arista.estado-nuevo .punta, .arista.estado-encontrado .punta { fill: var(--positivo); }
+.arista.estado-solucion .trazo, .linea.estado-solucion .trazo { stroke: var(--positivo); stroke-width: 4.5; }
+.arista.estado-solucion .punta { fill: var(--positivo); }
+.arista.estado-borrar .trazo, .arista.estado-error .trazo { stroke: var(--borrar); stroke-width: 3; stroke-dasharray: 4 5; }
+.arista.estado-borrar .punta, .arista.estado-error .punta { fill: var(--borrar); }
+.arista.estado-visitado .trazo { stroke: var(--borde-fuerte); stroke-width: 3; }
+.arista.estado-descartado .trazo { stroke: var(--borde-fuerte); stroke-width: 1.25; stroke-dasharray: 4 5; }
+.arista.estado-descartado .punta { fill: var(--borde-fuerte); }
+
+.insignia-estado circle { fill: var(--positivo); stroke: var(--lienzo); stroke-width: 2; }
+.insignia-estado path { fill: none; stroke: var(--sobre-positivo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.estado-borrar .insignia-estado circle, .estado-error .insignia-estado circle { fill: var(--borrar); }
+.estado-borrar .insignia-estado path, .estado-error .insignia-estado path { stroke: var(--sobre-borrar); }
+.estado-frontera .insignia-estado circle { fill: var(--activo); }
+.estado-frontera .insignia-estado path { stroke: var(--sobre-activo); }
+
+.resaltada .cuerpo { stroke: var(--acento); stroke-width: 4; }
+.valor.resaltada .cuerpo { stroke-width: 2.5; }
+.elegible .pieza.nodo, .elegible .pieza.ficha, .elegible .pieza.valor, .elegible .pieza.casilla { cursor: pointer; }
+
+@media (forced-colors: active) {
+	.cuerpo, .divisor, .trazo { stroke: CanvasText; }
+	.cuerpo { fill: Canvas; }
+	.escena text { fill: CanvasText; }
+	.anillo { stroke: Highlight !important; }
+}
