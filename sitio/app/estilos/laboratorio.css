@@ -201,6 +201,7 @@
 @media (max-width: 720px) {
 	.pagina-estructura { padding: 0; gap: 0; }
 	.titular { padding: 9px 12px 8px; gap: 7px; }
+	.titular > div:first-child { flex: 1 1 200px; }
 	.titular h1 { font-size: 1.2rem; }
 	.resumen { display: none; }
 	.variantes { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
