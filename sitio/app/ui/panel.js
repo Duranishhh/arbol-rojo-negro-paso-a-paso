@@ -5,6 +5,8 @@ import { h, icono } from './dom.js';
 import { rellenar } from '../nucleo/textos.js';
 import { COSTES, LEYENDA } from '../textos-comunes.js';
 import { seLogra } from '../nucleo/reto.js';
+import { fichaDe } from '../estructuras/catalogo.js';
+import { COMPARACIONES } from '../estructuras/rutas.js';
 import { anotar, leer } from './preferencias.js';
 
 const PESTANAS = [['pasos', 'Pasos'], ['guia', 'Guía'], ['practica', 'Práctica']];
@@ -157,9 +159,22 @@ export class Panel {
 			guia.usos?.length > 0 && seccion('Para qué se usa', h('ul', {}, guia.usos.map(t => h('li', {}, t)))),
 			guia.evitar?.length > 0 && seccion('Cuándo no conviene', h('ul', {}, guia.evitar.map(t => h('li', {}, t)))),
 			guia.errores?.length > 0 && seccion('Errores típicos', h('ul', {}, guia.errores.map(t => h('li', {}, t)))),
-			guia.comparar?.length > 0 && seccion('Comparar', h('ul.enlaces', {}, guia.comparar.map(({ a, b, texto }) =>
+			this.comparaciones().length > 0 && seccion('Verla junto a otra', h('ul.enlaces', {}, this.comparaciones().map(({ a, b, texto }) =>
 				h('li', {}, h('a', { href: `comparar.html?a=${a}&b=${b}` }, icono('comparar'), texto)))))
 		].filter(Boolean));
+	}
+
+	/** Las otras variantes con las mismas operaciones y las parejas propuestas. */
+	comparaciones() {
+		const { id, variantes } = this.sesion.estructura;
+		const v = this.sesion.variante;
+		const firma = op => (op.campos || []).map(c => c.nombre + c.tipo).join();
+		const principales = Object.entries(v.operaciones).filter(([, op]) => op.principal);
+		const hermanas = Object.values(variantes).filter(o => o !== v && principales.some(([n, op]) => o.operaciones[n] && firma(o.operaciones[n]) === firma(op)));
+		return [
+			...hermanas.map(o => ({ a: `${id}.${v.id}`, b: `${id}.${o.id}`, texto: `${v.titulo} y ${o.titulo.toLowerCase()}` })),
+			...COMPARACIONES.filter(c => [c.a, c.b].some(x => x.split('.')[0] === id) && c.a.split('.')[0] !== c.b.split('.')[0] && [c.a, c.b].every(x => !fichaDe(x.split('.')[0]).pendiente))
+		];
 	}
 
 	/** Solo los estados que esta variante usa de verdad en sus escenarios. */

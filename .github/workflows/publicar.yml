@@ -1,44 +1,61 @@
-# Publica la carpeta viz/ en GitHub Pages con cada push a main,
-# siempre que pasen las pruebas.
+# Con cada push a main: pasa las pruebas, prepara la web, la prueba en Chrome tal
+# y como se va a publicar y, solo si todo va bien, la sube a GitHub Pages.
 name: Publicar
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  pruebas:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - run: node --test
-
-  publicar:
-    needs: pruebas
+  probar:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # para conservar la versión anterior al publicar
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Pruebas
+        run: node --test
+      - id: pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v6
+      - name: Preparar la web
+        run: node herramientas/publicar.mjs
+        env:
+          DIRECCION: ${{ steps.pages.outputs.base_url && format('{0}/', steps.pages.outputs.base_url) }}
+      - name: Todos los ejemplos en Chrome
+        run: node herramientas/humo.mjs --carpeta publicado
+      - name: La interfaz en Chrome
+        run: node herramientas/interfaz.mjs --carpeta publicado
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: publicado
+
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    needs: probar
+    runs-on: ubuntu-latest
+    permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: viz
       - id: despliegue
         uses: actions/deploy-pages@v5
