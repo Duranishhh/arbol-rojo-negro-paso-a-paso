@@ -142,7 +142,7 @@ export const FAMILIAS = [
 		resumen: 'El último que entra es el primero que sale.',
 		estructuras: [
 			{
-				id: 'pila', titulo: 'Pila', nivel: 1, antes: ['arreglo', 'lista-simple'], pendiente: true,
+				id: 'pila', titulo: 'Pila', nivel: 1, antes: ['arreglo', 'lista-simple'],
 				resumen: 'Solo se toca la cima.',
 				alias: ['stack', 'LIFO', 'apilar', 'desapilar', 'push', 'pop']
 			},
