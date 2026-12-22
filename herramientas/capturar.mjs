@@ -4,6 +4,7 @@
 //   node herramientas/capturar.mjs monticulo --variante maximo --ejemplo 1 --pasos 1,4,ultimo
 //
 // --variante ID   --ejemplo N        --acciones insertar~5_extraer   --vista ID
+// --param capacidad=4,base=100      --ajuste nulos=true,alturas=true
 // --mosaico       todos los pasos del ejemplo en una sola imagen, con su frase
 // --pasos 1,3     la página entera en esos pasos (o «ultimo»)
 // --panel guia    pestaña del panel abierta       --tema oscuro      --movil
@@ -32,13 +33,19 @@ try {
 	if (op.variante) { url.set('v', op.variante); }
 	if (op.ejemplo) { url.set('n', op.ejemplo); }
 	if (op.acciones) { url.set('s', op.acciones); }
+	const pares = texto => (texto ? String(texto).split(',').map(x => x.split('=')) : []);
+	pares(op.param).forEach(([k, v]) => url.set(`p.${k}`, v));
 	await p.ir(`estructura.html?${url}`);
 	await p.evaluar('document.fonts.ready.then(() => true)');
-	if (op.vista) { await p.evaluar(`laboratorio.sesion.ajustar({ vista: ${JSON.stringify(op.vista)} })`); }
+	if (op.vista) { await p.evaluar(`laboratorio.sesion.elegir({ vista: ${JSON.stringify(op.vista)} })`); }
+	for (const [k, v] of pares(op.ajuste)) { await p.evaluar(`laboratorio.sesion.elegir({ ${JSON.stringify(k)}: ${JSON.stringify(v === 'true' ? true : v === 'false' ? false : v)} })`); }
 	if (op.panel) { await p.evaluar(`document.getElementById('pestana-${op.panel}').click()`); }
-	const total = await p.evaluar('laboratorio.sesion.traza.length');
-	const descripcion = await p.evaluar('laboratorio.sesion.traza.at(-1).descripcion');
-	console.log(`${total} pasos. Al final: ${descripcion}`);
+	// Un ejemplo puede encadenar varias operaciones: el mosaico las enseña todas.
+	const operaciones = await p.evaluar('laboratorio.sesion.historial.length - laboratorio.sesion.operacion');
+	await p.evaluar(`window.cuadros = (() => { const { sesion } = laboratorio; return Array.from({ length: ${operaciones} }, (_, i) => sesion.trazaDe(sesion.operacion + i).map((c, k) => ({ ...c, rotulo: ${operaciones} > 1 ? (i + 1) + '.' + (k + 1) : String(k + 1) }))).flat(); })()`);
+	const total = await p.evaluar('cuadros.length');
+	const descripcion = await p.evaluar('cuadros.at(-1).descripcion');
+	console.log(`${total} pasos${operaciones > 1 ? ` en ${operaciones} operaciones` : ''}. Al final: ${descripcion}`);
 
 	if (op.mosaico) {
 		const porHoja = Number(op.hasta) || 24;
@@ -52,8 +59,9 @@ try {
 				m.id = 'mosaico';
 				m.style.cssText = 'position:absolute;inset:0 auto auto 0;z-index:99;width:1500px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;background:var(--fondo)';
 				document.body.append(m);
-				const encuadre = laboratorio.encuadreDe();
-				sesion.traza.slice(${hoja * porHoja}, ${(hoja + 1) * porHoja}).forEach((c, i) => {
+				const cajas = cuadros.map(c => c.figura.caja).filter(Boolean);
+				const encuadre = cajas.length ? { x1: Math.min(...cajas.map(c => c.x1)), y1: Math.min(...cajas.map(c => c.y1)), x2: Math.max(...cajas.map(c => c.x2)), y2: Math.max(...cajas.map(c => c.y2)) } : null;
+				cuadros.slice(${hoja * porHoja}, ${(hoja + 1) * porHoja}).forEach(c => {
 					const t = sesion.estructura.textos[c.clave];
 					const d = document.createElement('div');
 					d.style.cssText = 'background:var(--superficie);border:1px solid var(--borde);border-radius:8px;overflow:hidden';
@@ -62,10 +70,10 @@ try {
 					const f = document.createElement('p');
 					f.style.cssText = 'padding:7px 10px 9px;font-size:15px;line-height:1.35;min-height:52px';
 					const rotas = c.reglas.filter(r => !r.cumple).length;
-					f.textContent = (${hoja * porHoja} + i + 1) + '. ' + (t.caso ? '[' + t.caso + '] ' : '') + rellenar(t.t, c.datos) + (c.respuesta !== undefined ? ' (se puede predecir)' : '') + (rotas ? ' (' + rotas + ' regla rota)' : '');
+					f.textContent = c.rotulo + '. ' + (t.caso ? '[' + t.caso + '] ' : '') + rellenar(t.t, c.datos) + (c.respuesta !== undefined ? ' (se puede predecir)' : '') + (rotas ? ' (' + rotas + ' regla rota)' : '');
 					d.append(l, f);
 					m.append(d);
-					const e = new Escena(l);
+					const e = new Escena(l, {}, 0);
 					e.mostrar(c.figura, { animar: false, encuadre });
 				});
 				await new Promise(r => setTimeout(r, 120));

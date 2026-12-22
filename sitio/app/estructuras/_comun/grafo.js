@@ -38,10 +38,15 @@ export const EJEMPLOS = {
 	}
 };
 
+/**
+ * Opciones de cada clase, si las necesita:
+ *   static ejemplos = {...}    sus propios grafos, con la forma de EJEMPLOS
+ *   static conPeso = true      cuenta el peso al unir y al cambiarlo (con textosPeso)
+ */
 export class GrafoEditable extends Modelo {
 	/** Las subclases que solo admiten un tipo fijan dirigido o ponderado aquí. */
 	crear({ ejemplo = 'barrio', dirigido = false } = {}) {
-		const { vertices, aristas } = EJEMPLOS[ejemplo];
+		const { vertices, aristas } = (this.constructor.ejemplos || EJEMPLOS)[ejemplo];
 		this.dirigido = dirigido;
 		this.vertices = Object.entries(vertices).map(([id, [x, y]]) => ({ id, v: id, x, y }));
 		this.aristas = aristas.map(([de, a, peso]) => ({ id: `${de}>${a}`, de, a, peso }));
@@ -88,7 +93,8 @@ export class GrafoEditable extends Modelo {
 		for (let x = -240; x <= 240; x += 60) {
 			for (let y = -120; y <= 120; y += 60) {
 				const cerca = Math.min(...this.vertices.map(v => Math.hypot(v.x - x, v.y - y)), 1000);
-				const valor = Math.min(cerca, 110) - Math.hypot(x, y) / 50;
+				const libre = Math.min(...this.aristas.map(e => aLaArista(this.vertice(e.de), this.vertice(e.a), x, y)), 1000);
+				const valor = Math.min(cerca, 110) + Math.min(libre, 45) - Math.hypot(x, y) / 50;
 				if (!mejor || valor > mejor.valor) {
 					mejor = { x, y, valor };
 				}
@@ -127,13 +133,18 @@ export class GrafoEditable extends Modelo {
 		}
 		const ya = this.aristaEntre(de, a);
 		if (ya) {
-			ya.peso = peso;
+			if (this.constructor.conPeso && ya.peso !== peso) {
+				const antes = ya.peso;
+				ya.peso = peso;
+				this.paso('grafo.pesoCambia', { de: v, a: w, antes, peso }, { activo: [v, w, ya] });
+				return;
+			}
 			this.paso('grafo.yaUnidos', { de: v, a: w }, { activo: [v, w, ya] });
 			return;
 		}
 		const arista = { id: `${de}>${a}`, de, a, peso };
 		this.aristas.push(arista);
-		this.paso('grafo.arista', { de: v, a: w }, { nuevo: [arista], activo: [v, w] });
+		this.paso(this.constructor.conPeso ? 'grafo.aristaPeso' : 'grafo.arista', { de: v, a: w, peso }, { nuevo: [arista], activo: [v, w] });
 	}
 
 	desconectar({ de, a }) {
@@ -157,17 +168,29 @@ export class GrafoEditable extends Modelo {
 	}
 }
 
+/** Distancia de un punto al segmento que une dos vértices. */
+function aLaArista(a, b, x, y) {
+	const [dx, dy] = [b.x - a.x, b.y - a.y];
+	const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+	return Math.hypot(a.x + t * dx - x, a.y + t * dy - y);
+}
+
 // ---- Piezas para index.js -----------------------------------------------------
 
 export const vertice = (nombre, titulo, extra) => elemento(nombre, titulo, m => m.vertices.map(v => [v.id, v.v]), extra);
 
-export const parametrosGrafo = ({ inicial = 'barrio', ejemplos = Object.keys(EJEMPLOS), dirigido } = {}) => ({
-	ejemplo: { titulo: 'Grafo', opciones: ejemplos.map(id => [id, EJEMPLOS[id].titulo]), inicial },
+/** ejemplos: claves de EJEMPLOS, o un diccionario propio (el mismo de static ejemplos). */
+export const parametrosGrafo = ({ ejemplos = Object.keys(EJEMPLOS), inicial, dirigido } = {}) => ({
+	ejemplo: {
+		titulo: 'Grafo',
+		opciones: Array.isArray(ejemplos) ? ejemplos.map(id => [id, EJEMPLOS[id].titulo]) : Object.entries(ejemplos).map(([id, e]) => [id, e.titulo]),
+		inicial: inicial ?? (Array.isArray(ejemplos) ? ejemplos[0] : Object.keys(ejemplos)[0])
+	},
 	...(dirigido === undefined ? {} : { dirigido: { titulo: 'Tipo', opciones: [[false, 'No dirigido'], [true, 'Dirigido']], inicial: dirigido } })
 });
 
-export const operacionesEditar = ({ conPeso = false } = {}) => ({
-	conectar: { titulo: 'Unir', campos: [vertice('de', 'Desde'), vertice('a', 'Hasta'), ...(conPeso ? [numero('peso', 'Peso', { min: 1, max: 99, proponer: (m, azar) => azar.entre(1, 9) })] : [])], frecuencia: 2 },
+export const operacionesEditar = ({ conPeso = false, minimo = 1, maximo = 99 } = {}) => ({
+	conectar: { titulo: 'Unir', campos: [vertice('de', 'Desde'), vertice('a', 'Hasta'), ...(conPeso ? [numero('peso', 'Peso', { min: minimo, max: maximo, proponer: (m, azar) => azar.entre(Math.max(minimo, -4), Math.min(maximo, 9)) })] : [])], frecuencia: 2 },
 	desconectar: { titulo: 'Separar', campos: [vertice('de', 'Desde'), vertice('a', 'Hasta')], frecuencia: 2 },
 	agregarVertice: { titulo: 'Añadir vértice', frecuencia: 1 },
 	quitarVertice: { titulo: 'Quitar vértice', campos: [vertice('vertice', 'Vértice')], frecuencia: 1 }
@@ -181,13 +204,19 @@ export const textosGrafo = {
 	'grafo.vertice': { t: 'Se añade el vértice {vertice}. De momento no está unido a nadie.' },
 	'grafo.noEsta': { t: 'El vértice {vertice} no está en el grafo.' },
 	'grafo.quitar': { t: 'Al quitar {vertice} desaparecen también sus aristas: {cuantas}.' },
-	'grafo.quitado': { t: '{vertice} ya no está. Quedan {vertices} vértices y {aristas} aristas.' },
+	'grafo.quitado': { t: '{vertice} ya no está. Vértices que quedan: {vertices}. Aristas: {aristas}.' },
 	'grafo.arista': { t: 'Una arista une {de} con {a}: ahora son vecinos.' },
 	'grafo.yaUnidos': { t: '{de} y {a} ya estaban unidos: no se añade otra arista.' },
 	'grafo.bucle': { t: 'Una arista de {vertice} a sí mismo no aporta nada aquí. Elige dos vértices distintos.' },
 	'grafo.cortar': { t: 'Se corta la arista entre {de} y {a}.' },
-	'grafo.cortada': { t: 'Quedan {aristas} aristas. Los vértices siguen en su sitio.' },
+	'grafo.cortada': { t: 'Los vértices siguen en su sitio. Aristas que quedan: {aristas}.' },
 	'grafo.noUnidos': { t: 'Entre {de} y {a} no hay ninguna arista que cortar.' }
+};
+
+/** Añádelos junto a textosGrafo si la clase declara conPeso. */
+export const textosPeso = {
+	'grafo.aristaPeso': { t: 'Una arista de peso {peso} une {de} con {a}.' },
+	'grafo.pesoCambia': { t: '{de} y {a} ya estaban unidos. Su peso pasa de {antes} a {peso}.' }
 };
 
 export const casosLimiteGrafo = [

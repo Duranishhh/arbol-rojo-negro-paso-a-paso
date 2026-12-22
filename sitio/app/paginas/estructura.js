@@ -36,8 +36,9 @@ async function montar() {
 		laboratorio.pausar();
 		laboratorio.cerrarPregunta();
 		sesion.empezar(sesion.idVariante, escenario.parametros || {});
-		if (escenario.ajustes) {
-			sesion.ajustar(escenario.ajustes);
+		const ajustes = { ...vistaInicial(), ...escenario.ajustes };
+		if (Object.keys(ajustes).length > 0) {
+			sesion.ajustar(ajustes);
 		}
 		const preparar = escenario.preparar || [];
 		sesion.ejecutarVarias([...preparar, ...escenario.mostrar], preparar.length);
@@ -56,6 +57,12 @@ async function montar() {
 		reto: r => cargar({ parametros: r.parametros, preparar: r.preparar || [], mostrar: [] }),
 		solucion: r => cargar({ parametros: r.parametros, preparar: r.preparar, mostrar: r.solucion })
 	});
+
+	/** En pantallas estrechas, la vista que mejor cabe, si el alumno no eligió otra. */
+	function vistaInicial() {
+		const { vistaMovil } = sesion.variante;
+		return vistaMovil && !sesion.elegidos.vista && innerWidth < 720 ? { vista: vistaMovil } : {};
+	}
 
 	const variantes = Object.values(estructura.variantes);
 	const selector = variantes.length > 1 && h('div.variantes', { role: 'radiogroup', 'aria-label': 'Variante' }, variantes.map(v =>
@@ -83,10 +90,10 @@ async function montar() {
 				}
 			}, (p.opciones || Array.from({ length: p.max - p.min + 1 }, (_, i) => [p.min + i, String(p.min + i)])).map(([valor, rotulo]) =>
 				h('option', { value: String(valor), selected: valor === sesion.parametros[nombre] }, rotulo))))),
-			v.vistas && h('label.opcion', {}, h('span', {}, 'Vista'), h('select.campo', { onchange: e => sesion.ajustar({ vista: e.target.value }) },
+			v.vistas && h('label.opcion', {}, h('span', {}, 'Vista'), h('select.campo', { onchange: e => sesion.elegir({ vista: e.target.value }) },
 				Object.entries(v.vistas).map(([id, vista]) => h('option', { value: id, selected: (sesion.ajustes.vista || Object.keys(v.vistas)[0]) === id }, vista.titulo)))),
 			...Object.entries(v.ajustes || {}).map(([nombre, a]) => h('label.opcion.casilla-opcion', {},
-				h('input', { type: 'checkbox', checked: Boolean(sesion.ajustes[nombre]), onchange: e => sesion.ajustar({ [nombre]: e.target.checked }) }), h('span', {}, a.titulo))),
+				h('input', { type: 'checkbox', checked: Boolean(sesion.ajustes[nombre]), onchange: e => sesion.elegir({ [nombre]: e.target.checked }) }), h('span', {}, a.titulo))),
 			botonIcono('enlace', 'Copiar un enlace a este punto', e => compartir(e.currentTarget))
 		].filter(Boolean));
 	}

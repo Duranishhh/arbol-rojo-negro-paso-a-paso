@@ -41,10 +41,11 @@ function insigniaDeEstado(estado, x, y) {
 	return svg('g', { class: 'insignia-estado', transform: `translate(${x} ${y})` }, svg('circle', { r: 8 }), svg('path', { d: GLIFOS[estado] }));
 }
 
-function chip(contenido, x, y) {
-	const w = Math.max(18, contenido.length * 7 + 8);
-	return svg('g', { class: 'chip-nodo', transform: `translate(${x} ${y})` },
-		svg('rect', { x: -w / 2, y: -9, width: w, height: 18, rx: 9 }), texto('mono', contenido));
+function chip(contenido, x, y, grande = false) {
+	const [ancho, alto] = grande ? [9, 23] : [7, 18];
+	const w = Math.max(alto, contenido.length * ancho + 8);
+	return svg('g', { class: `chip-nodo${grande ? ' grande' : ''}`, transform: `translate(${x} ${y})` },
+		svg('rect', { x: -w / 2, y: -alto / 2, width: w, height: alto, rx: alto / 2 }), texto('mono', contenido));
 }
 
 const caja = (w, h, rx, clase, m = 0) => svg('rect', { class: clase, x: -w / 2 - m, y: -h / 2 - m, width: Math.max(0, w + 2 * m), height: Math.max(0, h + 2 * m), rx: Math.max(0, rx + m) });
@@ -81,7 +82,8 @@ export const DIBUJOS = {
 			}
 		}
 		if (p.insignia !== undefined) {
-			partes.push(chip(p.insignia, p.w / 2 + 2, p.h / 2 - 2));
+			const [vertical, lado] = (p.insigniaEn || 'abajo-der').split('-');
+			partes.push(chip(p.insignia, (lado === 'izq' ? -1 : 1) * (p.w / 2 + 2), (vertical === 'arriba' ? -1 : 1) * (p.h / 2 - 2), p.insigniaGrande));
 		}
 		if (p.pie !== undefined) {
 			partes.push(texto('mono pie', p.pie, p.h / 2 + 15));

@@ -19,8 +19,14 @@ export class Sesion {
 	constructor(estructura, { variante, parametros = {}, ajustes = {} } = {}) {
 		this.estructura = estructura;
 		this.oyentes = new Set();
-		this.ajustes = { ...ajustes };
+		this.elegidos = { ...ajustes };
 		this.empezar(variante, parametros);
+	}
+
+	/** Un ajuste hecho por el alumno: se conserva al cambiar de ejemplo. */
+	elegir(cambios) {
+		Object.assign(this.elegidos, cambios);
+		this.ajustar(cambios);
 	}
 
 	/** Descarta todo y empieza con una estructura vacía. */
@@ -31,6 +37,8 @@ export class Sesion {
 		for (const [nombre, p] of Object.entries(this.variante.parametros || {})) {
 			this.parametros[nombre] = parametros[nombre] ?? p.inicial;
 		}
+		// Lo que un ejemplo ajustó no se queda puesto; lo que eligió el alumno, sí.
+		this.ajustes = { ...this.elegidos };
 		for (const [nombre, a] of Object.entries(this.variante.ajustes || {})) {
 			this.ajustes[nombre] = this.ajustes[nombre] ?? a.inicial;
 		}

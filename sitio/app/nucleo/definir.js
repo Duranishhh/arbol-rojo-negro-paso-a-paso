@@ -24,6 +24,7 @@ export function definir(e) {
 				exigir(campo.tipo !== 'opcion' || campo.opciones?.length, donde, `el campo ${campo.nombre} de ${nombre} necesita opciones`);
 			}
 		}
+		exigir(!v.vistaMovil || v.vistas?.[v.vistaMovil], donde, `vistaMovil es ${v.vistaMovil}, que no está en vistas`);
 		exigir(Array.isArray(v.reglas) && v.reglas.every(r => r.texto && typeof r.revisar === 'function'), donde, 'cada regla necesita texto y revisar');
 		exigir(v.escenarios?.length > 0, donde, 'hace falta al menos un escenario');
 		for (const s of v.escenarios) {

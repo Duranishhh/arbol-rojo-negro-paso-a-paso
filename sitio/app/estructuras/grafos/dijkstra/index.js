@@ -55,6 +55,7 @@ const colaOrdenada = {
 const comun = {
 	dibujar,
 	arrastrar,
+	vistaMovil: 'grafo',
 	vistas: { tabla: { titulo: 'Grafo y tabla', dibujar }, grafo: { titulo: 'Solo el grafo', dibujar: dibujarSinTabla } },
 	parametros: PARAMETROS,
 	operaciones,

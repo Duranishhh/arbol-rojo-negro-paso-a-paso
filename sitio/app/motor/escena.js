@@ -226,8 +226,8 @@ export class Escena {
 
 	pintarArista(actor, { girar, crecer, salir }) {
 		const p = actor.pieza;
-		const o = this.buscar(p.de);
-		const d = this.buscar(p.a);
+		const o = this.buscar(p.de, actor.sale);
+		const d = this.buscar(p.a, actor.sale);
 		if (!o || !d) {
 			actor.el.style.opacity = 0;
 			return;
@@ -242,8 +242,8 @@ export class Escena {
 			alfa = Math.min(1, crecer * 3);
 			avance = crecer;
 		}
-		let r = trazar(p, o.pieza, o.val, d.pieza, d.val, p.ruta === 'bajo' || p.ruta === 'sobre' || p.ruta === 'lazo' ? 1 : avance);
-		const viejo = actor.anterior && girar < 1 && this.buscar(actor.anterior.a);
+		let r = trazar(p, o.pieza, o.val, d.pieza, d.val, p.ruta === 'recta' || p.ruta === 'arco' ? avance : 1);
+		const viejo = actor.anterior && girar < 1 && this.buscar(actor.anterior.a, true);
 		if (viejo && p.ruta === 'recta' && actor.anterior.ruta === 'recta') {
 			// La flecha gira de su destino anterior al nuevo.
 			const v = trazar(actor.anterior, o.pieza, o.val, viejo.pieza, viejo.val);
@@ -260,8 +260,10 @@ export class Escena {
 		actor.el.style.opacity = alfa === 1 ? '' : red(alfa * Math.min(o.val.alfa ?? 1, d.val.alfa ?? 1));
 	}
 
-	buscar(clave) {
-		return this.actores.get(clave) || this.actores.get(`saliente:${clave}`);
+	/** Un enlace que se va mira primero a los que se van: su clave puede ser ya de otro. */
+	buscar(clave, seVa = false) {
+		const [actual, saliente] = [this.actores.get(clave), this.actores.get(`saliente:${clave}`)];
+		return seVa ? saliente || actual : actual || saliente;
 	}
 
 	/** Señala una pieza mientras se apunta a su valor en el texto. */

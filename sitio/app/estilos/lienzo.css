@@ -156,3 +156,5 @@
 	.escena text { fill: CanvasText; }
 	.anillo { stroke: Highlight !important; }
 }
+
+.chip-nodo.grande .mono { font-size: 14px; font-weight: 600; }

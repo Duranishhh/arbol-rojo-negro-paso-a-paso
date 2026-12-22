@@ -102,6 +102,8 @@ Disposiciones ya hechas (en `sitio/app/vista/figura.js`, donde están todas las 
 
 Piezas sueltas: `nodo`, `casilla`, `valor`, `ficha`, `arista`, `nulo`, `puntero`, `rotulo`, `tramo`, `ancla`, `region`, `linea`, `circulo`, `barra`, `sector`.
 
+Más opciones útiles: `l.reserva(id, x, y, w, h)` guarda sitio invisible para que el encuadre no salte entre pasos; la insignia de un nodo admite `insigniaEn: 'arriba-der'` (o cualquier esquina) e `insigniaGrande`; un enlace puede ir por fuera con `ruta: 'bajo' | 'sobre' | 'izq' | 'der'`; `l.cubetas` acepta `sig` y `primero` para dibujar los enlaces reales. En un anillo, un puntero sin `lado` se coloca solo por fuera.
+
 Los punteros con nombre se colocan solos: `l.puntero('cabeza', n.id, { fijo: true })` si es de la estructura; sin `fijo` si es una variable de la operación. Con destino `null` no se dibuja.
 
 El color de relleno (`tono`) es parte del dato: `rojo`, `negro`, `doble`, `a`, `b`, `c`, `d`, `tenue`, `vacio`, `borrada` (lápida). Los estados se ponen con las marcas, nunca con el tono.
@@ -122,6 +124,7 @@ El lienzo es apaisado, más o menos 2 de ancho por 1 de alto. Lo auxiliar suele 
 - `t` dice **qué pasa y por qué toca ahora**, en una o dos frases cortas (unas 20 palabras). Presente, voz activa, sin jerga que no se haya explicado.
 - `porque` (opcional) da la razón de fondo. Se despliega a petición.
 - `caso` (opcional) nombra el caso cuando la operación tiene varios.
+- `pregunta` (opcional) se lee **antes** de ver el paso, precedida de «¿Qué pasará ahora?». Tiene que preguntar por lo que está a punto de ocurrir, con todo lo necesario ya a la vista, y nunca por algo que el dibujo ya enseña.
 - **Nada de código**: ni nombres de variables, ni corchetes, ni `null`, ni `i++`. «Nulo», «la posición 3», «el siguiente de 7».
 - Nunca «el nodo resaltado»: se nombra por su valor.
 - Vocabulario del sitio: arreglo, casilla, posición, puntero, enlace, nulo, nodo, cabeza y cola (lista), cima y base (pila), frente y final (cola), raíz, hoja, padre, hijo, altura, giro, montículo, cubeta, colisión, vértice, arista. «Clave» en tablas y árboles multicamino; «valor» en el resto.
@@ -145,6 +148,8 @@ export default definir({
 			parametros: { capacidad: { titulo: 'Capacidad', min: 4, max: 10, inicial: 6 } },
 			ajustes: { nulos: { titulo: 'Mostrar hojas nulas', inicial: false } },
 			vistas: { arbol: { titulo: 'Árbol', dibujar: a }, arreglo: { titulo: 'Arreglo', dibujar: b } },
+			vistaMovil: 'arbol',                 // la que se abre en pantallas estrechas (opcional)
+			leyenda: { activo: 'La cima' },      // cambia el rótulo de un estado (opcional)
 			operaciones: { apilar: { titulo: 'Apilar', principal: true, campos: [numero()] }, desapilar: { titulo: 'Desapilar' } },
 			reglas: [{ texto: 'La cima nunca pasa de la última casilla.', revisar: m => m.cima < m.casillas.length }],
 			escenarios: [{ titulo, texto, parametros?, preparar: […], mostrar: […], muestra: ['clave'] }],
@@ -160,6 +165,12 @@ export default definir({
 - **Escenarios**: de 3 a 6. El primero es lo que se ve al entrar: el caso más representativo, no el trivial. Los demás enseñan los casos especiales. `muestra` son las claves que promete enseñar, y se comprueba.
 - **Retos**: 1 o 2, con un objetivo que se pueda verificar y una solución que funcione.
 - **casosLimite**: secuencias solo para las pruebas (vacía, un elemento, llena, repetidos).
+
+Cada variante puede tener también sus propios `estados`, `costes`, `memoria` y `contadores`.
+
+Si hay dos zonas en paralelo, en el móvil quedan pequeñas: ofrece una vista con una sola y ponla en `vistaMovil`.
+
+Para grafos con pesos, `_comun/grafo.js` admite `static conPeso = true` en la clase (con `textosPeso` en los textos), `static ejemplos = {…}` para grafos propios, y `operacionesEditar({ conPeso: true, minimo: -9 })` para pesos negativos.
 
 ## 6. Pruebas
 
@@ -192,6 +203,9 @@ Para comprobar una sola: `node --test tests/estructuras/pila.test.js` y `node he
 ```bash
 node herramientas/capturar.mjs pila --ejemplo 0 --mosaico     # todos los pasos en una imagen
 node herramientas/capturar.mjs pila --variante dinamica --ejemplo 1 --pasos 3 --movil
+node herramientas/capturar.mjs pila --acciones apilar~4_apilar~9_desapilar --param capacidad=4 --mosaico
 ```
+
+`--acciones` separa las operaciones con `_` y los valores con `~`. También hay `--vista`, `--ajuste nulos=true`, `--tema oscuro` y `--panel guia`.
 
 Hay que mirar el mosaico de **cada** escenario: que el dibujo muestre lo que dice la frase, que nada se pise y que se entienda sin conocer la estructura.

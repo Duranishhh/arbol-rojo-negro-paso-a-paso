@@ -225,12 +225,14 @@ export class Laboratorio {
 	actualizar(animar = true) {
 		const { sesion } = this;
 		const cuadro = sesion.cuadro;
+		// Primero los contadores: el dibujo se encuadra dejándoles el sitio que ocupan.
+		this.pintarMedidores(cuadro);
+		this.escena.pie = Math.max(this.escena.pie, 48, this.medidores.offsetHeight + 20);
 		this.animacion = this.escena.mostrar(cuadro.figura, {
 			animar: animar && this.velocidad !== 0, velocidad: this.velocidad || 1, encuadre: this.encuadreDe()
 		});
 		this.escena.raiz.setAttribute('aria-label', cuadro.descripcion || 'Dibujo de la estructura');
 		this.pintarFrase(cuadro);
-		this.pintarMedidores(cuadro);
 		this.pintarReproduccion();
 		this.opciones.alCambiar?.();
 	}

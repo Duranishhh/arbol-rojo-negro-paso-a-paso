@@ -123,6 +123,7 @@ const circular = {
 	resumen: 'Sobre un arreglo en el que, después de la última casilla, viene la primera.',
 	modelo: ColaCircular,
 	dibujar: dibujarCircular,
+	vistaMovil: 'anillo',
 	vistas: {
 		ambos: { titulo: 'Anillo y arreglo', dibujar: dibujarCircular },
 		anillo: { titulo: 'Solo el anillo', dibujar: dibujarSoloAnillo },

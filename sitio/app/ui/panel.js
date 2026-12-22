@@ -101,7 +101,7 @@ export class Panel {
 				h('button.enlace-boton', { type: 'button', onclick: () => { sesion.deshacerOperacion(); } }, icono('deshacer'), 'Deshacer')),
 			lista,
 			total > sesion.paso && !this.laboratorio.prediciendo && h('button.enlace-boton', { type: 'button', onclick: () => { this.verTodos = !this.verTodos; this.actualizar(); } },
-				this.verTodos ? 'Ocultar los pasos que faltan' : `Ver los ${total - sesion.paso} que faltan`),
+				this.verTodos ? 'Ocultar los pasos que faltan' : total - sesion.paso === 1 ? 'Ver el que falta' : `Ver los ${total - sesion.paso} que faltan`),
 			cuadro.descripcion && h('p.en-palabras', {}, h('strong', {}, 'En palabras: '), cuadro.descripcion)
 		].filter(Boolean));
 		const actual = lista.querySelector('.actual');

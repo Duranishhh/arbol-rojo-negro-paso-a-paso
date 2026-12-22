@@ -102,6 +102,22 @@ export function trazar(arista, origen, cajaO, destino, cajaD, avance = 1) {
 		};
 	}
 
+	if (ruta === 'der' || ruta === 'izq') {
+		const s = ruta === 'der' ? 1 : -1;
+		const a = puerto(origen, cajaO, arista.puerto ?? ruta);
+		const b = puerto(destino, cajaD, arista.puertoFin ?? ruta, margen);
+		const limite = s > 0
+			? Math.max(cajaO.x + cajaO.w / 2, cajaD.x + cajaD.w / 2) + 30 + (arista.desvio || 0)
+			: Math.min(cajaO.x - cajaO.w / 2, cajaD.x - cajaD.w / 2) - 30 - (arista.desvio || 0);
+		const r = Math.min(REDONDEO, Math.abs(b[1] - a[1]) / 2 || REDONDEO, Math.abs(limite - a[0]) / 2);
+		const v = Math.sign(b[1] - a[1]) || 1;
+		return {
+			d: `M${n(a[0])} ${n(a[1])}H${n(limite - s * r)}Q${n(limite)} ${n(a[1])} ${n(limite)} ${n(a[1] + v * r)}` +
+				`V${n(b[1] - v * r)}Q${n(limite)} ${n(b[1])} ${n(limite - s * r)} ${n(b[1])}H${n(b[0])}`,
+			fin: b, angulo: s > 0 ? 180 : 0, medio: [limite, (a[1] + b[1]) / 2]
+		};
+	}
+
 	const curva = ruta === 'arco' ? arista.curva || 0.2 : 0;
 	const pa = puerto(origen, cajaO, arista.puerto);
 	const pb = puerto(destino, cajaD, arista.puertoFin, margen);

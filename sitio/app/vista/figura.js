@@ -41,14 +41,15 @@ export class Lapiz {
 	/**
 	 * Nodo de árbol o vértice.
 	 * tono: normal, rojo, negro, doble, tenue, tinta, vacio.
-	 * insignia: texto pequeño abajo a la derecha (altura, equilibrio...).
+	 * insignia: texto pequeño abajo a la derecha (altura, equilibrio...). Con
+	 * insigniaEn se elige otra esquina ('abajo-izq', 'arriba-der', 'arriba-izq').
 	 * pie: texto debajo (distancia, prioridad...). doble: contorno doble (fin de palabra).
 	 */
-	nodo(id, x, y, { texto = '', tono = 'normal', forma = 'circulo', w, h, insignia, pie, doble, estado, desde } = {}) {
+	nodo(id, x, y, { texto = '', tono = 'normal', forma = 'circulo', w, h, insignia, insigniaEn, insigniaGrande, pie, doble, estado, desde } = {}) {
 		const t = texto === null ? '' : mostrar(texto);
 		const ancho = w ?? (forma === 'punto' ? 14 : anchoNodo(t));
 		return this.poner('nodo', id, {
-			x, y, w: ancho, h: h ?? (forma === 'punto' ? 14 : NODO), texto: t, tono, forma, insignia: aTexto(insignia), pie: aTexto(pie), doble, estado, desde
+			x, y, w: ancho, h: h ?? (forma === 'punto' ? 14 : NODO), texto: t, tono, forma, insignia: aTexto(insignia), insigniaEn, insigniaGrande, pie: aTexto(pie), doble, estado, desde
 		});
 	}
 
@@ -88,8 +89,8 @@ export class Lapiz {
 	 *
 	 * puerto, puertoFin: nombre de un campo de ficha, 'arriba', 'abajo', 'izq',
 	 * 'der', 'centro' o { dx, dy }. Sin puerto, de borde a borde.
-	 * ruta: recta, arco (curva positiva o negativa), bajo, sobre (con desvio para
-	 * alejarla), lazo.
+	 * ruta: recta, arco (curva positiva o negativa), lazo, o por fuera: bajo,
+	 * sobre, izq, der (con desvio para alejarla).
 	 */
 	arista(id, de, a, { puerto, puertoFin, flecha = true, ruta = 'recta', curva = 0, desvio = 0, peso, tono = 'normal', trazo = 'solido', estado } = {}) {
 		return this.poner('arista', id, {
@@ -112,7 +113,7 @@ export class Lapiz {
 			return null;
 		}
 		return this.poner('puntero', `puntero:${nombre}`, {
-			x: 0, y: 0, a: this.claveDe(a), lado: lado ?? (fijo ? 'arriba' : 'abajo'), fijo, texto: texto ?? nombre,
+			x: 0, y: 0, a: this.claveDe(a), lado: lado ?? (fijo ? 'arriba' : 'abajo'), automatico: lado === undefined, fijo, texto: texto ?? nombre,
 			w: Math.ceil(medir(texto ?? nombre, 13) + 18), h: 22, estado
 		});
 	}
@@ -132,6 +133,11 @@ export class Lapiz {
 	/** Marca invisible a la que puede apuntar un puntero o un enlace. */
 	ancla(id, x, y, w = 0, h = 0) {
 		return this.poner('ancla', id, { x, y, w, h });
+	}
+
+	/** Sitio reservado: no se ve, pero cuenta para que el encuadre no salte. */
+	reserva(id, x, y, w, h) {
+		return this.poner('ancla', id, { x, y, w, h, cuenta: true });
 	}
 
 	/** Rectángulo de fondo: regiones del plano, bloques, páginas. */
@@ -208,8 +214,11 @@ export class Lapiz {
 	 * datos: lista de datos del modelo o null. Las casillas se llaman nombre[i].
 	 */
 	fila(nombre, datos, {
-		x = 0, y = 0, w = CELDA, h = CELDA, indices = true, vertical = false, tono, tonoValor, texto, base = 0, insignia, extremos = false
+		x = 0, y = 0, w, h = CELDA, indices = true, vertical = false, tono, tonoValor, texto, base = 0, insignia, extremos = false
 	} = {}) {
+		// Casillas iguales, tan anchas como pida el valor más largo.
+		const largo = Math.max(0, ...datos.map((d, i) => (d ? medir(texto?.(d, i) ?? mostrar(d.v)) : 0)));
+		w = Math.max(w ?? CELDA, Math.ceil(largo) + 18);
 		const n = datos.length;
 		const pos = i => (vertical ? [x, y - i * h] : [x + (i - (n - 1) / 2) * w, y]);
 		datos.forEach((dato, i) => {
@@ -240,7 +249,7 @@ export class Lapiz {
 	 */
 	arbol(raiz, {
 		hijos = n => [n.izq, n.der], campos = ['izq', 'der'], x = 0, y = 0, nivel = NIVEL, separacion = 16,
-		texto = n => n.v, tono, insignia, pie, doble, forma, flecha = false, nulos = false, peso, tonoArista, estado, w
+		texto = n => n.v, tono, insignia, insigniaEn, insigniaGrande, pie, doble, forma, flecha = false, nulos = false, peso, tonoArista, estado, w
 	} = {}) {
 		const nombreCampo = i => campos[i] ?? `h${i}`;
 		const conHojas = n => (hijos(n) || []).map((h, i) => h || (nulos ? { hoja: true, hueco: true, id: `${n.id}.${nombreCampo(i)}.nulo` } : null));
@@ -254,7 +263,7 @@ export class Lapiz {
 			}
 			else {
 				this.nodo(nodo.id, cx, cy, {
-					texto: texto(nodo) ?? '', tono: tono?.(nodo), insignia: insignia?.(nodo), pie: pie?.(nodo),
+					texto: texto(nodo) ?? '', tono: tono?.(nodo), insignia: insignia?.(nodo), insigniaEn: insigniaEn?.(nodo), insigniaGrande, pie: pie?.(nodo),
 					doble: doble?.(nodo), forma: forma?.(nodo), estado: estado?.(nodo), desde: nodo.desde, w
 				});
 			}
@@ -319,8 +328,10 @@ export class Lapiz {
 			if (padre) {
 				const f = cortes.get(padre);
 				const n = claves(padre).length;
+				// En los extremos se mete un poco, para no salir de la esquina redondeada.
+				const tope = ancho(padre) / 2 - 8;
 				this.arista(`${padre.id}.h${indice}`, padre.id, nodo.id, {
-					puerto: { dx: f[Math.min(indice, n)], dy: alto / 2 }, puertoFin: 'arriba', flecha: false
+					puerto: { dx: Math.max(-tope, Math.min(tope, f[Math.min(indice, n)])), dy: alto / 2 }, puertoFin: 'arriba', flecha: false
 				});
 			}
 		}
@@ -460,8 +471,10 @@ export class Lapiz {
 	/**
 	 * Tabla hash con encadenamiento o cubetas de cualquier tipo.
 	 * cubetas: lista de listas de nodos; cada una crece hacia la derecha.
+	 * Los enlaces siguen el orden de la lista. Si se dan sig(n) y primero(i),
+	 * se dibujan los de verdad, aunque se salten a alguien.
 	 */
-	cubetas(nombre, cubetas, { x = 0, y = 0, w = 40, h = 40, salto = 54, etiqueta = i => i, campo = n => ({ texto: n.v }), tono, hueco = 30 } = {}) {
+	cubetas(nombre, cubetas, { x = 0, y = 0, w = 40, h = 40, salto = 54, etiqueta = i => i, campo = n => ({ texto: n.v }), tono, hueco = 30, sig, primero } = {}) {
 		cubetas.forEach((cadena, i) => {
 			const cy = y + i * salto;
 			const id = `${nombre}[${i}]`;
@@ -470,13 +483,26 @@ export class Lapiz {
 			let anterior = null;
 			cadena.forEach((n, k) => {
 				const ficha = this.ficha(n.id, 0, cy, {
-					campos: [{ nombre: 'dato', ...campo(n) }, { nombre: 'sig', enlace: true, nulo: k === cadena.length - 1 }], h: 36, tono: tono?.(n), desde: n.desde
+					campos: [{ nombre: 'dato', ...campo(n) }, { nombre: 'sig', enlace: true, nulo: sig ? sig(n) === null : k === cadena.length - 1 }], h: 36, tono: tono?.(n), desde: n.desde
 				});
 				ficha.x = cursor + ficha.w / 2;
 				cursor += ficha.w + hueco;
-				this.arista(anterior ? `${anterior.id}.sig` : `${id}.sig`, anterior ? anterior.id : id, n.id, { puerto: anterior ? 'sig' : 'centro' });
+				if (!sig) {
+					this.arista(anterior ? `${anterior.id}.sig` : `${id}.sig`, anterior ? anterior.id : id, n.id, { puerto: anterior ? 'sig' : 'centro' });
+				}
 				anterior = n;
 			});
+			if (sig) {
+				const orden = new Map(cadena.map((n, k) => [n.id, k]));
+				const enlazar = (de, desde, a, puerto) => {
+					if (a && orden.has(a.id)) {
+						const lejos = orden.get(a.id) !== desde + 1;
+						this.arista(`${de}.sig`, de, a.id, { puerto, ...(lejos ? { ruta: 'sobre', puertoFin: 'arriba', desvio: -14 } : {}) });
+					}
+				};
+				enlazar(id, -1, primero ? primero(i) : cadena[0], 'centro');
+				cadena.forEach((n, k) => enlazar(n.id, k, sig(n), 'sig'));
+			}
 		});
 	}
 
@@ -557,6 +583,10 @@ export class Lapiz {
 			if (!d) {
 				throw new Error(`El puntero ${p.clave} apunta a ${p.a}, que no está en la figura`);
 			}
+			if (d.tipo === 'sector' && p.automatico) {
+				this.apuntarSector(p, d, ocupados);
+				continue;
+			}
 			const sitio = `${p.a}|${p.lado}`;
 			const previos = ocupados.get(sitio) || 0;
 			const margen = 20 + (p.lado === 'abajo' && (d.indice || d.pie) && (d.ladoIndice ?? 'abajo') === 'abajo' ? 18 : 0);
@@ -575,6 +605,27 @@ export class Lapiz {
 			}
 			p.primero = previos === 0;
 		}
+	}
+
+	/** En un anillo, el puntero se pone por fuera, en la dirección del sector. */
+	apuntarSector(p, d, ocupados) {
+		const angulo = ((d.a1 + d.a2) / 2 - 90) * Math.PI / 180;
+		const [c, s] = [Math.cos(angulo), Math.sin(angulo)];
+		const previos = ocupados.get(p.a) || 0;
+		const r = d.r2 + (d.indice === undefined ? 6 : 24);
+		const [bx, by] = [d.cx + r * c, d.cy + r * s];
+		p.lado = Math.abs(s) > 0.5 ? (s < 0 ? 'arriba' : 'abajo') : c < 0 ? 'izq' : 'der';
+		if (p.lado === 'arriba' || p.lado === 'abajo') {
+			p.x = bx;
+			p.y = by + Math.sign(s) * (14 + p.h / 2 + previos * (p.h + 4));
+			ocupados.set(p.a, previos + 1);
+		}
+		else {
+			p.x = bx + Math.sign(c) * (14 + p.w / 2);
+			p.y = by + previos * (p.h + 4);
+			ocupados.set(p.a, previos + 1);
+		}
+		p.primero = previos === 0;
 	}
 
 	terminar() {
@@ -620,8 +671,9 @@ function desplazar(p, dx, dy) {
 export function cajaDe(p) {
 	switch (p.tipo) {
 		case 'arista':
-		case 'ancla':
 			return null;
+		case 'ancla':
+			return p.cuenta ? { x1: p.x - p.w / 2, y1: p.y - p.h / 2, x2: p.x + p.w / 2, y2: p.y + p.h / 2 } : null;
 		case 'linea':
 			return { x1: Math.min(p.x, p.x2), y1: Math.min(p.y, p.y2), x2: Math.max(p.x, p.x2), y2: Math.max(p.y, p.y2) };
 		case 'sector':

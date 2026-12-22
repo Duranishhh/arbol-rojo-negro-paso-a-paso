@@ -179,11 +179,11 @@ function seRepite(estructura, idVariante, donde) {
 		return;
 	}
 	const contar = traza => traza.map(c => `${c.clave} ${JSON.stringify(c.datos)} ${JSON.stringify([...c.figura.piezas.values()])}`);
-	const final = JSON.stringify(sesion.modelo.fotografiar());
+	const final = sesion.modelo.fotografiar();
 	const antes = sesion.historial.map((_, i) => contar(sesion.trazaDe(i)));
 	sesion.historial.forEach(e => { e.traza = null; });
 	sesion.historial.forEach((e, i) => assert.deepEqual(contar(sesion.trazaDe(i)), antes[i], `${donde}: repetir ${e.nombre} no da los mismos pasos`));
-	assert.equal(JSON.stringify(sesion.modelo.fotografiar()), final, `${donde}: mirar hacia atrás cambia el estado`);
+	assert.deepEqual(sesion.modelo.fotografiar(), final, `${donde}: mirar hacia atrás cambia el estado`);
 
 	sesion.irAOperacion(sesion.historial.length - 1);
 	const { operaciones } = estructura.variantes[idVariante];
@@ -191,7 +191,7 @@ function seRepite(estructura, idVariante, donde) {
 	const leidas = leerAcciones(escribirAcciones(sesion.acciones, operaciones), operaciones, otra.modelo);
 	assert.deepEqual(leidas, sesion.acciones, `${donde}: un enlace compartido no conserva las operaciones`);
 	otra.ejecutarVarias(leidas, Infinity);
-	assert.equal(JSON.stringify(otra.modelo.fotografiar()), final, `${donde}: abrir un enlace no llega al mismo estado`);
+	assert.deepEqual(otra.modelo.fotografiar(), final, `${donde}: abrir un enlace no llega al mismo estado`);
 }
 
 function revisarTextos(estructura, vistas, preguntadas) {

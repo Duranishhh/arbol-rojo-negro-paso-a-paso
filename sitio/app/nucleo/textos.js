@@ -9,7 +9,7 @@ export function resumir(dato) {
 	}
 	if (typeof dato === 'object') {
 		if ('texto' in dato) {
-			return { texto: String(dato.texto), id: dato.id };
+			return { texto: mostrar(dato.texto), id: dato.id };
 		}
 		if ('v' in dato) {
 			return { texto: mostrar(dato.v), id: dato.id };
