@@ -1,92 +1,68 @@
-# Árbol rojo-negro, paso a paso
+# Estructuras de datos, paso a paso
 
-**[▶ Demo en vivo](https://duranishhh.github.io/arbol-rojo-negro-paso-a-paso/)**
+**[▶ Abrir el laboratorio](https://duranishhh.github.io/estructuras-de-datos-paso-a-paso/)**
 
-Visualización interactiva y **paso a paso** de un árbol rojo-negro (insertar, buscar, eliminar y recorrido en orden), pensada para explicarlo en clase.
+Un laboratorio visual, en español, para aprender estructuras de datos viéndolas cambiar. Eliges una, haces operaciones y avanzas a tu ritmo: cada paso dice **qué ha cambiado y por qué**. Sin una línea de código.
 
-Es un *fork* mejorado de las [Data Structure Visualizations de David Galles (USF)](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html): interfaz en español rediseñada para que quepa en pantalla sin scroll, narración escrita de cada paso con el caso del algoritmo que se está aplicando, historial navegable, validación automática de las propiedades del árbol y varias correcciones sobre el algoritmo original.
+De los arreglos y las listas a los árboles B, los grafos o los filtros de Bloom: 166 estructuras en 17 familias, muchas con varias versiones (estática y dinámica, simple y doble, lineal y circular).
 
-## Cómo ejecutarlo
+## Qué se puede hacer
 
-**En línea** — entra en **[duranishhh.github.io/arbol-rojo-negro-paso-a-paso](https://duranishhh.github.io/arbol-rojo-negro-paso-a-paso/)**. GitHub Pages la actualiza con cada push a `main`, siempre que pasen las pruebas.
+- **Avanzar y retroceder** paso a paso, o saltar a cualquier punto.
+- **Predecir:** antes de cada decisión se detiene y pregunta qué va a pasar.
+- **Ver las reglas en vivo:** cuándo se rompen por un momento y cuándo vuelven a cumplirse.
+- **Contar el trabajo:** comparaciones, movimientos, giros, enlaces cambiados.
+- **Resolver retos:** «provoca un giro doble con tres inserciones».
+- **Poner dos a la vez** con las mismas operaciones y mirar la diferencia.
+- **Compartir un punto exacto** con un enlace.
 
-**Local** — todo el código está en la carpeta [`viz/`](viz/).
+Funciona en el móvil, con teclado, con tema claro y oscuro, y no necesita cuenta: lo que ya has visto se guarda en tu navegador.
 
-1. Abre [`viz/index.html`](viz/index.html) en el navegador (doble clic o arrastrar el archivo).
+## Abrirlo en tu ordenador
 
-2. Opcional — servidor local (por si tu navegador restringe `file://`):
-
-```bash
-cd viz && python -m http.server 8080
-```
-
-Luego entra en `http://localhost:8080/`.
-
-> Si tras actualizar el código ves la versión antigua, fuerza la recarga con `Ctrl+F5`. Los recursos llevan un `?v=N` en [`viz/index.html`](viz/index.html): súbelo cuando publiques cambios para invalidar la caché de los alumnos.
-
-## Cómo se usa
-
-- Escribe un número y pulsa **Insertar** (o `Enter`), **Buscar** o **Eliminar**.
-- **Recorrido** imprime los valores en orden; **Demo 1→19** reinicia el árbol y muestra cómo apenas crece la altura; **Limpiar** lo vacía.
-- La animación **arranca en pausa**: cada pulsación de **Siguiente** avanza un paso y el panel inferior explica exactamente qué está pasando y en qué caso del algoritmo estás.
-- **Historial** despliega los pasos anteriores de la operación en curso.
-- **Reglas y atajos** (arriba a la derecha) recuerda las cinco propiedades del árbol.
-- El botón **🌐 English / Español** cambia el idioma de toda la interfaz, incluida la explicación del paso que estés viendo. La elección se recuerda entre visitas.
-
-Atajos: `→` siguiente · `←` anterior · `Espacio` reproducir/pausar · `Inicio`/`Fin` principio o final · `Esc` cerrar la ayuda.
-
-## Estructura
-
-| Qué | Dónde |
-|-----|--------|
-| Lógica del árbol, narración de los pasos y controles | [`viz/algorithm/RedBlack.js`](viz/algorithm/RedBlack.js) |
-| Clase base de algoritmos (Galles) | [`viz/algorithm/Algorithm.js`](viz/algorithm/Algorithm.js) |
-| Panel de pasos, historial, zoom, idioma y atajos | [`viz/ui/interfaz.js`](viz/ui/interfaz.js) |
-| Diccionario de textos (español e inglés) | [`viz/ui/idiomas.js`](viz/ui/idiomas.js) |
-| Motor de animación y cámara del lienzo | [`viz/animation/`](viz/animation/) |
-| Entrada HTML | [`viz/index.html`](viz/index.html) |
-| Estilos | [`viz/css/visualization.css`](viz/css/visualization.css) |
-| Pruebas automáticas | [`tests/`](tests/) |
-| Publicación en GitHub Pages | [`.github/workflows/publicar.yml`](.github/workflows/publicar.yml) |
-
-### Cómo funciona la narración
-
-El algoritmo nunca emite un paso mudo: todo pasa por `RedBlack.prototype.paso(caso, clave, args, estado)`, que emite el mensaje y su `Step` juntos. Y no emite texto, sino la **clave** del mensaje y sus argumentos: quien traduce es el panel, al pintar. Por eso cambiar de idioma reescribe también el paso que ya está en pantalla y todo el historial, sin rehacer la animación.
-
-El mensaje viaja por el "canal de narración" (la etiqueta con identificador `0`, que no se dibuja en el lienzo) hasta `ObjectManager.setText`, que lo reenvía al panel HTML. Como el mecanismo de deshacer del motor también termina llamando a `setText`, el panel se sincroniza igual hacia delante que hacia atrás.
-
-El formato interno del mensaje es `faseClave§§casoClave§§textoClave§§args§§estado§§argsEstado`.
-
-### Cómo añadir o cambiar textos
-
-Todos los textos visibles viven en [`viz/ui/idiomas.js`](viz/ui/idiomas.js), con una entrada por clave en `es` y en `en` (`{0}`, `{1}`… son los argumentos). El HTML estático se traduce con los atributos `data-i18n`, `data-i18n-title`, `data-i18n-aria` y `data-i18n-html`. Si una clave falta en inglés se usa el español como respaldo, y si falta en ambos se muestra la clave, así que un olvido se ve enseguida.
-
-### Validación de propiedades
-
-Al terminar cada operación, `validarPropiedades()` comprueba las invariantes del árbol (raíz negra, sin dos rojos consecutivos, sin dobles negros pendientes y altura negra uniforme). El resultado se muestra como `✓ Propiedades verificadas` o como un aviso en el panel de pasos.
-
-### Pruebas
+Hace falta [Node.js](https://nodejs.org/), sin instalar nada más:
 
 ```bash
-node --test
+node herramientas/servir.mjs
 ```
 
-Se lanzan desde la raíz del proyecto y solo necesitan Node.js (probado con la versión 24), sin instalar nada. Insertan y eliminan miles de valores al azar comprobando las propiedades del árbol y que el dibujo coincide con la estructura, y revisan también el deshacer, el historial, la cámara, el campo numérico y los textos de los dos idiomas.
+Y entra en `http://localhost:8080/`. Con doble clic no funciona, porque los navegadores no cargan módulos de JavaScript desde un fichero suelto.
 
-### Casos del algoritmo
+## Cómo está hecho
 
-Los casos van numerados **en el orden en que ocurren** en la animación:
+HTML, CSS y JavaScript sin dependencias ni compilación. Cada capa solo conoce a las de su izquierda:
 
-- **Inserción** — Caso 1: tío rojo (recoloreo) · Caso 2: triángulo (rotación sobre el padre) · Caso 3: línea recta (rotación sobre el abuelo).
-- **Eliminación** (resolución del doble negro) — Caso 1: hermano rojo · Caso 2: hermano negro con hijos negros · Caso 3: sobrino cercano rojo · Caso 4: sobrino lejano rojo.
+```
+modelo  →  sesión  →  figura  →  motor  →  página
+(qué pasa)  (cuándo)   (qué se ve)  (cómo se mueve)
+```
 
-Más contexto sobre el sistema de visualizaciones original: [source / tutorial USF](https://www.cs.usfca.edu/~galles/visualization/source.html).
+| Carpeta | Qué hay |
+|---|---|
+| [`sitio/app/estructuras/`](sitio/app/estructuras/) | Una carpeta por estructura: `modelo`, `dibujo`, `textos`, `guia` e `index` |
+| [`sitio/app/nucleo/`](sitio/app/nucleo/) | La base de los modelos, la línea de tiempo y el contrato que cumplen todas |
+| [`sitio/app/vista/`](sitio/app/vista/) | El lápiz: casillas, nodos, listas, árboles, grafos y cómo se colocan |
+| [`sitio/app/motor/`](sitio/app/motor/) | Compara dos figuras y anima la diferencia, en SVG |
+| [`sitio/app/ui/`](sitio/app/ui/) y [`paginas/`](sitio/app/paginas/) | El laboratorio, la portada, el comparador y la guía visual |
+| [`tests/`](tests/) | La batería que pasa toda estructura y las pruebas propias de cada una |
+| [`herramientas/`](herramientas/) | Servidor local, capturas, pruebas en Chrome y publicación |
+
+La idea central es que **cada paso guarda un dibujo completo**. Avanzar, retroceder o cambiar de vista es ir a otra figura, y el motor deduce qué piezas se mueven, cuáles entran y cuáles salen. Quien escribe una estructura nunca anima nada: solo describe cómo está todo en ese momento.
+
+## Añadir una estructura
+
+Está explicado, con ejemplos, en [`docs/nueva-estructura.md`](docs/nueva-estructura.md).
+
+## Pruebas
+
+```bash
+node --test                      # lógica, dibujo y textos de todas las estructuras
+node herramientas/humo.mjs       # cada ejemplo, en Chrome
+node herramientas/interfaz.mjs   # la página, usada como lo haría un alumno
+```
+
+La batería ejecuta miles de operaciones al azar y comprueba que se cumplen las reglas de cada estructura, que el dibujo no se pisa, que ningún texto se queda sin mostrar y que cada ejemplo enseña lo que promete. GitHub la pasa entera antes de publicar.
 
 ## Licencia
 
-Este proyecto es una obra derivada y combina dos licencias:
-
-- Las **aportaciones de este repositorio** (rediseño de la interfaz, narración paso a paso, cámara del lienzo, validador de propiedades y correcciones del algoritmo) se publican bajo licencia MIT — ver [`LICENSE`](LICENSE).
-- El **motor de animación original** de David Galles (Copyright 2011, University of San Francisco) se distribuye bajo licencia FreeBSD / BSD de 2 cláusulas. Cada fichero afectado conserva su cabecera de licencia original.
-
-El detalle completo, con los textos de licencia y los ficheros que cubre cada una, está en [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+[MIT](LICENSE). El proyecto nació como una visualización del árbol rojo-negro sobre el motor de [David Galles (Universidad de San Francisco)](https://www.cs.usfca.edu/~galles/visualization/). El motor actual es nuevo, pero le debe la idea de animar cada paso como un bloque de cambios. La tipografía es Atkinson Hyperlegible, con licencia SIL OFL. Los detalles están en [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).

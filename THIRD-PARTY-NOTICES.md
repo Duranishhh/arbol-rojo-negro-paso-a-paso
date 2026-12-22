@@ -1,25 +1,22 @@
 # Avisos de terceros
 
-Este proyecto es una **obra derivada**. El fichero [`LICENSE`](LICENSE) (MIT) cubre las
-aportaciones propias de este repositorio: el rediseño de la interfaz, el sistema de
-narración paso a paso, la cámara del lienzo, el validador de propiedades y las
-correcciones sobre el algoritmo.
+El fichero [`LICENSE`](LICENSE) (MIT) cubre todo el proyecto salvo lo que se detalla aquí.
 
-El resto conserva la licencia de sus autores originales, tal y como se detalla aquí.
+## Atkinson Hyperlegible Next y Atkinson Hyperlegible Mono
 
----
+**Ficheros:** `sitio/app/fuentes/*.woff2`
 
-## Data Structure Visualizations — David Galles (University of San Francisco)
+Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors. Licencia SIL Open Font License 1.1, con el texto completo en [`sitio/app/fuentes/OFL.txt`](sitio/app/fuentes/OFL.txt).
 
-**Ficheros afectados:** todo `viz/animation/`, `viz/algorithm/Algorithm.js` y la
-estructura base de `viz/algorithm/RedBlack.js`.
+## Data Structure Visualizations, de David Galles (University of San Francisco)
+
+La primera versión de este proyecto era una obra derivada de estas visualizaciones, y su código sigue en el historial de git. El motor actual (`sitio/app/motor/`) se ha escrito de nuevo y no incluye ficheros suyos, pero parte de sus ideas: identificar cada objeto, agrupar los cambios de un paso y animarlos juntos. Se conserva su aviso como reconocimiento.
 
 **Origen:** <https://www.cs.usfca.edu/~galles/visualization/source.html>
 
 Copyright 2011 David Galles, University of San Francisco. All rights reserved.
 
-Cada uno de esos ficheros conserva la cabecera de licencia original, tal y como exige
-la licencia. Texto completo:
+Texto de su licencia:
 
 ```
 Redistribution and use in source and binary forms, with or without modification, are
