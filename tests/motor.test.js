@@ -126,10 +126,10 @@ test('las flechas salen y llegan exactamente al borde', () => {
 test('todos los trazados dan números válidos aunque los nodos coincidan', () => {
 	const o = { tipo: 'nodo', forma: 'circulo' };
 	const sitios = [[0, 0], [100, 0], [0, 100], [-80, 60]];
-	for (const ruta of ['recta', 'arco', 'bajo', 'sobre', 'lazo']) {
+	for (const ruta of ['recta', 'arco', 'bajo', 'sobre', 'izq', 'der', 'lazo', 'salto']) {
 		for (const [x, y] of sitios) {
 			for (const avance of [0, 0.5, 1]) {
-				const r = trazar({ ruta, curva: ruta === 'arco' ? 0.2 : 0, flecha: true }, o, { x: 0, y: 0, w: 44, h: 44 }, o, { x, y, w: 44, h: 44 }, avance);
+				const r = trazar({ ruta, curva: ruta === 'arco' ? 0.2 : 0, flecha: true, ...(ruta === 'salto' ? { puerto: 'centro', puertoFin: 'arriba' } : {}) }, o, { x: 0, y: 0, w: 44, h: 44 }, o, { x, y, w: 44, h: 44 }, avance);
 				assert.doesNotMatch(r.d, /NaN|Infinity|undefined/, `${ruta} a ${x},${y}`);
 				assert.ok([...r.fin, r.angulo, ...r.medio].every(Number.isFinite), `${ruta} a ${x},${y}`);
 			}

@@ -105,6 +105,20 @@ export function trazar(arista, origen, cajaO, destino, cajaD, avance = 1) {
 		};
 	}
 
+	if (ruta === 'salto') {
+		// De un renglón al siguiente: sale en vertical, cruza por el hueco y entra.
+		const a = puerto(origen, cajaO, arista.puerto);
+		const b = puerto(destino, cajaD, arista.puertoFin, margen);
+		const s = Math.sign(b[1] - a[1]) || 1;
+		const m = cajaO.y + s * (cajaO.h / 2 + 24);
+		const r = Math.min(REDONDEO, Math.abs(b[0] - a[0]) / 2, Math.abs(m - a[1]) / 2);
+		const h = Math.sign(b[0] - a[0]) || 1;
+		return {
+			d: `M${n(a[0])} ${n(a[1])}V${n(m - s * r)}Q${n(a[0])} ${n(m)} ${n(a[0] + h * r)} ${n(m)}H${n(b[0] - h * r)}Q${n(b[0])} ${n(m)} ${n(b[0])} ${n(m + s * r)}V${n(b[1])}`,
+			fin: b, angulo: s * 90, medio: [(a[0] + b[0]) / 2, m]
+		};
+	}
+
 	if (ruta === 'der' || ruta === 'izq') {
 		const s = ruta === 'der' ? 1 : -1;
 		const a = puerto(origen, cajaO, arista.puerto ?? ruta);

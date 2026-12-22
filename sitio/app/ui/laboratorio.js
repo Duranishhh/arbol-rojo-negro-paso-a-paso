@@ -231,7 +231,8 @@ export class Laboratorio {
 		const cuadro = sesion.cuadro;
 		// Primero los contadores: el dibujo se encuadra dejándoles el sitio que ocupan.
 		this.pintarMedidores(cuadro);
-		this.escena.pie = Math.max(this.escena.pie, 48, this.medidores.offsetHeight + 20);
+		const encima = getComputedStyle(this.medidores).position === 'absolute';
+		this.escena.pie = encima ? Math.max(this.escena.pie, 48, this.medidores.offsetHeight + 20) : 48;
 		this.animacion = this.escena.mostrar(cuadro.figura, {
 			animar: animar && this.velocidad !== 0, velocidad: this.velocidad || 1, encuadre: this.encuadreDe()
 		});

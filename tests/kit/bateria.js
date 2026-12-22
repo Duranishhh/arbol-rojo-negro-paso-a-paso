@@ -76,7 +76,7 @@ export function probarEstructura(estructura, ficha = fichaDe(estructura.id)) {
 		});
 
 		// Las demás vistas y ajustes tienen que dibujar lo mismo sin estropearse.
-		const otras = [...Object.keys(variante.vistas || {}).map(vista => ({ vista })), ...Object.keys(variante.ajustes || {}).map(a => ({ [a]: !variante.ajustes[a].inicial }))];
+		const otras = [{ estrecho: true }, ...Object.keys(variante.vistas || {}).map(vista => ({ vista })), ...Object.keys(variante.ajustes || {}).map(a => ({ [a]: !variante.ajustes[a].inicial }))];
 		otras.forEach(ajustes => variante.escenarios.forEach(e => {
 			const sesion = new Sesion(estructura, { variante: variante.id, parametros: e.parametros, ajustes });
 			sesion.ejecutarVarias([...(e.preparar || []), ...e.mostrar]);

@@ -12,10 +12,15 @@ import {
 } from './medidas.js';
 import { colocarArbol } from './disposicion.js';
 
+/** Lo que cabe a lo ancho en un móvil sin que el dibujo se quede pequeño. */
+const ANCHO_ESTRECHO = 440;
+
 export class Lapiz {
 	/** @param {Map<string, string>} estados id → activo, comparando, nuevo... */
-	constructor(estados = new Map(), prefijo = '') {
+	constructor(estados = new Map(), prefijo = '', estrecho = false) {
 		this.estados = estados;
+		// Pantalla estrecha: las filas largas se parten.
+		this.estrecho = estrecho;
 		this.prefijo = prefijo;
 		this.piezas = new Map();
 	}
@@ -179,7 +184,7 @@ export class Lapiz {
 	 * mismosIds sus datos pueden viajar desde fuera del grupo y hacia fuera.
 	 */
 	grupo(nombre, titulo, dibujar, { donde = 'abajo', separacion = 44, alinear = 'centro', mismosIds = false } = {}) {
-		const hijo = new Lapiz(this.estados, mismosIds ? this.prefijo : `${this.prefijo}${nombre}/`);
+		const hijo = new Lapiz(this.estados, mismosIds ? this.prefijo : `${this.prefijo}${nombre}/`, this.estrecho);
 		dibujar(hijo);
 		if (hijo.piezas.size === 0 && !titulo) {
 			return null;
@@ -291,7 +296,7 @@ export class Lapiz {
 		const { separacionArboles = 36, x = 0, ...resto } = opciones;
 		let hasta = null;
 		raices.forEach((raiz, i) => {
-			const suelto = new Lapiz(this.estados, this.prefijo);
+			const suelto = new Lapiz(this.estados, this.prefijo, this.estrecho);
 			suelto.arbol(raiz, resto);
 			const caja = suelto.limites();
 			const dx = hasta === null ? x : hasta + separacionArboles - caja.x1;
@@ -384,29 +389,48 @@ export class Lapiz {
 			anchos.set(n.id, prueba.w);
 			return prueba.w;
 		};
+		// En una pantalla estrecha la fila se parte en renglones que quepan.
 		const centros = new Map();
+		const renglon = new Map();
 		let cursor = 0;
+		let total = 0;
+		let renglones = 1;
 		nodos.forEach(n => {
 			const w = medirFicha(n);
+			if (this.estrecho && !derechaAIzquierda && cursor > 0 && cursor + w > ANCHO_ESTRECHO) {
+				renglones++;
+				cursor = 0;
+			}
 			centros.set(n.id, cursor + w / 2);
+			renglon.set(n.id, renglones - 1);
 			cursor += w + hueco;
+			total = Math.max(total, cursor - hueco);
 		});
-		const total = Math.max(0, cursor - hueco);
+		const finFila = Math.max(0, cursor - hueco);
+		const delSuelto = junto => (junto && centros.has(junto.id) ? renglon.get(junto.id) : renglones - 1);
+		// Un nodo suelto necesita sitio encima de su renglón.
+		const conSuelto = new Set(sueltos.filter(s => !centros.has(s.nodo.id)).map(s => delSuelto(s.junto)));
+		const alturas = [y];
+		for (let r = 1; r < renglones; r++) {
+			alturas.push(alturas[r - 1] + 124 + (conSuelto.has(r) ? 112 : 0));
+		}
 		const orden = new Map(nodos.map((n, i) => [n.id, i]));
 		const poner = (n, cx, cy) => this.ficha(n.id, cx, cy, { campos: campos(n), tono: tono?.(n), pie: pie?.(n), desde: n.desde });
 		const sx = v => x + (derechaAIzquierda ? total / 2 - v : v - total / 2);
 
-		nodos.forEach(n => poner(n, sx(centros.get(n.id)), y));
+		nodos.forEach(n => poner(n, sx(centros.get(n.id)), alturas[renglon.get(n.id)]));
 		const porSitio = new Map();
 		sueltos.forEach(({ nodo, junto }) => {
 			if (orden.has(nodo.id)) {
 				return;
 			}
 			const w = medirFicha(nodo);
-			const base = junto && centros.has(junto.id) ? centros.get(junto.id) - anchos.get(junto.id) / 2 - hueco / 2 : total + hueco / 2 + (nodos.length ? 0 : w / 2);
-			const k = porSitio.get(base) || 0;
-			porSitio.set(base, k + 1);
-			poner(nodo, sx(base), y - 116 - k * 64);
+			const fila = delSuelto(junto);
+			const base = junto && centros.has(junto.id) ? centros.get(junto.id) - anchos.get(junto.id) / 2 - hueco / 2 : finFila + hueco / 2 + (nodos.length ? 0 : w / 2);
+			const sitio = `${fila}|${base}`;
+			const k = porSitio.get(sitio) || 0;
+			porSitio.set(sitio, k + 1);
+			poner(nodo, sx(base), alturas[fila] - 116 - k * 64);
 		});
 
 		const todos = [...nodos, ...sueltos.map(s => s.nodo).filter(n => !orden.has(n.id))];
@@ -427,6 +451,12 @@ export class Lapiz {
 				// Hacia la derecha en el dibujo, según el campo y el sentido de la fila.
 				const paso = j - i;
 				const haciaDer = (paso > 0) !== derechaAIzquierda;
+				if (Math.abs(paso) === 1 && renglon.get(n.id) !== renglon.get(destino.id)) {
+					// Cambio de renglón: baja (o sube) por el hueco que hay entre los dos.
+					const baja = renglon.get(destino.id) > renglon.get(n.id);
+					this.arista(id, n.id, destino.id, { puerto: campo, puertoFin: { lado: baja ? 'arriba' : 'abajo', dx: baja ? -9 : 9 }, ruta: 'salto' });
+					return;
+				}
 				if (Math.abs(paso) === 1) {
 					// Un enlace al revés va algo más separado, para no tapar al otro.
 					const normal = alReves ? paso < 0 : paso > 0;
@@ -448,7 +478,7 @@ export class Lapiz {
 		if (circular && nodos.length === 0) {
 			this.ancla('vacia', x, y);
 		}
-		return { x1: sx(0), x2: sx(total), centro: n => sx(centros.get(n.id)) };
+		return { x1: sx(0), x2: sx(total), centro: n => sx(centros.get(n.id)), renglones };
 	}
 
 	/**
@@ -681,7 +711,7 @@ function desplazar(p, dx, dy) {
 
 /** Lo que se sale un enlace de los nodos que une. Los rectos no se salen. */
 function cajaDeEnlace(p, o, d) {
-	if (!o || !d || p.ruta === 'recta') {
+	if (!o || !d || p.ruta === 'recta' || p.ruta === 'salto') {
 		return null;
 	}
 	const [x1, x2] = [Math.min(o.x - o.w / 2, d.x - d.w / 2), Math.max(o.x + o.w / 2, d.x + d.w / 2)];

@@ -134,7 +134,7 @@ export class Sesion {
 
 	fotograma(clave, datos, marcas, extra) {
 		const estados = this.normalizarMarcas(marcas);
-		const lapiz = new Lapiz(estados);
+		const lapiz = new Lapiz(estados, '', Boolean(this.ajustes.estrecho));
 		const dibujar = this.variante.vistas?.[this.ajustes.vista]?.dibujar || this.variante.dibujar;
 		dibujar(lapiz, this.modelo, this.ajustes);
 		const resumidos = {};

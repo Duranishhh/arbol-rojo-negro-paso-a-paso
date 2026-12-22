@@ -28,7 +28,7 @@ async function montar() {
 	document.body.append(cabecera, principal);
 
 	const estructura = await cargarEstructura(ficha.id);
-	const sesion = new Sesion(estructura, { variante: parametros.get('v') });
+	const sesion = new Sesion(estructura, { variante: parametros.get('v'), ajustes: { estrecho: innerWidth < 720 } });
 	let panel = null;
 	const laboratorio = new Laboratorio(sesion, { alCambiar: () => panel?.actualizar() });
 
@@ -117,6 +117,8 @@ async function montar() {
 			prompt('Copia este enlace:', url.href);
 		}
 	}
+
+	matchMedia('(max-width: 719px)').addEventListener('change', e => sesion.elegir({ estrecho: e.matches }));
 
 	const [anterior, siguiente] = vecinas(ficha.id);
 	principal.append(

@@ -211,6 +211,11 @@
 	.operaciones > * { flex: none; }
 	.formulario { position: fixed; inset: auto 10px 10px; width: auto; }
 	.campo-valor { width: 122px; font-size: 16px; }
+	/* Los contadores, en una línea fuera del dibujo. */
+	.marco-lienzo { display: grid; grid-template-rows: minmax(0, 1fr) 24px; }
+	.lienzo { position: relative; inset: auto; min-height: 0; }
+	.medidores { position: static; flex-wrap: nowrap; max-width: none; padding: 2px 12px; overflow-x: auto; white-space: nowrap; font-size: 0.82rem; scrollbar-width: none; }
+	.zoom { bottom: 32px; }
 	.subtitulo { min-height: 124px; padding: 8px 13px; }
 	.frase, .pregunta-texto { font-size: 1.04rem; line-height: 1.42; }
 	.reproduccion { padding: 7px 10px; gap: 5px 10px; }
