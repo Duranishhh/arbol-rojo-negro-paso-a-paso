@@ -551,7 +551,7 @@ export const FAMILIAS = [
 				alias: ['2-3-4 tree', '2-4 tree']
 			},
 			{
-				id: 'arbol-b', titulo: 'Árbol B', nivel: 2, antes: ['arbol-2-3-4'], pendiente: true,
+				id: 'arbol-b', titulo: 'Árbol B', nivel: 2, antes: ['arbol-2-3-4'],
 				resumen: 'Un nodo por cada página de disco.',
 				alias: ['B-tree', 'índice']
 			},
