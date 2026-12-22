@@ -258,7 +258,7 @@ export const FAMILIAS = [
 				alias: ['hash function', 'función de dispersión', 'módulo', 'direccionamiento directo']
 			},
 			{
-				id: 'hash-encadenado', titulo: 'Tabla hash con encadenamiento', nivel: 1, antes: ['funciones-hash', 'lista-simple'], pendiente: true,
+				id: 'hash-encadenado', titulo: 'Tabla hash con encadenamiento', nivel: 1, antes: ['funciones-hash', 'lista-simple'],
 				resumen: 'Las que coinciden comparten cubeta en una lista.',
 				alias: ['hash table', 'separate chaining', 'dispersión abierta', 'hash map', 'diccionario']
 			},
