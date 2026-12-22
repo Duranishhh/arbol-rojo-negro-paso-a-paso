@@ -21,7 +21,7 @@ export const FAMILIAS = [
 				alias: ['complejidad', 'big o', 'notación asintótica', 'eficiencia', 'O(n)']
 			},
 			{
-				id: 'recursion', titulo: 'Recursión y pila de llamadas', nivel: 2, antes: ['pila'], pendiente: true,
+				id: 'recursion', titulo: 'Recursión y pila de llamadas', nivel: 2, antes: ['pila'],
 				resumen: 'Una tarea que se encarga a sí misma una versión más pequeña.',
 				alias: ['recursion', 'hanoi', 'torres de hanói', 'factorial', 'fibonacci', 'call stack']
 			}
