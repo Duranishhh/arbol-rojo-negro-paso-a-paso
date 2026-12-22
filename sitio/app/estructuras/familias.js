@@ -33,7 +33,7 @@ export const FAMILIAS = [
 		resumen: 'Casillas seguidas a las que se llega de un salto.',
 		estructuras: [
 			{
-				id: 'arreglo', titulo: 'Arreglo', nivel: 1, antes: ['memoria'], pendiente: true,
+				id: 'arreglo', titulo: 'Arreglo', nivel: 1, antes: ['memoria'],
 				resumen: 'Se llega a cualquier posición al instante; insertar en medio obliga a mover.',
 				alias: ['array', 'vector', 'arreglo estático', 'lista secuencial']
 			},
