@@ -3,7 +3,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { abrir, leer } = require("./entorno.js");
+const { abrir, leer } = require("./entorno.cjs");
 
 const entradas = app => {
 	app.el("historialLista").hidden = true;

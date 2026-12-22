@@ -4,7 +4,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { abrir } = require("./entorno.js");
+const { abrir } = require("./entorno.cjs");
 
 // Generador con semilla (mulberry32): si una prueba falla, falla siempre igual.
 function azar(semilla) {

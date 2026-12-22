@@ -8,7 +8,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const VIZ = path.join(__dirname, "..", "viz");
+const VIZ = path.join(__dirname, "..", "..", "viz");
 
 function leer(ruta) {
 	return fs.readFileSync(path.join(VIZ, ruta), "utf8");
