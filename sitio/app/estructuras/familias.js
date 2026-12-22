@@ -147,7 +147,7 @@ export const FAMILIAS = [
 				alias: ['stack', 'LIFO', 'apilar', 'desapilar', 'push', 'pop']
 			},
 			{
-				id: 'simbolos-balanceados', titulo: 'Símbolos balanceados', nivel: 1, antes: ['pila'], pendiente: true,
+				id: 'simbolos-balanceados', titulo: 'Símbolos balanceados', nivel: 1, antes: ['pila'],
 				resumen: 'Cada cierre tiene que encontrar su apertura.',
 				alias: ['balanced parentheses', 'paréntesis', 'delimitadores', 'corchetes']
 			},
