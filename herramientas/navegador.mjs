@@ -13,12 +13,49 @@ const CANDIDATOS = [
 
 const espera = ms => new Promise(listo => setTimeout(listo, ms));
 
+const MAX_NAVEGADORES = 3;
+
+const vive = pid => {
+	try {
+		process.kill(pid, 0);
+		return true;
+	}
+	catch {
+		return false;
+	}
+};
+
+/** Como mucho tres Chrome a la vez en todo el equipo; los demás esperan turno. */
+async function pedirTurno() {
+	for (let i = 0; ; i++) {
+		const turno = path.join(os.tmpdir(), `edpp-turno-${i % MAX_NAVEGADORES}`);
+		try {
+			fs.writeFileSync(turno, String(process.pid), { flag: 'wx' });
+			process.once('exit', () => fs.rmSync(turno, { force: true }));
+			return () => fs.rmSync(turno, { force: true });
+		}
+		catch {
+			try {
+				const dueno = Number(fs.readFileSync(turno, 'utf8'));
+				if (dueno && !vive(dueno)) {
+					fs.rmSync(turno, { force: true });
+				}
+			}
+			catch {
+				// Lo acaban de soltar: se vuelve a intentar.
+			}
+			await espera(120);
+		}
+	}
+}
+
 /** @param {string} [carpeta] La que se sirve; por defecto, sitio/ */
 export async function abrirNavegador(carpeta = fileURLToPath(new URL('../sitio', import.meta.url))) {
 	const ejecutable = CANDIDATOS.find(c => c && fs.existsSync(c));
 	if (!ejecutable) {
 		throw new Error('No encuentro Chrome. Indica su ruta en la variable de entorno CHROME.');
 	}
+	const soltarTurno = await pedirTurno();
 	const servidor = crearServidor(carpeta);
 	await new Promise(listo => servidor.listen(0, '127.0.0.1', listo));
 	const base = `http://127.0.0.1:${servidor.address().port}/`;
@@ -155,6 +192,7 @@ export async function abrirNavegador(carpeta = fileURLToPath(new URL('../sitio',
 			mando.close();
 			servidor.close();
 			servidor.closeAllConnections?.();
+			soltarTurno();
 			try {
 				fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 			}
