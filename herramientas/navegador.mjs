@@ -147,13 +147,20 @@ export async function abrirNavegador(carpeta = fileURLToPath(new URL('../sitio',
 	return {
 		base, pagina,
 		async cerrar() {
-			const fin = new Promise(listo => chrome.once('exit', listo));
+			const fin = new Promise(listo => chrome.once('exit', () => listo(true)));
+			mando.send(JSON.stringify({ id: ++pedidos, method: 'Browser.close' }));
+			if (!(await Promise.race([fin, espera(5000)]))) {
+				chrome.kill();
+			}
 			mando.close();
-			chrome.kill();
-			await Promise.race([fin, espera(3000)]);
 			servidor.close();
 			servidor.closeAllConnections?.();
-			fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+			try {
+				fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+			}
+			catch {
+				// Windows puede tardar en soltar el perfil. Es una carpeta temporal.
+			}
 		}
 	};
 }
