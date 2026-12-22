@@ -46,10 +46,10 @@ export default definir({
 			modelo: MonticuloMinimo,
 			reglas: reglas('Cada padre es menor o igual que sus hijos.', (padre, hijo) => padre <= hijo),
 			escenarios: [
-				{ titulo: 'Un valor que sube hasta la raíz', texto: 'Entra el menor de todos por abajo y va ganando a cada padre.', preparar: insertar(12, 20, 15, 34, 28, 17), mostrar: insertar(4) },
-				{ titulo: 'Sacar la raíz', texto: 'El último ocupa su lugar y baja por el lado del hijo que gana.', preparar: insertar(3, 9, 5, 14, 11, 8, 20), mostrar: [['extraer', {}]] },
-				{ titulo: 'Construirlo de una vez', texto: 'Una lista desordenada se arregla de abajo arriba, sin insertar uno a uno.', mostrar: [['construir', { valores: [29, 14, 31, 7, 22, 3, 18] }]] },
-				{ titulo: 'Inserción sin trabajo', texto: 'Si llega un valor grande, se queda donde entra.', preparar: insertar(2, 6, 4), mostrar: insertar(50) }
+				{ titulo: 'Un valor que sube hasta la raíz', texto: 'Entra el menor de todos por abajo y va ganando a cada padre.', preparar: insertar(12, 20, 15, 34, 28, 17), mostrar: insertar(4), muestra: ['subir.cambio', 'subir.raiz'] },
+				{ titulo: 'Sacar la raíz', texto: 'El último ocupa su lugar y baja por el lado del hijo que gana.', preparar: insertar(3, 9, 5, 14, 11, 8, 20), mostrar: [['extraer', {}]], muestra: ['extraer.ultimo', 'bajar.cambio'] },
+				{ titulo: 'Construirlo de una vez', texto: 'Una lista desordenada se arregla de abajo arriba, sin insertar uno a uno.', mostrar: [['construir', { valores: [29, 14, 31, 7, 22, 3, 18] }]], muestra: ['construir.hojas', 'construir.padre'] },
+				{ titulo: 'Inserción sin trabajo', texto: 'Si llega un valor grande, se queda donde entra.', preparar: insertar(2, 6, 4), mostrar: insertar(50), muestra: ['subir.para'] }
 			],
 			retos: [
 				{
@@ -69,9 +69,9 @@ export default definir({
 			modelo: MonticuloMaximo,
 			reglas: reglas('Cada padre es mayor o igual que sus hijos.', (padre, hijo) => padre >= hijo),
 			escenarios: [
-				{ titulo: 'Ordenar un arreglo', texto: 'El máximo sale una y otra vez y se guarda al final: queda de menor a mayor.', preparar: [['construir', { valores: [12, 4, 19, 7, 15, 2] }]], mostrar: [['ordenar', {}]] },
-				{ titulo: 'Un valor que sube', texto: 'El mayor de todos llega hasta la raíz.', preparar: insertar(30, 22, 25, 10, 14), mostrar: insertar(41) },
-				{ titulo: 'Sacar el máximo', texto: 'La raíz sale y el último valor baja a su sitio.', preparar: insertar(40, 31, 36, 12, 25, 20), mostrar: [['extraer', {}]] }
+				{ titulo: 'Ordenar un arreglo', texto: 'El máximo sale una y otra vez y se guarda al final: queda de menor a mayor.', preparar: [['construir', { valores: [12, 4, 19, 7, 15, 2] }]], mostrar: [['ordenar', {}]], muestra: ['ordenar.saca', 'ordenar.fin'] },
+				{ titulo: 'Un valor que sube', texto: 'El mayor de todos llega hasta la raíz.', preparar: insertar(30, 22, 25, 10, 14), mostrar: insertar(41), muestra: ['subir.raiz'] },
+				{ titulo: 'Sacar el máximo', texto: 'La raíz sale y el último valor baja a su sitio.', preparar: insertar(40, 31, 36, 12, 25, 20), mostrar: [['extraer', {}]], muestra: ['extraer.fin'] }
 			],
 			retos: [
 				{

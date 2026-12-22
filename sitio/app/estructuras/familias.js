@@ -2,6 +2,22 @@
 
 export const FAMILIAS = [
 	{
+		id: 'listas',
+		titulo: 'Listas enlazadas',
+		resumen: 'Nodos sueltos que se señalan unos a otros.',
+		estructuras: [
+			{ id: 'lista-doble', titulo: 'Lista doblemente enlazada', alias: ['doubly linked list', 'lista doble'], nivel: 1, antes: [], resumen: 'Se puede andar en los dos sentidos.' }
+		]
+	},
+	{
+		id: 'equilibrados',
+		titulo: 'Árboles equilibrados',
+		resumen: 'Árboles de búsqueda que se arreglan solos.',
+		estructuras: [
+			{ id: 'rojo-negro', titulo: 'Árbol rojo-negro', alias: ['red-black tree', 'rojinegro'], nivel: 3, antes: [], resumen: 'Dos colores bastan para que ningún camino se alargue.' }
+		]
+	},
+	{
 		id: 'monticulos',
 		titulo: 'Montículos',
 		resumen: 'Cuando solo importa quién va primero.',

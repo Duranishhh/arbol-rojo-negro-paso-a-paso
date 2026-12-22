@@ -28,6 +28,7 @@ export function definir(e) {
 		exigir(v.escenarios?.length > 0, donde, 'hace falta al menos un escenario');
 		for (const s of v.escenarios) {
 			exigir(s.titulo && s.texto && s.mostrar?.length > 0, donde, `el escenario «${s.titulo}» necesita texto y mostrar`);
+			exigir(s.muestra?.every(clave => e.textos[clave]), donde, `el escenario «${s.titulo}» necesita «muestra»: los pasos que promete enseñar`);
 			for (const [op] of [...(s.preparar || []), ...s.mostrar]) {
 				exigir(v.operaciones[op], donde, `el escenario «${s.titulo}» usa la operación ${op}, que no existe`);
 			}
@@ -50,6 +51,15 @@ function exigir(condicion, donde, mensaje) {
 
 /** Número entero que escribe el alumno. Admite de -999 a 999 si no se dice otra cosa. */
 export const numero = (nombre = 'valor', titulo = 'Valor', extra = {}) => ({ nombre, titulo, tipo: 'numero', min: -999, max: 999, ...extra });
+
+/** Un número que normalmente ya está dentro: para buscar o eliminar. */
+export const presente = (valores, extra = {}) => numero(extra.nombre, extra.titulo, {
+	proponer: (m, azar) => {
+		const dentro = valores(m);
+		return dentro.length > 0 && azar.real() < 0.8 ? azar.elegir(dentro) : azar.entre(1, 99);
+	},
+	...extra
+});
 
 /** Posición dentro de la estructura. hasta(m) da la última válida. */
 export const posicion = (hasta, titulo = 'Posición', nombre = 'posicion') => ({

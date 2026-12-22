@@ -44,7 +44,7 @@ const bolsa = definir({
 			parametros: { tope: { titulo: 'Tope', min: 1, max: 9, inicial: 5 } }, ajustes: { vertical: { titulo: 'Vertical', inicial: false } },
 			operaciones: { meter: { titulo: 'Meter', campos: [numero()] }, sortear: { titulo: 'Al azar' }, falla: { titulo: 'Falla' } },
 			reglas: [{ texto: 'No pasa del tope.', revisar: m => m.datos.length <= m.tope || m.datos.slice(m.tope) }],
-			escenarios: [{ titulo: 'a', texto: 'b', mostrar: [['meter', { valor: 1 }]] }]
+			escenarios: [{ titulo: 'a', texto: 'b', mostrar: [['meter', { valor: 1 }]], muestra: ['mete'] }]
 		}
 	}
 });
@@ -177,6 +177,6 @@ test('definir() rechaza una estructura incompleta diciendo qué falta', () => {
 	const con = cambios => () => definir({ ...bolsa, variantes: { unica: { ...v, ...cambios } } });
 	assert.throws(con({ dibujar: undefined }), /bolsa\.unica: falta dibujar/);
 	assert.throws(con({ operaciones: { volar: { titulo: 'Volar' } } }), /no tiene el método volar/);
-	assert.throws(con({ escenarios: [{ titulo: 'a', texto: 'b', mostrar: [['nada', {}]] }] }), /usa la operación nada/);
+	assert.throws(con({ escenarios: [{ titulo: 'a', texto: 'b', mostrar: [['nada', {}]], muestra: ['mete'] }] }), /usa la operación nada/);
 	assert.throws(con({ reglas: [{ texto: 'x' }] }), /cada regla necesita/);
 });

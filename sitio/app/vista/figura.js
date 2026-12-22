@@ -88,11 +88,12 @@ export class Lapiz {
 	 *
 	 * puerto, puertoFin: nombre de un campo de ficha, 'arriba', 'abajo', 'izq',
 	 * 'der', 'centro' o { dx, dy }. Sin puerto, de borde a borde.
-	 * ruta: recta, arco (curva positiva o negativa), bajo, sobre, lazo.
+	 * ruta: recta, arco (curva positiva o negativa), bajo, sobre (con desvio para
+	 * alejarla), lazo.
 	 */
-	arista(id, de, a, { puerto, puertoFin, flecha = true, ruta = 'recta', curva = 0, peso, tono = 'normal', trazo = 'solido', estado, fondo } = {}) {
+	arista(id, de, a, { puerto, puertoFin, flecha = true, ruta = 'recta', curva = 0, desvio = 0, peso, tono = 'normal', trazo = 'solido', estado } = {}) {
 		return this.poner('arista', id, {
-			de: this.claveDe(de), a: this.claveDe(a), puerto, puertoFin, flecha, ruta, curva, peso: aTexto(peso), tono, trazo, estado, fondo
+			de: this.claveDe(de), a: this.claveDe(a), puerto, puertoFin, flecha, ruta, curva, desvio, peso: aTexto(peso), tono, trazo, estado
 		});
 	}
 
@@ -380,33 +381,43 @@ export class Lapiz {
 			const base = junto && centros.has(junto.id) ? centros.get(junto.id) - anchos.get(junto.id) / 2 - hueco / 2 : total + hueco / 2 + (nodos.length ? 0 : w / 2);
 			const k = porSitio.get(base) || 0;
 			porSitio.set(base, k + 1);
-			poner(nodo, sx(base), y - 84 - k * 64);
+			poner(nodo, sx(base), y - 116 - k * 64);
 		});
 
 		const todos = [...nodos, ...sueltos.map(s => s.nodo).filter(n => !orden.has(n.id))];
 		const visibles = new Set(todos.map(n => n.id));
 		for (const n of todos) {
 			const i = orden.get(n.id);
-			const s = sig(n);
-			if (s && visibles.has(s.id)) {
-				const j = orden.get(s.id);
-				const vuelve = i !== undefined && j !== undefined && j <= i;
-				const salta = i !== undefined && j !== undefined && j > i + 1;
-				this.arista(`${n.id}.sig`, n.id, s.id, {
-					puerto: 'sig', puertoFin: vuelve ? 'abajo' : salta ? 'arriba' : undefined,
-					ruta: vuelve ? 'bajo' : salta ? 'sobre' : 'recta', curva: 0, desvio: undefined,
-					...(doble && !vuelve && !salta && i !== undefined && j !== undefined ? { puerto: { campo: 'sig', dy: -7 }, puertoFin: { lado: 'izq', dy: -7 } } : {})
-				});
-			}
-			const a = doble ? ant(n) : null;
-			if (a && visibles.has(a.id)) {
-				const j = orden.get(a.id);
-				const vuelve = i !== undefined && j !== undefined && j >= i;
-				const salta = i !== undefined && j !== undefined && j < i - 1;
-				this.arista(`${n.id}.ant`, n.id, a.id, {
-					puerto: 'ant', puertoFin: vuelve ? 'arriba' : salta ? 'abajo' : undefined, ruta: vuelve ? 'sobre' : salta ? 'bajo' : 'recta',
-					...(!vuelve && !salta && i !== undefined && j !== undefined ? { puerto: { campo: 'ant', dy: 7 }, puertoFin: { lado: 'der', dy: 7 } } : {})
-				});
+			const enlazar = (campo, destino, alReves) => {
+				if (!destino || !visibles.has(destino.id)) {
+					return;
+				}
+				const j = orden.get(destino.id);
+				const dy = doble ? (campo === 'sig' ? -7 : 7) : 0;
+				const id = `${n.id}.${campo}`;
+				if (i === undefined || j === undefined) {
+					this.arista(id, n.id, destino.id, { puerto: campo });
+					return;
+				}
+				// Hacia la derecha en el dibujo, según el campo y el sentido de la fila.
+				const paso = j - i;
+				const haciaDer = (paso > 0) !== derechaAIzquierda;
+				if (Math.abs(paso) === 1) {
+					// Un enlace al revés va algo más separado, para no tapar al otro.
+					const normal = alReves ? paso < 0 : paso > 0;
+					const altura = normal ? dy : dy * 2;
+					this.arista(id, n.id, destino.id, {
+						puerto: normal ? { campo, dy } : { lado: haciaDer ? 'der' : 'izq', dy: altura }, puertoFin: { lado: haciaDer ? 'izq' : 'der', dy: altura }
+					});
+					return;
+				}
+				// Los que saltan o vuelven van por fuera, más lejos cuanto más largos.
+				const ruta = alReves ? 'sobre' : 'bajo';
+				this.arista(id, n.id, destino.id, { puerto: campo, puertoFin: ruta === 'bajo' ? 'abajo' : 'arriba', ruta, desvio: Math.min(45, 9 * Math.max(0, Math.abs(paso) - 2)) });
+			};
+			enlazar('sig', sig(n), false);
+			if (doble) {
+				enlazar('ant', ant(n), true);
 			}
 		}
 		if (circular && nodos.length === 0) {

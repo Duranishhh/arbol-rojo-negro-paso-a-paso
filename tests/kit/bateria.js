@@ -48,6 +48,8 @@ export function probarEstructura(estructura, ficha = fichaDe(estructura.id)) {
 				sesion.ejecutar(nombre, args);
 				revisar(sesion, `${donde}, ejemplo «${e.titulo}», ${nombre} ${JSON.stringify(args || {})}`);
 			}
+			const vistos = new Set(e.mostrar.flatMap((_, i) => sesion.trazaDe((e.preparar || []).length + i).map(c => c.clave)));
+			assert.deepEqual(e.muestra.filter(clave => !vistos.has(clave)), [], `${donde}, ejemplo «${e.titulo}»: promete pasos que no enseña`);
 		});
 
 		(variante.retos || []).forEach(r => {
@@ -72,7 +74,7 @@ export function probarEstructura(estructura, ficha = fichaDe(estructura.id)) {
 		});
 
 		for (let semilla = 1; semilla <= 4; semilla++) {
-			alAzar(estructura, variante.id, { semilla, operaciones: 36, revisar });
+			alAzar(estructura, variante.id, { semilla, operaciones: 70, revisar });
 		}
 		seRepite(estructura, variante.id, donde);
 
