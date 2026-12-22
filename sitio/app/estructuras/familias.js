@@ -237,7 +237,7 @@ export const FAMILIAS = [
 			},
 			{
 				id: 'ordenacion-reparto', titulo: 'Conteo, cubetas y radix', nivel: 2, antes: ['arreglo'], pendiente: true,
-				resumen: 'Ordenar sin comparar ni una vez.',
+				resumen: 'Mandar cada valor a su sitio en vez de compararlos.',
 				alias: ['counting sort', 'radix sort', 'bucket sort', 'ordenación lineal']
 			},
 			{

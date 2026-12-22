@@ -102,7 +102,7 @@ Disposiciones ya hechas (en `sitio/app/vista/figura.js`, donde están todas las 
 
 Piezas sueltas: `nodo`, `casilla`, `valor`, `ficha`, `arista`, `nulo`, `puntero`, `rotulo`, `tramo`, `ancla`, `region`, `linea`, `circulo`, `barra`, `sector`.
 
-Más opciones útiles: `l.reserva(id, x, y, w, h)` guarda sitio invisible para que el encuadre no salte entre pasos; la insignia de un nodo admite `insigniaEn: 'arriba-der'` (o cualquier esquina) e `insigniaGrande`; un enlace puede ir por fuera con `ruta: 'bajo' | 'sobre' | 'izq' | 'der'`; `l.cubetas` acepta `sig` y `primero` para dibujar los enlaces reales. En un anillo, un puntero sin `lado` se coloca solo por fuera.
+Los enlaces por fuera y los arcos ya cuentan para el encuadre. Más opciones útiles: `casilla` admite `esquina` (un rótulo pequeño dentro); las aristas, los tonos `a`, `b`, `c`, `d` para distinguir clases de enlace; `l.reserva(id, x, y, w, h)` guarda sitio invisible para que el encuadre no salte entre pasos; la insignia de un nodo admite `insigniaEn: 'arriba-der'` (o cualquier esquina) e `insigniaGrande`; un enlace puede ir por fuera con `ruta: 'bajo' | 'sobre' | 'izq' | 'der'`; `l.cubetas` acepta `sig` y `primero` para dibujar los enlaces reales. En un anillo, un puntero sin `lado` se coloca solo por fuera.
 
 Los punteros con nombre se colocan solos: `l.puntero('cabeza', n.id, { fijo: true })` si es de la estructura; sin `fijo` si es una variable de la operación. Con destino `null` no se dibuja.
 
@@ -132,7 +132,7 @@ El lienzo es apaisado, más o menos 2 de ancho por 1 de alto. Lo auxiliar suele 
 
 ## 4. La guía
 
-`idea` (una frase que cualquiera entienda), `analogia`, `partes` `[[nombre, explicación]]`, `costes` `[{ operacion, mejor?, medio, peor, porque? }]`, `memoria`, `usos`, `evitar`, `errores`. Costes admitidos: `1`, `1 amortizado`, `α(n)`, `log log n`, `log n`, `log n amortizado`, `log² n`, `√n`, `n`, `n log n`, `n²`, `n³`, `2ⁿ`, `n!`. Si los costes cambian entre variantes, van en `costes` de cada variante.
+`idea` (una frase que cualquiera entienda), `analogia`, `partes` `[[nombre, explicación]]`, `costes` `[{ operacion, mejor?, medio, peor, porque? }]`, `memoria`, `usos`, `evitar`, `errores`. Costes admitidos: `1`, `1 amortizado`, `α(n)`, `log log n`, `log n`, `log n amortizado`, `log² n`, `√n`, `n`, `n log n`, `n√n`, `n²`, `n³`, `2ⁿ`, `n!`; para palabras, `largo`; para grafos, `grado`, `V + A`, `(V + A) log V`, `A log A`, `V²`, `V³`, `V·A`; para listados, `k` y `log n + k`. Si los costes cambian entre variantes, van en `costes` de cada variante.
 
 ## 5. La definición
 
@@ -166,7 +166,9 @@ export default definir({
 - **Reglas**: lo que siempre es cierto al terminar una operación. `revisar(m)` devuelve `true` o la lista de culpables. Se comprueban en cada paso y el alumno ve cuándo se rompen por un momento. Elige las que definen la estructura; dos o tres bastan. Tienen que poder evaluarse también a mitad de una operación, sin fallar.
 - **Escenarios**: de 3 a 6. El primero es lo que se ve al entrar: el caso más representativo, no el trivial. Los demás enseñan los casos especiales. `muestra` son las claves que promete enseñar, y se comprueba.
 - **Retos**: 1 o 2, con un objetivo que se pueda verificar y una solución que funcione.
-- **casosLimite**: secuencias solo para las pruebas (vacía, un elemento, llena, repetidos).
+- **casosLimite**: secuencias solo para las pruebas (vacía, un elemento, llena, repetidos). Cada una es una lista de acciones o `{ parametros, acciones }`.
+- El nombre de una operación no puede coincidir con un método de `Modelo` (`paso`, `contar`, `azar`, `copia`, `dato`…).
+- Un campo aparece directamente en la barra si se llama `valor` o si lo comparten varias operaciones; si no, la operación abre un pequeño formulario.
 
 Cada variante puede tener también sus propios `estados`, `costes`, `memoria` y `contadores`.
 

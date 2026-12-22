@@ -242,18 +242,18 @@ export class Escena {
 			alfa = Math.min(1, crecer * 3);
 			avance = crecer;
 		}
-		let r = trazar(p, o.pieza, o.val, d.pieza, d.val, p.ruta === 'recta' || p.ruta === 'arco' ? avance : 1);
+		const libre = ruta => ruta === 'recta' || ruta === 'arco';
 		const viejo = actor.anterior && girar < 1 && this.buscar(actor.anterior.a, true);
-		if (viejo && p.ruta === 'recta' && actor.anterior.ruta === 'recta') {
-			// La flecha gira de su destino anterior al nuevo.
-			const v = trazar(actor.anterior, o.pieza, o.val, viejo.pieza, viejo.val);
-			const fin = [entre(v.fin[0], r.fin[0], girar), entre(v.fin[1], r.fin[1], girar)];
-			const [ax, ay] = r.d.slice(1).split('L')[0].split(' ').map(Number);
-			r = { d: `M${ax} ${ay}L${red(fin[0])} ${red(fin[1])}`, fin, angulo: Math.atan2(fin[1] - ay, fin[0] - ax) * 180 / Math.PI, medio: [(ax + fin[0]) / 2, (ay + fin[1]) / 2] };
+		let [arista, destino] = [p, d.val];
+		if (viejo && libre(p.ruta) && libre(actor.anterior.ruta)) {
+			// La flecha gira: su punta va de la pieza anterior a la nueva.
+			destino = Object.fromEntries(['x', 'y', 'w', 'h'].map(c => [c, entre(viejo.val[c], d.val[c], girar)]));
+			arista = { ...p, ruta: 'arco', curva: entre(actor.anterior.curva || 0, p.curva || 0, girar) || 0.0001 };
 		}
 		else if (viejo) {
 			alfa = girar;
 		}
+		const r = trazar(arista, o.pieza, o.val, d.pieza, destino, libre(p.ruta) ? avance : 1);
 		actor.trazo.setAttribute('d', r.d);
 		actor.punta?.setAttribute('transform', `translate(${red(r.fin[0])} ${red(r.fin[1])}) rotate(${red(r.angulo)})`);
 		actor.peso?.setAttribute('transform', `translate(${red(r.medio[0])} ${red(r.medio[1])})`);

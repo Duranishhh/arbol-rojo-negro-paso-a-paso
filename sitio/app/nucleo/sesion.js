@@ -56,12 +56,15 @@ export class Sesion {
 
 	/**
 	 * Hace una operación y se coloca en su primer paso. Si se había retrocedido,
-	 * lo que quedaba por delante se descarta, como en cualquier editor.
+	 * lo que quedaba por delante se descarta, como en cualquier editor. Con
+	 * sinEnsenar se queda donde estaba, con la operación lista por delante.
 	 */
-	ejecutar(nombre, args = {}) {
+	ejecutar(nombre, args = {}, { sinEnsenar = false } = {}) {
 		this.registrar(nombre, args);
-		this.operacion = this.historial.length - 1;
-		this.paso = 1;
+		if (!sinEnsenar) {
+			this.operacion = this.historial.length - 1;
+			this.paso = 1;
+		}
 		this.avisar();
 	}
 

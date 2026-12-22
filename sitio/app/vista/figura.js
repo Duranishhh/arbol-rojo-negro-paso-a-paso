@@ -54,16 +54,16 @@ export class Lapiz {
 	}
 
 	/** Hueco de memoria con posición fija. Los valores se ponen encima con valor(). */
-	casilla(id, x, y, { w = CELDA, h = CELDA, indice, ladoIndice = 'abajo', tono = 'normal', texto, lados = 'todos', estado, mono } = {}) {
-		return this.poner('casilla', id, { x, y, w, h, indice: aTexto(indice), ladoIndice, tono, texto: aTexto(texto), lados, estado, mono });
+	casilla(id, x, y, { w = CELDA, h = CELDA, indice, ladoIndice = 'abajo', tono = 'normal', texto, esquina, lados = 'todos', estado, mono } = {}) {
+		return this.poner('casilla', id, { x, y, w, h, indice: aTexto(indice), ladoIndice, tono, texto: aTexto(texto), esquina: aTexto(esquina), lados, estado, mono });
 	}
 
 	/** Un dato del modelo, que puede viajar de una casilla a otra. */
-	valor(dato, x, y, { w = CELDA - 10, h = CELDA - 10, tono = 'normal', texto, estado, insignia, forma, clave } = {}) {
+	valor(dato, x, y, { w = CELDA - 10, h = CELDA - 10, tono = 'normal', texto, estado, insignia, forma, clave, exacto = false } = {}) {
 		const t = texto ?? mostrar(dato.v);
 		// Con clave, el mismo dato se dibuja otra vez en otro sitio y comparte su marca.
 		return this.poner('valor', clave ?? dato.id, {
-			x, y, w: Math.max(w, Math.ceil(medir(t) + 12)), h, texto: String(t), tono, estado: estado ?? this.estados.get(dato.id), forma, insignia: aTexto(insignia), desde: dato.desde
+			x, y, w: exacto ? w : Math.max(w, Math.ceil(medir(t) + 12)), h, texto: String(t), tono, estado: estado ?? this.estados.get(dato.id), forma, insignia: aTexto(insignia), desde: dato.desde
 		});
 	}
 
@@ -310,7 +310,7 @@ export class Lapiz {
 		claves = n => n.claves, hijos = n => n.hijos || [], capacidad = 0, x = 0, y = 0, ranura = 40, alto = 40, nivel = 92,
 		separacion = 22, tono, pie, insignia, enlaceHojas
 	} = {}) {
-		const ranuras = n => Math.max(1, claves(n).length, capacidad);
+		const ranuras = n => Math.max(1, claves(n).length, typeof capacidad === 'function' ? capacidad(n) : capacidad);
 		const ancho = n => claves(n).reduce((s, c) => s + Math.max(ranura, medir(mostrar(c.v)) + 16), 0) + Math.max(0, ranuras(n) - claves(n).length) * ranura;
 		const puestos = colocarArbol(raiz, hijos, ancho, separacion);
 		const cortes = new Map();
@@ -342,10 +342,14 @@ export class Lapiz {
 			}
 		}
 		if (enlaceHojas) {
+			const hondo = Math.max(...puestos.map(p => p.nivel));
+			const hojas = puestos.filter(p => p.nivel === hondo).sort((p, q) => p.x - q.x).map(p => p.nodo.id);
 			for (const { nodo } of puestos) {
 				const siguiente = enlaceHojas(nodo);
 				if (siguiente) {
-					this.arista(`${nodo.id}.sig`, nodo.id, siguiente.id, { puerto: 'der', puertoFin: 'izq', trazo: 'solido' });
+					// Si se salta a alguna, la flecha pasa por debajo.
+					const contigua = hojas.indexOf(siguiente.id) === hojas.indexOf(nodo.id) + 1;
+					this.arista(`${nodo.id}.sig`, nodo.id, siguiente.id, contigua ? { puerto: 'der', puertoFin: 'izq' } : { ruta: 'bajo' });
 				}
 			}
 		}
@@ -517,7 +521,7 @@ export class Lapiz {
 	 * vertices: [{ id, x, y, texto, tono, pie, insignia }]
 	 * aristas: [{ id, de, a, peso, tono }]
 	 */
-	grafo(vertices, aristas, { dirigido = false, x = 0, y = 0 } = {}) {
+	grafo(vertices, aristas, { dirigido = false, x = 0, y = 0, curva: abierta = 0.2 } = {}) {
 		for (const v of vertices) {
 			this.nodo(v.id, x + v.x, y + v.y, { texto: v.texto, tono: v.tono, pie: v.pie, insignia: v.insignia, estado: v.estado });
 		}
@@ -529,12 +533,10 @@ export class Lapiz {
 		const vistas = new Map();
 		for (const e of aristas) {
 			const par = [e.de, e.a].sort().join('|');
-			const k = vistas.get(par) || 0;
-			vistas.set(par, k + 1);
-			let curva = 0;
-			if (pares.get(par) > 1) {
-				curva = 0.2 * (Math.floor(k / 2) + 1) * (k % 2 && e.de === [e.de, e.a].sort()[0] ? -1 : 1);
-			}
+			const k = vistas.get(`${e.de}|${e.a}`) || 0;
+			vistas.set(`${e.de}|${e.a}`, k + 1);
+			// La ida y la vuelta se curvan cada una hacia su derecha: nunca coinciden.
+			const curva = pares.get(par) > 1 ? abierta * (Math.floor(k / 2) + 1) * (k % 2 ? -1 : 1) : 0;
 			this.arista(e.id, e.de, e.a, {
 				flecha: dirigido, peso: e.peso, tono: e.tono, trazo: e.trazo, estado: e.estado,
 				ruta: e.de === e.a ? 'lazo' : curva ? 'arco' : 'recta', curva
@@ -568,10 +570,10 @@ export class Lapiz {
 		this.colocarPunteros();
 		let caja = null;
 		for (const p of this.piezas.values()) {
-			const c = cajaDe(p);
+			const c = p.tipo === 'arista' ? cajaDeEnlace(p, this.piezas.get(p.de), this.piezas.get(p.a)) : cajaDe(p);
 			if (c) {
 				caja = caja
-					? { x1: Math.min(caja.x1, c.x1), y1: Math.min(caja.y1, c.y1), x2: Math.max(caja.x2, c.x2), y2: Math.max(caja.y2, c.y2) }
+					? { x1: Math.min(caja.x1, c.x1, c.x2), y1: Math.min(caja.y1, c.y1, c.y2), x2: Math.max(caja.x2, c.x1, c.x2), y2: Math.max(caja.y2, c.y1, c.y2) }
 					: { ...c };
 			}
 		}
@@ -671,6 +673,26 @@ function desplazar(p, dx, dy) {
 		p.cx += dx;
 		p.cy += dy;
 	}
+}
+
+/** Lo que se sale un enlace de los nodos que une. Los rectos no se salen. */
+function cajaDeEnlace(p, o, d) {
+	if (!o || !d || p.ruta === 'recta') {
+		return null;
+	}
+	const [x1, x2] = [Math.min(o.x - o.w / 2, d.x - d.w / 2), Math.max(o.x + o.w / 2, d.x + d.w / 2)];
+	const [y1, y2] = [Math.min(o.y - o.h / 2, d.y - d.h / 2), Math.max(o.y + o.h / 2, d.y + d.h / 2)];
+	const fuera = 32 + (p.desvio || 0);
+	switch (p.ruta) {
+		case 'bajo': return { x1: o.x, y1: y2, x2: d.x, y2: y2 + fuera };
+		case 'sobre': return { x1: o.x, y1: y1 - fuera, x2: d.x, y2: y1 };
+		case 'der': return { x1: x2, y1: o.y, x2: x2 + fuera, y2: d.y };
+		case 'izq': return { x1: x1 - fuera, y1: o.y, x2: x1, y2: d.y };
+		case 'lazo': return { x1: o.x - o.w / 2 - 30, y1: o.y - o.h / 2 - 28, x2: o.x, y2: o.y };
+	}
+	const curva = p.curva || 0.2;
+	const [mx, my] = [(o.x + d.x) / 2 - (d.y - o.y) * curva, (o.y + d.y) / 2 + (d.x - o.x) * curva];
+	return { x1: mx - 4, y1: my - 4, x2: mx + 4, y2: my + 4 };
 }
 
 /** Lo que ocupa una pieza con sus añadidos. */

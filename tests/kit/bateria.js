@@ -65,13 +65,22 @@ export function probarEstructura(estructura, ficha = fichaDe(estructura.id)) {
 			assert.ok(seLogra(r, sesion, desde), `${donde}, reto «${r.titulo}»: su propia solución no lo logra`);
 		});
 
-		(variante.casosLimite || []).forEach((acciones, i) => {
-			const sesion = new Sesion(estructura, { variante: variante.id });
+		(variante.casosLimite || []).forEach((caso, i) => {
+			const { acciones, parametros } = Array.isArray(caso) ? { acciones: caso } : caso;
+			const sesion = new Sesion(estructura, { variante: variante.id, parametros });
 			for (const [nombre, args] of acciones) {
 				sesion.ejecutar(nombre, args);
 				revisar(sesion, `${donde}, caso límite ${i + 1}, ${nombre} ${JSON.stringify(args || {})}`);
 			}
 		});
+
+		// Las demás vistas y ajustes tienen que dibujar lo mismo sin estropearse.
+		const otras = [...Object.keys(variante.vistas || {}).map(vista => ({ vista })), ...Object.keys(variante.ajustes || {}).map(a => ({ [a]: !variante.ajustes[a].inicial }))];
+		otras.forEach(ajustes => variante.escenarios.forEach(e => {
+			const sesion = new Sesion(estructura, { variante: variante.id, parametros: e.parametros, ajustes });
+			sesion.ejecutarVarias([...(e.preparar || []), ...e.mostrar]);
+			sesion.historial.forEach((_, i) => sinSolapes(sesion.trazaDe(i).at(-1).figura, `${donde}, ${JSON.stringify(ajustes)}, ejemplo «${e.titulo}»`));
+		}));
 
 		for (let semilla = 1; semilla <= 4; semilla++) {
 			alAzar(estructura, variante.id, { semilla, operaciones: 70, revisar });

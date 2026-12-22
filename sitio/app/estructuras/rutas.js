@@ -21,6 +21,9 @@ export const COMPARACIONES = [
 	{ a: 'conjuntos-disjuntos.unionRapida', b: 'conjuntos-disjuntos.porTamano', texto: 'Unir sin mirar o colgar el pequeño del grande' },
 	{ a: 'expresiones.convertir', b: 'expresiones.infija', texto: 'Convertir una expresión o calcularla directamente' },
 	{ a: 'abb.predecesor', b: 'avl.clasico', texto: 'Árbol de búsqueda y AVL con los mismos datos en orden' },
+	{ a: 'cola-prioridad.sinOrden', b: 'cola-prioridad.ordenada', texto: 'Cola de prioridad: pagar al entrar o pagar al salir' },
+	{ a: 'trie.clasico', b: 'trie-comprimido.radix', texto: 'Trie normal y comprimido: las mismas palabras con menos nodos' },
+	{ a: 'arbol-b.clasico', b: 'arbol-b-mas.clasico', texto: 'Árbol B y B+: dónde quedan los datos' },
 	{ a: 'avl.clasico', b: 'rojo-negro.clasico', texto: 'AVL y rojo-negro: altura frente a número de giros' },
 	{ a: 'monticulo.minimo', b: 'abb.predecesor', texto: 'Montículo y árbol de búsqueda: dos órdenes que se confunden' }
 ];

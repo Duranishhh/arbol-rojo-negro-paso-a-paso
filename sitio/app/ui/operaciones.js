@@ -146,7 +146,7 @@ export class Operaciones {
 		this.cerrar();
 		if (op.campos?.length) {
 			const campo = op.campos[0];
-			if (this.entrada.value.trim() === '') {
+			if (this.entrada.value.trim() === '' && !campo.vacio) {
 				this.entrada.value = proponerCampo(campo, this.sesion.modelo, this.azar);
 			}
 			const leido = leerCampo(campo, this.entrada.value, this.sesion.modelo);
@@ -178,7 +178,9 @@ export class Operaciones {
 			return;
 		}
 		const limpio = texto?.replace('−', '-');
-		if (this.entrada && limpio && !leerCampo(this.compartido, limpio, this.sesion.modelo).error) {
+		// Un texto a medio escribir no se pisa.
+		const ocupado = this.compartido?.tipo === 'texto' && this.entrada?.value !== '';
+		if (this.entrada && limpio && !ocupado && !leerCampo(this.compartido, limpio, this.sesion.modelo).error) {
 			this.entrada.value = limpio;
 			this.avisar(null);
 		}

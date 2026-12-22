@@ -102,6 +102,11 @@ export const DIBUJOS = {
 		if (p.texto !== undefined) {
 			partes.push(texto(p.mono ? 'mono' : 'dato', p.texto));
 		}
+		if (p.esquina !== undefined) {
+			const t = texto('mono esquina', p.esquina, -p.h / 2 + 9);
+			t.setAttribute('x', -p.w / 2 + 5);
+			partes.push(t);
+		}
 		if (p.indice !== undefined) {
 			const sitio = { abajo: [0, p.h / 2 + 13], arriba: [0, -p.h / 2 - 11], izq: [-p.w / 2 - 14, 0], der: [p.w / 2 + 14, 0] }[p.ladoIndice];
 			const t = texto('mono indice', p.indice, sitio[1]);

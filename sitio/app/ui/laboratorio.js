@@ -69,9 +69,13 @@ export class Laboratorio {
 		this.cerrarPregunta();
 		if (this.opciones.alEjecutar) {
 			this.opciones.alEjecutar(nombre, args);
+			return;
 		}
-		else {
-			this.sesion.ejecutar(nombre, args);
+		// Al predecir, la decisión puede estar en el primer paso: se queda justo
+		// antes y avanzar() pregunta si hace falta.
+		this.sesion.ejecutar(nombre, args, { sinEnsenar: this.prediciendo });
+		if (this.prediciendo) {
+			this.avanzar();
 		}
 	}
 

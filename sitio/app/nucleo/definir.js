@@ -3,6 +3,8 @@
 //
 // La guía completa para escribir una estructura está en docs/nueva-estructura.md
 
+import { Modelo } from './modelo.js';
+
 const TIPOS_CAMPO = ['numero', 'texto', 'opcion', 'elemento', 'lista'];
 
 export function definir(e) {
@@ -18,6 +20,7 @@ export function definir(e) {
 		exigir(v.operaciones && Object.keys(v.operaciones).length > 0, donde, 'faltan operaciones');
 		for (const [nombre, op] of Object.entries(v.operaciones)) {
 			exigir(op.titulo, donde, `la operación ${nombre} necesita titulo`);
+			exigir(!(nombre in Modelo.prototype), donde, `la operación no puede llamarse ${nombre}: ese método es de Modelo`);
 			exigir(typeof v.modelo.prototype[nombre] === 'function', donde, `el modelo no tiene el método ${nombre}`);
 			for (const campo of op.campos || []) {
 				exigir(campo.nombre && campo.titulo && TIPOS_CAMPO.includes(campo.tipo), donde, `campo mal declarado en ${nombre}`);

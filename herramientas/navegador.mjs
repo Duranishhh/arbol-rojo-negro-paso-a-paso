@@ -31,8 +31,16 @@ async function pedirTurno() {
 		const turno = path.join(os.tmpdir(), `edpp-turno-${i % MAX_NAVEGADORES}`);
 		try {
 			fs.writeFileSync(turno, String(process.pid), { flag: 'wx' });
-			process.once('exit', () => fs.rmSync(turno, { force: true }));
-			return () => fs.rmSync(turno, { force: true });
+			const soltar = () => {
+				try {
+					fs.rmSync(turno, { force: true });
+				}
+				catch {
+					// Otro proceso lo está leyendo. Verá que este ya no vive y lo quitará él.
+				}
+			};
+			process.once('exit', soltar);
+			return soltar;
 		}
 		catch {
 			try {

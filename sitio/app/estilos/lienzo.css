@@ -158,3 +158,30 @@
 }
 
 .chip-nodo.grande .mono { font-size: 14px; font-weight: 600; }
+
+/* Punteros, rótulos y corchetes señalados */
+.escena .puntero.estado-activo .cuerpo { fill: var(--activo); stroke: var(--activo); }
+.escena .puntero.estado-activo .nombre { fill: var(--sobre-activo); }
+.escena .puntero.estado-nuevo .cuerpo, .escena .puntero.estado-encontrado .cuerpo { fill: var(--positivo); stroke: var(--positivo); }
+.escena .puntero.estado-nuevo .nombre, .escena .puntero.estado-encontrado .nombre { fill: var(--sobre-positivo); }
+.escena .puntero.estado-borrar .cuerpo, .escena .puntero.estado-error .cuerpo { fill: var(--borrar); stroke: var(--borrar); }
+.escena .puntero.estado-borrar .nombre, .escena .puntero.estado-error .nombre { fill: var(--sobre-borrar); }
+.escena .puntero.estado-comparando .cuerpo { fill: var(--comparando); stroke: var(--comparando); }
+.escena .puntero.estado-comparando .nombre { fill: var(--sobre-comparando); }
+.escena .rotulo.estado-activo text, .escena .tramo.estado-activo text { fill: var(--activo); font-weight: 700; }
+.escena .rotulo.estado-borrar text, .escena .rotulo.estado-error text, .escena .tramo.estado-borrar text { fill: var(--borrar); font-weight: 700; }
+.escena .rotulo.estado-descartado text, .escena .tramo.estado-descartado text { fill: var(--texto-3); }
+.tramo.estado-activo .corchete { stroke: var(--activo); stroke-width: 2.5; }
+.tramo.estado-borrar .corchete { stroke: var(--borrar); stroke-width: 2.5; }
+.tramo.estado-comparando .corchete { stroke: var(--comparando); stroke-width: 2.5; }
+.tramo.estado-encontrado .corchete, .tramo.estado-nuevo .corchete { stroke: var(--positivo); stroke-width: 2.5; }
+
+/* Enlaces de distinta clase */
+.arista.tono-a .trazo { stroke: color-mix(in srgb, var(--dato-a) 60%, var(--tinta)); }
+.arista.tono-a .punta { fill: color-mix(in srgb, var(--dato-a) 60%, var(--tinta)); }
+.arista.tono-b .trazo { stroke: color-mix(in srgb, var(--dato-b) 60%, var(--tinta)); }
+.arista.tono-b .punta { fill: color-mix(in srgb, var(--dato-b) 60%, var(--tinta)); }
+.arista.tono-c .trazo { stroke: color-mix(in srgb, var(--dato-c) 60%, var(--tinta)); }
+.arista.tono-c .punta { fill: color-mix(in srgb, var(--dato-c) 60%, var(--tinta)); }
+.arista.tono-d .trazo { stroke: color-mix(in srgb, var(--dato-d) 60%, var(--tinta)); }
+.arista.tono-d .punta { fill: color-mix(in srgb, var(--dato-d) 60%, var(--tinta)); }
