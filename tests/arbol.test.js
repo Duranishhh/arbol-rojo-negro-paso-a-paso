@@ -91,6 +91,23 @@ test("el validador detecta un árbol incorrecto", () => {
 	assert.ok(app.alg.validarPropiedades().some(p => p.clave === "val.dosRojos"));
 });
 
+test("ir al final a mitad del último paso deja cada nodo en su sitio", () => {
+	const n = azar(4242);
+	for (let ronda = 0; ronda < 60; ronda++) {
+		const app = abrir();
+		for (let k = 0; k < 12; k++) { app.hacer("insertElement", n(40)); }
+		const [operacion, valor] = ronda % 2 ? ["insertElement", n(40)] : ["deleteElement", n(40)];
+		app.empezar(operacion, valor);
+		// Se avanza hasta que el último bloque acaba de empezar a moverse.
+		while (app.anim.currentAnimation < app.anim.AnimationSteps.length) {
+			app.anim.currentBlock.forEach(m => app.objetos.setNodePosition(m.objectID, m.toX, m.toY));
+			app.anim.startNextBlock();
+		}
+		app.anim.skipForward();
+		comprobarDibujo(app, `ronda ${ronda}, ${operacion} ${valor}`);
+	}
+});
+
 test("retroceder deja el lienzo exactamente como estaba", () => {
 	// Una línea por objeto del lienzo, para que el fallo se lea bien.
 	const foto = ({ objetos }) => [

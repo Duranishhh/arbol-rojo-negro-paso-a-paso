@@ -1077,16 +1077,17 @@ function AnimationManager(objectManager)
 		if (this.currentlyAnimating)
 		{
 			this.animatedObjects.runFast = true;
+			// Lo que se estuviera moviendo llega a su destino, también cuando ya
+			// es el último bloque y el bucle no llega a ejecutarse.
+			var i;
+			for (i = 0; this.currentBlock != null && i < this.currentBlock.length; i++)
+			{
+				this.animatedObjects.setNodePosition(this.currentBlock[i].objectID,
+												this.currentBlock[i].toX,
+												this.currentBlock[i].toY);
+			}
 			while (this.AnimationSteps != null && this.currentAnimation < this.AnimationSteps.length)
 			{
-				var i;
-				for (i = 0; this.currentBlock != null && i < this.currentBlock.length; i++)
-				{
-					var objectID = this.currentBlock[i].objectID;
-					this.animatedObjects.setNodePosition(objectID,
-													this.currentBlock[i].toX,
-													this.currentBlock[i].toY);
-				}
 				if (this.doingUndo)
 				{
 					this.finishUndoBlock(this.undoStack.pop())
