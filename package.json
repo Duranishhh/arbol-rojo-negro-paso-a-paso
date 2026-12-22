@@ -1,0 +1,10 @@
+{
+  "name": "estructuras-de-datos-paso-a-paso",
+  "private": true,
+  "description": "Laboratorio visual para aprender estructuras de datos paso a paso, en español",
+  "type": "module",
+  "scripts": {
+    "probar": "node --test",
+    "servir": "node herramientas/servir.mjs"
+  }
+}

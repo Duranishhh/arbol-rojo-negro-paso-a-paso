@@ -1,0 +1,20 @@
+// Textos que comparten todas las estructuras.
+
+export const CONTADORES = {
+	comparaciones: 'Comparaciones', movimientos: 'Movimientos', intercambios: 'Intercambios', enlaces: 'Enlaces cambiados', visitas: 'Nodos visitados',
+	accesos: 'Accesos', rotaciones: 'Rotaciones', colores: 'Cambios de color', sondeos: 'Sondeos', copias: 'Copias', calculos: 'Cálculos', divisiones: 'Divisiones',
+	fusiones: 'Fusiones', saltos: 'Saltos', aristas: 'Aristas revisadas', reservas: 'Reservas de memoria', llamadas: 'Llamadas', lecturas: 'Lecturas de disco'
+};
+
+export const NIVELES = { 1: 'Básica', 2: 'Intermedia', 3: 'Avanzada' };
+
+/** Cómo crece el trabajo, en palabras. La barra va de 1 a 6. */
+export const COSTES = {
+	'1': ['constante', 1], '1 amortizado': ['constante de media', 1], 'α(n)': ['casi constante', 1], 'log log n': ['casi constante', 1], 'log n': ['logarítmico', 2], 'log n amortizado': ['logarítmico de media', 2],
+	'log² n': ['logarítmico al cuadrado', 2], '√n': ['raíz cuadrada', 3], 'n': ['lineal', 4], 'n log n': ['casi lineal', 5], 'n²': ['cuadrático', 6], 'n³': ['cúbico', 6], '2ⁿ': ['exponencial', 6], 'n!': ['factorial', 6]
+};
+
+export const LEYENDA = [
+	['activo', 'Aquí estamos ahora'], ['comparando', 'Se comparan'], ['encontrado', 'Encontrado'], ['nuevo', 'Recién añadido'], ['borrar', 'A punto de borrarse'],
+	['frontera', 'En espera'], ['visitado', 'Ya visitado'], ['descartado', 'Descartado'], ['solucion', 'Parte de la solución'], ['error', 'Rompe una regla']
+];
