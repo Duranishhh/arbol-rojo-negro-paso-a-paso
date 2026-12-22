@@ -38,20 +38,29 @@ export async function abrirNavegador(carpeta = fileURLToPath(new URL('../sitio',
 	const mando = new WebSocket(direccion);
 	await new Promise(listo => { mando.onopen = listo; });
 
-	/** Cada página va en su ventana: en segundo plano, Chrome congela las animaciones. */
-	function crearVentana() {
-		return new Promise(listo => {
-			const pedido = Math.floor(Math.random() * 1e9);
+	let pedidos = 0;
+	function pedir(method, params) {
+		return new Promise((listo, fallo) => {
+			const pedido = ++pedidos;
 			const oir = m => {
 				const d = JSON.parse(m.data);
 				if (d.id === pedido) {
 					mando.removeEventListener('message', oir);
-					listo(d.result.targetId);
+					d.error ? fallo(new Error(`${method}: ${d.error.message}`)) : listo(d.result);
 				}
 			};
 			mando.addEventListener('message', oir);
-			mando.send(JSON.stringify({ id: pedido, method: 'Target.createTarget', params: { url: 'about:blank', newWindow: true } }));
+			mando.send(JSON.stringify({ id: pedido, method, params }));
 		});
+	}
+
+	/**
+	 * Cada página va en su ventana, porque en segundo plano Chrome congela las
+	 * animaciones, y con su propio almacenamiento, para no estorbar a las demás.
+	 */
+	async function crearVentana() {
+		const { browserContextId } = await pedir('Target.createBrowserContext', {});
+		return (await pedir('Target.createTarget', { url: 'about:blank', newWindow: true, browserContextId })).targetId;
 	}
 
 	async function pagina({ ancho = 1360, alto = 820, movil = false, escala = 1 } = {}) {
