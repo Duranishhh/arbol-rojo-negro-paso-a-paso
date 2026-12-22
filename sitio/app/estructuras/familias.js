@@ -80,7 +80,7 @@ export const FAMILIAS = [
 		resumen: 'Nodos sueltos que se señalan unos a otros.',
 		estructuras: [
 			{
-				id: 'lista-simple', titulo: 'Lista enlazada simple', nivel: 1, antes: ['memoria'], pendiente: true,
+				id: 'lista-simple', titulo: 'Lista enlazada simple', nivel: 1, antes: ['memoria'],
 				resumen: 'Cada nodo sabe quién va después, y nada más.',
 				alias: ['linked list', 'singly linked list', 'lista ligada']
 			},
