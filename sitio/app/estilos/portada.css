@@ -81,11 +81,23 @@
 	.portada > section { margin-top: 54px; }
 	.portada > .entrada { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
 	.tramo, .familia { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+	.tramo { gap: 0; padding: 8px 0; }
+	.tramo:has(.aqui) { padding-top: 8px; }
 	.tramo h3 { padding: 0; }
+	/* Cada tramo es una fila que se desliza con el dedo. */
+	.cadena { flex-wrap: nowrap; gap: 38px; margin: 0 -16px; padding: 12px 44px 14px 16px; overflow-x: auto; scrollbar-width: none; }
+	.tramo:has(.aqui) .cadena { padding-top: 44px; }
+	.eslabon a { white-space: nowrap; }
 	.filtros { margin-left: 0; flex-wrap: wrap; }
 	.casillas { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 	.necesidades dl, .comparaciones ul { grid-template-columns: minmax(0, 1fr); }
 	.buscador.grande { max-width: none; }
+}
+
+@media (max-width: 560px) {
+	.casillas .que-es { display: none; }
+	.casillas a { justify-content: space-between; padding: 10px 11px 9px; }
+	.secuencia-pie .contador { white-space: nowrap; }
 }
 
 /* ---- Guía visual ---- */

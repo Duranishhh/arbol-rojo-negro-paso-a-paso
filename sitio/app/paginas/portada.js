@@ -107,6 +107,11 @@ document.body.append(encabezado(), h('main.portada', {},
 	ruta(), catalogo(), necesidades(), comparaciones()),
 h('footer.pie', {}, h('p', {}, 'Proyecto libre, con licencia MIT. La primera versión nació sobre el motor de ', h('a', { href: 'https://www.cs.usfca.edu/~galles/visualization/' }, 'David Galles (USF)'), '. ',
 	h('a', { href: 'https://github.com/Duranishhh/estructuras-de-datos-paso-a-paso' }, 'Código en GitHub'), '.')));
+// En el móvil, cada tramo se desliza: se deja a la vista la parada que toca.
+const parada = document.querySelector('.eslabon.aqui');
+if (parada) {
+	parada.parentElement.scrollLeft = parada.offsetLeft - parada.parentElement.offsetLeft - 60;
+}
 document.documentElement.dataset.listo = 'si';
 if (location.hash) {
 	document.getElementById(location.hash.slice(1))?.scrollIntoView();
