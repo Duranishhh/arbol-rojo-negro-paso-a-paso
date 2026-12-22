@@ -474,7 +474,7 @@ export const FAMILIAS = [
 		resumen: 'Árboles de búsqueda que se arreglan solos.',
 		estructuras: [
 			{
-				id: 'avl', titulo: 'Árbol AVL', nivel: 2, antes: ['rotaciones'], pendiente: true,
+				id: 'avl', titulo: 'Árbol AVL', nivel: 2, antes: ['rotaciones'],
 				resumen: 'Las dos ramas nunca se llevan más de un nivel.',
 				alias: ['AVL tree', 'factor de equilibrio', 'balanceado']
 			},
