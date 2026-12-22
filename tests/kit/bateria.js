@@ -19,7 +19,7 @@ const PARECE_CODIGO = /[{}]|;\s*$|==|!=|=>|->|<-|\+\+|&&|\|\||\(\)|\bnull\b|\bNU
 export async function probarFamilia(idFamilia) {
 	const familia = FAMILIAS.find(f => f.id === idFamilia);
 	assert.ok(familia, `no existe la familia ${idFamilia}`);
-	for (const ficha of familia.estructuras) {
+	for (const ficha of familia.estructuras.filter(e => !e.pendiente)) {
 		await test(ficha.titulo, async () => probarEstructura(await cargarEstructura(ficha.id), ficha));
 	}
 }

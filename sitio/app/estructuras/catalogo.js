@@ -8,8 +8,9 @@ import { FAMILIAS } from './familias.js';
 
 export { FAMILIAS };
 
-const TODAS = FAMILIAS.flatMap(f => f.estructuras.map(e => ({ ...e, familia: f.id })));
-const POR_ID = new Map(TODAS.map(e => [e.id, e]));
+const DECLARADAS = FAMILIAS.flatMap(f => f.estructuras.map(e => ({ ...e, familia: f.id })));
+const TODAS = DECLARADAS.filter(e => !e.pendiente);
+const POR_ID = new Map(DECLARADAS.map(e => [e.id, e]));
 
 export const todas = () => TODAS;
 export const fichaDe = id => POR_ID.get(id) || null;
