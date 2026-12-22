@@ -204,7 +204,7 @@ export const FAMILIAS = [
 				alias: ['priority queue', 'prioridad']
 			},
 			{
-				id: 'turnos', titulo: 'Reparto por turnos', nivel: 2, antes: ['cola'], pendiente: true,
+				id: 'turnos', titulo: 'Reparto por turnos', nivel: 2, antes: ['cola'],
 				resumen: 'Cada proceso usa un rato y vuelve al final.',
 				alias: ['round robin', 'planificador', 'scheduler', 'simulación']
 			}
