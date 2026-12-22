@@ -199,7 +199,7 @@ export const FAMILIAS = [
 				alias: ['queue using stacks', 'pila con dos colas']
 			},
 			{
-				id: 'cola-prioridad', titulo: 'Cola de prioridad sencilla', nivel: 1, antes: ['cola'], pendiente: true,
+				id: 'cola-prioridad', titulo: 'Cola de prioridad sencilla', nivel: 1, antes: ['cola'],
 				resumen: 'No sale el primero, sino el más urgente.',
 				alias: ['priority queue', 'prioridad']
 			},
