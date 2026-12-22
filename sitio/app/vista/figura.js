@@ -98,8 +98,8 @@ export class Lapiz {
 	}
 
 	/** Fin de un enlace: la barra de «nulo». */
-	nulo(id, x, y, { texto = '', forma = 'barra', estado } = {}) {
-		return this.poner('nulo', id, { x, y, w: forma === 'hoja' ? 16 : 12, h: 16, texto, forma, estado });
+	nulo(id, x, y, { texto = '', forma = 'barra', tono, estado } = {}) {
+		return this.poner('nulo', id, { x, y, w: forma === 'hoja' ? 16 : 12, h: 16, texto, forma, tono, estado });
 	}
 
 	/**
@@ -243,14 +243,14 @@ export class Lapiz {
 		texto = n => n.v, tono, insignia, pie, doble, forma, flecha = false, nulos = false, peso, tonoArista, estado, w
 	} = {}) {
 		const nombreCampo = i => campos[i] ?? `h${i}`;
-		const conHojas = n => (hijos(n) || []).map((h, i) => h || (nulos ? { hoja: true, id: `${n.id}.${nombreCampo(i)}.nulo` } : null));
+		const conHojas = n => (hijos(n) || []).map((h, i) => h || (nulos ? { hoja: true, hueco: true, id: `${n.id}.${nombreCampo(i)}.nulo` } : null));
 		const ancho = n => (n.hoja ? 20 : w ?? anchoNodo(mostrar(texto(n) ?? '')));
 		const puestos = colocarArbol(raiz, n => (n.hoja ? [] : conHojas(n)), ancho, separacion);
 		for (const { nodo, x: nx, nivel: k, padre, indice } of puestos) {
 			const cx = x + nx;
 			const cy = y + k * nivel;
 			if (nodo.hoja) {
-				this.nulo(nodo.id, cx, cy - 10, { forma: 'hoja' });
+				this.nulo(nodo.id, cx, cy - 10, { forma: 'hoja', tono: nodo.hueco ? undefined : tono?.(nodo) });
 			}
 			else {
 				this.nodo(nodo.id, cx, cy, {

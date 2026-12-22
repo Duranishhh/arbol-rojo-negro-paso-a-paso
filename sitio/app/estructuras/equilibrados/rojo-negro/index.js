@@ -1,11 +1,9 @@
-import { definir, numero, presente } from '../../../nucleo/definir.js';
+import { definir } from '../../../nucleo/definir.js';
+import { insertar, operacionesArbol, reglaOrden, casosLimiteArbol } from '../../_comun/arbol.js';
 import { RojoNegro } from './modelo.js';
 import { dibujar } from './dibujo.js';
 import textos from './textos.js';
 import guia from './guia.js';
-
-const insertar = (...valores) => valores.map(valor => ['insertar', { valor }]);
-const recorrer = n => (n && !n.hoja ? [...recorrer(n.izq), n, ...recorrer(n.der)] : []);
 
 /** Altura negra de cada rama; anota dónde no coincide. */
 function alturaNegra(n, mal) {
@@ -31,19 +29,13 @@ export default definir({
 			modelo: RojoNegro,
 			dibujar,
 			ajustes: { nulos: { titulo: 'Mostrar hojas nulas', inicial: false } },
-			operaciones: {
-				insertar: { titulo: 'Insertar', principal: true, campos: [numero()] },
-				buscar: { titulo: 'Buscar', campos: [presente(m => m.valores())] },
-				eliminar: { titulo: 'Eliminar', campos: [presente(m => m.valores())], frecuencia: 8 },
-				recorrer: { titulo: 'Recorrer en orden', ayuda: 'Visita todos los valores de menor a mayor' },
-				vaciar: { titulo: 'Vaciar' }
-			},
+			operaciones: operacionesArbol,
 			reglas: [
 				{ texto: 'La raíz es negra.', revisar: m => !m.raiz || m.raiz.negro === 1 || [m.raiz] },
 				{
 					texto: 'Un rojo no tiene hijos rojos.',
 					revisar: m => {
-						const mal = recorrer(m.raiz).filter(n => n.negro === 0 && n.padre && n.padre.negro === 0);
+						const mal = m.nodos().filter(n => n.negro === 0 && n.padre && n.padre.negro === 0);
 						return mal.length === 0 || mal;
 					}
 				},
@@ -55,13 +47,7 @@ export default definir({
 						return mal.length === 0 || mal;
 					}
 				},
-				{
-					texto: 'Leídos de izquierda a derecha, los valores salen en orden.',
-					revisar: m => {
-						const v = m.valores();
-						return v.every((x, i) => i === 0 || v[i - 1] <= x);
-					}
-				}
+				reglaOrden
 			],
 			escenarios: [
 				{ titulo: 'El tío es rojo: basta con pintar', texto: 'Entra el 1 y el problema se resuelve sin girar nada.', preparar: insertar(10, 5, 15), mostrar: insertar(1), muestra: ['ins1.pinta'] },
@@ -82,10 +68,7 @@ export default definir({
 					pista: 'Quitar un rojo no cambia la cuenta de negros.', solucion: [['eliminar', { valor: 3 }]], logrado: ({ claves }) => claves.includes('eliminar.fin') && !claves.includes('eliminar.hojaNegra')
 				}
 			],
-			casosLimite: [
-				[...insertar(5), ['eliminar', { valor: 5 }], ['eliminar', { valor: 5 }], ['recorrer', {}]],
-				Array.from({ length: 32 }, (_, i) => ['insertar', { valor: i }])
-			]
+			casosLimite: casosLimiteArbol
 		}
 	}
 });

@@ -123,10 +123,12 @@ async function montar() {
 
 	// Nunca un lienzo vacío: el enlace recibido o, si no hay, el primer ejemplo.
 	const crudos = {};
-	for (const nombre of Object.keys(sesion.variante.parametros || {})) {
+	for (const [nombre, p] of Object.entries(sesion.variante.parametros || {})) {
 		const v = parametros.get(`p.${nombre}`);
-		if (v !== null) {
-			crudos[nombre] = Number.isNaN(Number(v)) ? v : Number(v);
+		const validos = p.opciones ? p.opciones.map(o => o[0]) : Array.from({ length: p.max - p.min + 1 }, (_, i) => p.min + i);
+		const valor = validos.find(x => String(x) === v);
+		if (valor !== undefined) {
+			crudos[nombre] = valor;
 		}
 	}
 	const recibidas = leerAcciones(parametros.get('s'), sesion.variante.operaciones, sesion.modelo);

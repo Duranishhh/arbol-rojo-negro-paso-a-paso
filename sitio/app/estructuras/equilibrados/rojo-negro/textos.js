@@ -1,17 +1,13 @@
+import { textosArbol } from '../../_comun/arbol.js';
+
 const TIO = { t: 'Hay dos rojos seguidos: {nodo} y {padre}. ¿Qué lo arregla?', opciones: ['Pintar: el tío es rojo', 'Dos giros: forman un triángulo', 'Un giro: están en línea'] };
 const HERMANO = {
 	t: 'A un camino le falta un negro y el hermano es {hermano}. ¿En qué caso estamos?',
 	opciones: ['El hermano es rojo', 'El hermano es negro, sin hijos rojos', 'El sobrino cercano es rojo', 'El sobrino lejano es rojo']
 };
-const LADO = { t: '¿Por dónde sigue {valor}?', opciones: ['Por la izquierda', 'Por la derecha'] };
 
 export default {
-	'vacio': { t: 'El árbol está vacío.' },
-	'vaciar': { t: 'Se quitan todos los nodos: la raíz pasa a ser nula.' },
-	'lleno': { t: 'El dibujo admite {maximo} nodos. Elimina alguno para seguir.' },
-
-	'bajar.izq': { t: '{valor} es menor que {actual}: seguimos por la izquierda.', pregunta: LADO },
-	'bajar.der': { t: '{valor} no es menor que {actual}: seguimos por la derecha.', pregunta: LADO },
+	...textosArbol,
 
 	'insertar.raizVacia': { t: 'El árbol estaba vacío: {valor} entra como raíz, y la raíz siempre es negra.', caso: 'Primer nodo' },
 	'insertar.rojo': {
@@ -45,9 +41,6 @@ export default {
 		t: 'Se gira {abuelo} hacia la {lado}: {padre} queda arriba, en negro, con dos hijos rojos.', caso: 'En línea',
 		porque: 'Donde había un negro arriba sigue habiendo un negro arriba. Por eso lo que hay por encima no se entera y el arreglo termina aquí.'
 	},
-
-	'buscar.si': { t: '{nodo} está en el árbol. Han bastado {veces} comparaciones.' },
-	'buscar.no': { t: 'Aquí ya no hay nadie: {valor} no está en el árbol.' },
 
 	'eliminar.elegido': { t: 'Encontrado: {nodo}, que es {color}. Vamos a quitarlo.' },
 	'eliminar.dosHijos': {
@@ -93,8 +86,5 @@ export default {
 	'del4.gira': {
 		t: '{hermano} sube con el color que tenía {padre}, y sus dos hijos quedan en negro.', caso: 'Sobrino lejano',
 		porque: 'El camino al que le faltaba un negro ahora pasa por {padre}, que es negro. En los demás no cambia nada.'
-	},
-
-	'recorrer.visita': { t: 'Primero todo lo que hay a su izquierda; después, {nodo}.' },
-	'recorrer.fin': { t: 'Los valores han salido de menor a mayor, sin ordenar nada.' }
+	}
 };

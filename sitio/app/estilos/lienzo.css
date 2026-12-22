@@ -31,6 +31,8 @@
 .escena .mono { font-family: var(--letra-mono); font-size: 12px; font-weight: 400; fill: var(--texto-3); }
 .escena .indice { font-size: 12px; }
 .escena .pie { fill: var(--texto-2); font-size: 12.5px; }
+/* Un borde del color del papel separa el texto de las aristas que pasan por detrás. */
+.escena .pie, .escena .indice, .rotulo text { paint-order: stroke; stroke: var(--lienzo); stroke-width: 5px; stroke-linejoin: round; }
 .escena .nombre { font-size: 13px; }
 .escena .pequeno { font-size: 13px; }
 .escena .esquina { text-anchor: start; }
@@ -50,7 +52,8 @@
 .region .cuerpo { fill: transparent; stroke: var(--borde-fuerte); stroke-width: 1.25; }
 .sector .cuerpo { stroke-width: 1.5; }
 .barra .cuerpo { stroke: none; fill: var(--borde-fuerte); }
-.nulo.forma-hoja .cuerpo { fill: var(--dato-negro); stroke: var(--tinta); stroke-width: 1; }
+.escena .nulo.forma-hoja .cuerpo { fill: var(--dato-negro); stroke: var(--tinta); stroke-width: 1; }
+.escena .nulo.forma-hoja.tono-doble .cuerpo { stroke: var(--comparando); stroke-width: 4; }
 .barra-nulo { stroke: var(--nulo); stroke-width: 2.5; }
 .corchete { fill: none; stroke: var(--texto-2); stroke-width: 1.5; }
 .trama { fill: url(#rayas); }

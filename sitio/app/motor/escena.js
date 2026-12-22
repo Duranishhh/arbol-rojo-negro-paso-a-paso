@@ -85,7 +85,8 @@ export class Escena {
 		for (const pieza of cambio.entran) {
 			const actor = { val: {}, el: svg('g') };
 			actor.hasta = numeros(pieza);
-			const origen = pieza.desde && huella.get(pieza.clave.slice(0, pieza.clave.length - pieza.id.length) + pieza.desde);
+			// «/id» señala una pieza de fuera del grupo; «id», una del mismo.
+			const origen = pieza.desde && huella.get(pieza.desde.startsWith('/') ? pieza.desde.slice(1) : pieza.clave.slice(0, pieza.clave.length - pieza.id.length) + pieza.desde);
 			actor.desde = origen ? { ...actor.hasta, x: origen.x, y: origen.y } : { ...actor.hasta };
 			actor.entra = true;
 			actor.copia = Boolean(origen);

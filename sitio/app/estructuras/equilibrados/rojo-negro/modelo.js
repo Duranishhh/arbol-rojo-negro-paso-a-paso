@@ -1,6 +1,4 @@
-import { Modelo } from '../../../nucleo/modelo.js';
-
-const MAXIMO = 31;
+import { ArbolBusqueda } from '../../_comun/arbol.js';
 
 /**
  * Árbol rojo-negro clásico, con enlace al padre.
@@ -8,44 +6,20 @@ const MAXIMO = 31;
  * negro vale 0 en un nodo rojo, 1 en uno negro y 2 en uno doble negro. Cuando el
  * doble negro cae en un hueco se representa con una hoja { hoja: true }.
  */
-export class RojoNegro extends Modelo {
-	crear() {
-		this.raiz = null;
-		this.tamano = 0;
-	}
-
-	nodo(v) {
-		return { id: this.id(), v, negro: 0, izq: null, der: null, padre: null };
-	}
-
+export class RojoNegro extends ArbolBusqueda {
 	// ---- Insertar -------------------------------------------------------------
 
 	insertar({ valor }) {
-		if (this.tamano >= MAXIMO) {
-			this.paso('lleno', { maximo: MAXIMO });
+		const nuevo = this.colgar(valor, { negro: 0 });
+		if (!nuevo) {
 			return;
 		}
-		if (!this.raiz) {
-			this.raiz = this.nodo(valor);
-			this.raiz.negro = 1;
-			this.tamano = 1;
-			this.paso('insertar.raizVacia', { valor: this.raiz }, { nuevo: [this.raiz] });
+		if (nuevo === this.raiz) {
+			nuevo.negro = 1;
+			this.paso('insertar.raizVacia', { valor: nuevo }, { nuevo: [nuevo] });
 			return;
 		}
-		let padre = null;
-		let n = this.raiz;
-		while (n) {
-			padre = n;
-			this.contar('comparaciones');
-			const izquierda = valor < n.v;
-			this.paso(izquierda ? 'bajar.izq' : 'bajar.der', { valor, actual: n }, { comparando: [n] }, { respuesta: izquierda ? 0 : 1 });
-			n = izquierda ? n.izq : n.der;
-		}
-		const nuevo = this.nodo(valor);
-		nuevo.padre = padre;
-		padre[valor < padre.v ? 'izq' : 'der'] = nuevo;
-		this.tamano++;
-		this.paso('insertar.rojo', { valor: nuevo, padre }, { nuevo: [nuevo] });
+		this.paso('insertar.rojo', { valor: nuevo, padre: nuevo.padre }, { nuevo: [nuevo] });
 		this.arreglarRojo(nuevo);
 		this.paso('insertar.fin', { valor: nuevo }, { encontrado: [nuevo] });
 	}
@@ -216,63 +190,7 @@ export class RojoNegro extends Modelo {
 		}
 	}
 
-	// ---- Buscar y recorrer ----------------------------------------------------
-
-	buscar({ valor }) {
-		const n = this.localizar(valor);
-		if (n) {
-			this.paso('buscar.si', { nodo: n, veces: this.cuenta.comparaciones }, { encontrado: [n] });
-		}
-	}
-
-	localizar(valor) {
-		if (!this.raiz) {
-			this.paso('vacio');
-			return null;
-		}
-		let n = this.raiz;
-		while (n) {
-			this.contar('comparaciones');
-			if (n.v === valor) {
-				return n;
-			}
-			const izquierda = valor < n.v;
-			this.paso(izquierda ? 'bajar.izq' : 'bajar.der', { valor, actual: n }, { comparando: [n] }, { respuesta: izquierda ? 0 : 1 });
-			n = izquierda ? n.izq : n.der;
-		}
-		this.paso('buscar.no', { valor });
-		return null;
-	}
-
-	recorrer() {
-		if (!this.raiz) {
-			this.paso('vacio');
-			return;
-		}
-		this.salida = [];
-		const vistos = [];
-		const visitar = n => {
-			if (!n) {
-				return;
-			}
-			visitar(n.izq);
-			this.salida.push({ id: `s${n.id}`, v: n.v, desde: n.id });
-			this.contar('visitas');
-			this.paso('recorrer.visita', { nodo: n }, { visitado: vistos, activo: [n] });
-			vistos.push(n);
-			visitar(n.der);
-		};
-		visitar(this.raiz);
-		this.paso('recorrer.fin', {}, { visitado: vistos });
-		this.salida = null;
-	}
-
-	vaciar() {
-		this.crear();
-		this.paso('vaciar');
-	}
-
-	// ---- Piezas comunes -------------------------------------------------------
+	// ---- Piezas ---------------------------------------------------------------
 
 	pintar(n, negro) {
 		if (n.negro !== negro) {
@@ -281,53 +199,7 @@ export class RojoNegro extends Modelo {
 		}
 	}
 
-	/** Rota sobre n: hacia la izquierda sube su hijo derecho, y al revés. */
-	rotar(n, haciaIzquierda) {
-		const [sube, baja] = haciaIzquierda ? ['der', 'izq'] : ['izq', 'der'];
-		const hijo = n[sube];
-		const { padre } = n;
-		const lado = padre && padre.izq === n ? 'izq' : 'der';
-		n[sube] = hijo[baja];
-		if (n[sube]) {
-			n[sube].padre = n;
-		}
-		hijo[baja] = n;
-		n.padre = hijo;
-		this.enganchar(padre, lado, hijo);
-		this.contar('rotaciones');
-	}
-
-	enganchar(padre, lado, hijo) {
-		hijo.padre = padre;
-		if (padre) {
-			padre[lado] = hijo;
-		}
-		else {
-			this.raiz = hijo;
-		}
-	}
-
-	valores() {
-		const salida = [];
-		(function bajar(n) {
-			if (n && !n.hoja) {
-				bajar(n.izq);
-				salida.push(n.v);
-				bajar(n.der);
-			}
-		})(this.raiz);
-		return salida;
-	}
-
-	describir() {
-		if (!this.raiz) {
-			return 'Árbol vacío.';
-		}
-		const decir = n => {
-			const color = ['rojo', 'negro', 'doble negro'][n.negro];
-			const hijos = [n.izq, n.der].filter(h => h && !h.hoja).map(decir);
-			return `${n.v} ${color}${hijos.length ? ` (${hijos.join('; ')})` : ''}`;
-		};
-		return `Raíz ${decir(this.raiz)}.`;
+	detalle(n) {
+		return ['rojo', 'negro', 'doble negro'][n.negro];
 	}
 }

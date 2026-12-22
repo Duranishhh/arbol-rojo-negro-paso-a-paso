@@ -24,5 +24,13 @@ export const FAMILIAS = [
 		estructuras: [
 			{ id: 'monticulo', titulo: 'Montículo binario', alias: ['heap', 'cola de prioridad', 'priority queue', 'heapsort', 'montón'], nivel: 2, antes: [], resumen: 'El más importante, siempre arriba.' }
 		]
+	},
+	{
+		id: 'grafos',
+		titulo: 'Grafos',
+		resumen: 'Cosas y relaciones entre ellas.',
+		estructuras: [
+			{ id: 'anchura', titulo: 'Recorrido en anchura', alias: ['BFS', 'breadth-first search', 'amplitud'], nivel: 2, antes: [], resumen: 'Por capas: primero los más cercanos.' }
+		]
 	}
 ];
