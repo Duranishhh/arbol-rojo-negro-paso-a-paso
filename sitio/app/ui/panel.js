@@ -4,6 +4,7 @@
 import { h, icono } from './dom.js';
 import { rellenar } from '../nucleo/textos.js';
 import { COSTES, LEYENDA } from '../textos-comunes.js';
+import { opcionesDe } from '../nucleo/definir.js';
 import { seLogra } from '../nucleo/reto.js';
 import { fichaDe } from '../estructuras/catalogo.js';
 import { COMPARACIONES } from '../estructuras/rutas.js';
@@ -117,7 +118,7 @@ export class Panel {
 		const op = this.sesion.variante.operaciones[nombre];
 		const valores = (op.campos || []).map(c => {
 			const v = args[c.nombre];
-			const rotulo = Array.isArray(c.opciones) && c.opciones.find(o => Array.isArray(o) && o[0] === v)?.[1];
+			const rotulo = c.opciones && opcionesDe(c, this.sesion.modelo).find(([valor]) => valor === v)?.[1];
 			return rotulo || (Array.isArray(v) ? v.join(', ') : typeof v === 'number' ? String(v).replace('-', '−').replace('.', ',') : this.nombreDe(v));
 		});
 		return [op.titulo, valores.filter(v => v !== '' && v !== undefined).join(', ')].filter(Boolean).join(' ');
@@ -151,7 +152,7 @@ export class Panel {
 		this.cuerpos.guia.replaceChildren(...[
 			h('p.idea', {}, guia.idea),
 			guia.analogia && h('p', {}, guia.analogia),
-			varias.length > 1 && seccion(`Esta variante: ${v.titulo.toLowerCase()}`, h('p', {}, v.resumen)),
+			varias.length > 1 && seccion(`Esta variante: ${v.titulo}`, h('p', {}, v.resumen)),
 			guia.partes?.length > 0 && seccion('Sus partes', h('dl.partes', {}, guia.partes.map(([t, d]) => [h('dt', {}, t), h('dd', {}, d)]))),
 			usados.length > 0 && seccion('Cómo leer el dibujo', h('ul.leyenda', {}, usados.map(([estado, titulo]) => h('li', {}, h(`i.muestra.muestra-${estado}`, { 'aria-hidden': 'true' }), titulo)))),
 			costes?.length > 0 && seccion('Cuánto cuesta', this.tablaCostes(costes, v.memoria || guia.memoria)),
@@ -172,7 +173,7 @@ export class Panel {
 		const principales = Object.entries(v.operaciones).filter(([, op]) => op.principal);
 		const hermanas = Object.values(variantes).filter(o => o !== v && principales.some(([n, op]) => o.operaciones[n] && firma(o.operaciones[n]) === firma(op)));
 		return [
-			...hermanas.map(o => ({ a: `${id}.${v.id}`, b: `${id}.${o.id}`, texto: `${v.titulo} y ${o.titulo.toLowerCase()}` })),
+			...hermanas.map(o => ({ a: `${id}.${v.id}`, b: `${id}.${o.id}`, texto: `${v.titulo}, junto a ${o.titulo}` })),
 			...COMPARACIONES.filter(c => [c.a, c.b].some(x => x.split('.')[0] === id) && c.a.split('.')[0] !== c.b.split('.')[0] && [c.a, c.b].every(x => !fichaDe(x.split('.')[0]).pendiente))
 		];
 	}

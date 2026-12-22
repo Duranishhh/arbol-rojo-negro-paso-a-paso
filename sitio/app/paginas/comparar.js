@@ -37,7 +37,7 @@ function operacionesComunes(a, b) {
 }
 
 function montar(lados, comunes) {
-	const nombre = ({ ficha, estructura, sesion }) => (Object.keys(estructura.variantes).length > 1 ? `${ficha.titulo}: ${sesion.variante.titulo.toLowerCase()}` : ficha.titulo);
+	const nombre = ({ ficha, estructura, sesion }) => (Object.keys(estructura.variantes).length > 1 ? `${ficha.titulo}: ${sesion.variante.titulo}` : ficha.titulo);
 	document.title = `${nombre(lados[0])} y ${nombre(lados[1])}`;
 	const totales = h('div.totales');
 	let listo = false;

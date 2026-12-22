@@ -37,7 +37,8 @@ export function probarEstructura(estructura, ficha = fichaDe(estructura.id)) {
 			const traza = sesion.traza;
 			traza.forEach((cuadro, i) => revisarCuadro(estructura, cuadro, `${contexto}, paso ${i + 1} (${cuadro.clave})`, { vistas, preguntadas, estados }));
 			const ultimo = traza.at(-1);
-			ultimo.reglas.forEach((r, i) => assert.ok(r.cumple, `${contexto}: al terminar no se cumple «${variante.reglas[i].texto}» (${ultimo.descripcion})`));
+			// Una regla orientativa puede acabar rota: es justo lo que la variante enseña.
+			ultimo.reglas.forEach((r, i) => assert.ok(r.cumple || variante.reglas[i].orientativa, `${contexto}: al terminar no se cumple «${variante.reglas[i].texto}» (${ultimo.descripcion})`));
 			assert.ok(ultimo.descripcion, `${contexto}: describir() no devuelve nada`);
 			sinSolapes(ultimo.figura, contexto);
 		};
@@ -158,7 +159,7 @@ function revisarCuadro(estructura, cuadro, contexto, { vistas, preguntadas, esta
 		const correcta = typeof cuadro.respuesta === 'object' ? cuadro.respuesta.correcta : cuadro.respuesta;
 		assert.ok(opciones.length >= 2 && correcta >= 0 && correcta < opciones.length, `${contexto}: la respuesta ${correcta} no está entre las opciones`);
 		const rellenas = opciones.map(o => rellenar(o, cuadro.datos));
-		assert.equal(rellenas.filter(o => o === rellenas[correcta]).length >= 1, true);
+		assert.equal(rellenas.filter(o => o === rellenas[correcta]).length, 1, `${contexto}: hay dos opciones iguales a la correcta (${rellenas.join(' / ')}). No preguntes cuando coincidan`);
 	}
 	assert.ok(cuadro.figura.piezas.size > 0, `${contexto}: el dibujo está vacío`);
 	assert.ok(cuadro.figura.piezas.size < 900, `${contexto}: el dibujo tiene ${cuadro.figura.piezas.size} piezas`);
@@ -236,5 +237,5 @@ function revisarCoste(c, donde) {
 }
 
 function sinCodigo(frase, contexto) {
-	assert.doesNotMatch(frase, PARECE_CODIGO, `${contexto}: parece código: «${frase}»`);
+	assert.doesNotMatch(frase.replaceAll('C++', 'C'), PARECE_CODIGO, `${contexto}: parece código: «${frase}»`);
 }

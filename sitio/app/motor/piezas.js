@@ -140,7 +140,7 @@ export const DIBUJOS = {
 					: svg('circle', { class: 'punto', cx: c.dx, r: 3.2 }));
 			}
 			else {
-				const t = texto(c.nombre === 'dato' ? 'dato' : 'mono', c.texto);
+				const t = texto(c.grande ? 'dato' : 'mono', c.texto);
 				t.setAttribute('x', c.dx);
 				partes.push(t);
 			}
@@ -149,7 +149,8 @@ export const DIBUJOS = {
 			partes.push(caja(p.w, p.h, 9, 'anillo', 5), insigniaDeEstado(p.estado, p.w / 2 - 1, -p.h / 2 + 1));
 		}
 		if (p.insignia !== undefined) {
-			partes.push(chip(p.insignia, -p.w / 2 + 4, -p.h / 2));
+			const [vertical, lado] = (p.insigniaEn || 'arriba-izq').split('-');
+			partes.push(chip(p.insignia, (lado === 'izq' ? -1 : 1) * (p.w / 2 - 4), (vertical === 'arriba' ? -1 : 1) * p.h / 2, p.insigniaGrande));
 		}
 		if (p.pie !== undefined) {
 			partes.push(texto('mono pie', p.pie, p.h / 2 + 15));

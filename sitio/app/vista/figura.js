@@ -69,19 +69,19 @@ export class Lapiz {
 
 	/**
 	 * Nodo con campos, como los de una lista.
-	 * campos: [{ nombre, texto | dato, enlace: true, nulo: true, w }]
+	 * campos: [{ nombre, texto | dato, enlace: true, nulo: true, w, grande }]
 	 */
-	ficha(id, x, y, { campos, h = FICHA_ALTO, tono = 'normal', estado, desde, pie, insignia } = {}) {
+	ficha(id, x, y, { campos, h = FICHA_ALTO, tono = 'normal', estado, desde, pie, insignia, insigniaEn, insigniaGrande } = {}) {
 		let ancho = 0;
 		const listos = campos.map(c => {
 			const texto = c.dato ? mostrar(c.dato.v) : c.texto === undefined ? '' : mostrar(c.texto);
 			const w = c.w ?? (c.enlace ? CAMPO_ENLACE : Math.max(CAMPO_DATO, Math.ceil(medir(texto) + 20)));
-			const campo = { nombre: c.nombre, texto, w, dx: ancho + w / 2, enlace: Boolean(c.enlace), nulo: Boolean(c.nulo) };
+			const campo = { nombre: c.nombre, texto, w, dx: ancho + w / 2, enlace: Boolean(c.enlace), nulo: Boolean(c.nulo), grande: c.grande ?? c.nombre === 'dato' };
 			ancho += w;
 			return campo;
 		});
 		listos.forEach(c => { c.dx -= ancho / 2; });
-		return this.poner('ficha', id, { x, y, w: ancho, h, campos: listos, tono, estado, desde, pie: aTexto(pie), insignia: aTexto(insignia) });
+		return this.poner('ficha', id, { x, y, w: ancho, h, campos: listos, tono, estado, desde, pie: aTexto(pie), insignia: aTexto(insignia), insigniaEn, insigniaGrande });
 	}
 
 	/**
@@ -175,17 +175,18 @@ export class Lapiz {
 	/**
 	 * Dibuja una zona aparte (la pila auxiliar, la tabla de distancias, la misma
 	 * estructura vista como arreglo) y la coloca junto a lo que ya hay. Con
-	 * donde: 'aqui' se queda en las coordenadas en que se dibuja.
+	 * donde: 'aqui' se queda en las coordenadas en que se dibuja, y con
+	 * mismosIds sus datos pueden viajar desde fuera del grupo y hacia fuera.
 	 */
-	grupo(nombre, titulo, dibujar, { donde = 'abajo', separacion = 44, alinear = 'centro' } = {}) {
-		const hijo = new Lapiz(this.estados, `${this.prefijo}${nombre}/`);
+	grupo(nombre, titulo, dibujar, { donde = 'abajo', separacion = 44, alinear = 'centro', mismosIds = false } = {}) {
+		const hijo = new Lapiz(this.estados, mismosIds ? this.prefijo : `${this.prefijo}${nombre}/`);
 		dibujar(hijo);
 		if (hijo.piezas.size === 0 && !titulo) {
 			return null;
 		}
 		const caja = hijo.limites() || { x1: 0, y1: 0, x2: 80, y2: 20 };
 		if (titulo) {
-			hijo.rotulo('titulo', caja.x1, caja.y1 - 20, titulo, { clase: 'titulo', ancla: 'inicio' });
+			hijo.rotulo(mismosIds ? `${nombre}.titulo` : 'titulo', caja.x1, caja.y1 - 20, titulo, { clase: 'titulo', ancla: 'inicio' });
 			caja.y1 -= 30;
 			caja.x2 = Math.max(caja.x2, caja.x1 + medir(titulo, 14));
 		}
@@ -203,6 +204,9 @@ export class Lapiz {
 			}
 		}
 		for (const pieza of hijo.piezas.values()) {
+			if (this.piezas.has(pieza.clave)) {
+				throw new Error(`Dos piezas con el mismo id en la figura: ${pieza.clave}`);
+			}
 			desplazar(pieza, dx, dy);
 			this.piezas.set(pieza.clave, pieza);
 		}
@@ -417,7 +421,7 @@ export class Lapiz {
 				const dy = doble ? (campo === 'sig' ? -7 : 7) : 0;
 				const id = `${n.id}.${campo}`;
 				if (i === undefined || j === undefined) {
-					this.arista(id, n.id, destino.id, { puerto: campo });
+					this.arista(id, n.id, destino.id, destino === n ? { puerto: campo, puertoFin: 'arriba', ruta: 'sobre' } : { puerto: campo });
 					return;
 				}
 				// Hacia la derecha en el dibujo, según el campo y el sentido de la fila.

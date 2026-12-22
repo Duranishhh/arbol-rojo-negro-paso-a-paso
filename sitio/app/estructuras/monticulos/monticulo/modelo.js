@@ -81,7 +81,8 @@ class Monticulo extends Modelo {
 				this.contar('comparaciones');
 				mejor = this.gana(this.datos[der].v, this.datos[izq].v) ? der : izq;
 				this.paso('bajar.hijos', { izq: this.datos[izq], der: this.datos[der], mejor: this.datos[mejor], orden: this.orden },
-					{ activo: [dato], comparando: [this.datos[izq], this.datos[der]] }, { respuesta: mejor === izq ? 0 : 1 });
+					{ activo: [dato], comparando: [this.datos[izq], this.datos[der]] },
+					this.datos[izq].v === this.datos[der].v ? {} : { respuesta: mejor === izq ? 0 : 1 });
 			}
 			const hijo = this.datos[mejor];
 			this.contar('comparaciones');

@@ -102,7 +102,7 @@ Disposiciones ya hechas (en `sitio/app/vista/figura.js`, donde están todas las 
 
 Piezas sueltas: `nodo`, `casilla`, `valor`, `ficha`, `arista`, `nulo`, `puntero`, `rotulo`, `tramo`, `ancla`, `region`, `linea`, `circulo`, `barra`, `sector`.
 
-Los enlaces por fuera y los arcos ya cuentan para el encuadre. Más opciones útiles: `casilla` admite `esquina` (un rótulo pequeño dentro); las aristas, los tonos `a`, `b`, `c`, `d` para distinguir clases de enlace; `l.reserva(id, x, y, w, h)` guarda sitio invisible para que el encuadre no salte entre pasos; la insignia de un nodo admite `insigniaEn: 'arriba-der'` (o cualquier esquina) e `insigniaGrande`; un enlace puede ir por fuera con `ruta: 'bajo' | 'sobre' | 'izq' | 'der'`; `l.cubetas` acepta `sig` y `primero` para dibujar los enlaces reales. En un anillo, un puntero sin `lado` se coloca solo por fuera.
+Un grupo con `donde: 'aqui'` se queda en sus coordenadas, y con `mismosIds: true` sus datos pueden viajar hacia fuera. Los enlaces por fuera y los arcos ya cuentan para el encuadre. Más opciones útiles: `casilla` admite `esquina` (un rótulo pequeño dentro); las aristas, los tonos `a`, `b`, `c`, `d` para distinguir clases de enlace; `l.reserva(id, x, y, w, h)` guarda sitio invisible para que el encuadre no salte entre pasos; la insignia de un nodo admite `insigniaEn: 'arriba-der'` (o cualquier esquina) e `insigniaGrande`; un enlace puede ir por fuera con `ruta: 'bajo' | 'sobre' | 'izq' | 'der'`; `l.cubetas` acepta `sig` y `primero` para dibujar los enlaces reales. En un anillo, un puntero sin `lado` se coloca solo por fuera.
 
 Los punteros con nombre se colocan solos: `l.puntero('cabeza', n.id, { fijo: true })` si es de la estructura; sin `fijo` si es una variable de la operación. Con destino `null` no se dibuja.
 
@@ -124,7 +124,7 @@ El lienzo es apaisado, más o menos 2 de ancho por 1 de alto. Lo auxiliar suele 
 - `t` dice **qué pasa y por qué toca ahora**, en una o dos frases cortas (unas 20 palabras). Presente, voz activa, sin jerga que no se haya explicado.
 - `porque` (opcional) da la razón de fondo. Se despliega a petición.
 - `caso` (opcional) nombra el caso cuando la operación tiene varios.
-- `pregunta` (opcional) se lee **antes** de ver el paso, precedida de «¿Qué pasará ahora?». Tiene que preguntar por lo que está a punto de ocurrir, con todo lo necesario ya a la vista, y nunca por algo que el dibujo ya enseña.
+- `pregunta` (opcional) se lee **antes** de ver el paso, precedida de «¿Qué pasará ahora?». Tiene que preguntar por lo que está a punto de ocurrir, con todo lo necesario ya a la vista, y nunca por algo que el dibujo ya enseña. No la hagas si dos opciones coinciden.
 - **Nada de código**: ni nombres de variables, ni corchetes, ni `null`, ni `i++`. «Nulo», «la posición 3», «el siguiente de 7».
 - Nunca «el nodo resaltado»: se nombra por su valor.
 - Vocabulario del sitio: arreglo, casilla, posición, puntero, enlace, nulo, nodo, cabeza y cola (lista), cima y base (pila), frente y final (cola), raíz, hoja, padre, hijo, altura, giro, montículo, cubeta, colisión, vértice, arista. «Clave» en tablas y árboles multicamino; «valor» en el resto.
@@ -163,7 +163,7 @@ export default definir({
 - **Campos**: `numero()`, `presente(m => valores)` (para buscar o eliminar), `posicion(m => última)`, `texto('nombre', 'Título', { patron, largo, proponer, ayuda })`, `opcion('nombre', 'Título', [[valor, rótulo]])`, `elemento(...)`, `lista('valores', 'Valores')`.
 - Si dos campos tienen que casar entre sí (dos recorridos del mismo árbol), la operación lleva `proponer: (m, azar) => ({ campo1, campo2 })`.
 - Los identificadores de los elementos que se eligen (`elemento`) tienen que ser texto, para que sobrevivan al enlace compartido.
-- **Reglas**: lo que siempre es cierto al terminar una operación. `revisar(m)` devuelve `true` o la lista de culpables. Se comprueban en cada paso y el alumno ve cuándo se rompen por un momento. Elige las que definen la estructura; dos o tres bastan. Tienen que poder evaluarse también a mitad de una operación, sin fallar.
+- **Reglas**: lo que siempre es cierto al terminar una operación. `revisar(m)` devuelve `true` o la lista de culpables. Se comprueban en cada paso y el alumno ve cuándo se rompen por un momento. Elige las que definen la estructura; dos o tres bastan. Tienen que poder evaluarse también a mitad de una operación, sin fallar. Si una variante existe para enseñar un error, su regla puede llevar `orientativa: true` y acabar rota.
 - **Escenarios**: de 3 a 6. El primero es lo que se ve al entrar: el caso más representativo, no el trivial. Los demás enseñan los casos especiales. `muestra` son las claves que promete enseñar, y se comprueba.
 - **Retos**: 1 o 2, con un objetivo que se pueda verificar y una solución que funcione.
 - **casosLimite**: secuencias solo para las pruebas (vacía, un elemento, llena, repetidos). Cada una es una lista de acciones o `{ parametros, acciones }`.

@@ -13,6 +13,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { abrirNavegador } from './navegador.mjs';
 
+// Si la salida se corta (por ejemplo, con head), se sigue hasta cerrar Chrome.
+process.stdout.on('error', () => {});
+
 const [id, ...resto] = process.argv.slice(2);
 const op = {};
 for (let i = 0; i < resto.length; i++) {

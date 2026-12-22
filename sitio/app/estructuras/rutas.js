@@ -25,6 +25,8 @@ export const COMPARACIONES = [
 	{ a: 'trie.clasico', b: 'trie-comprimido.radix', texto: 'Trie normal y comprimido: las mismas palabras con menos nodos' },
 	{ a: 'arbol-b.clasico', b: 'arbol-b-mas.clasico', texto: 'Árbol B y B+: dónde quedan los datos' },
 	{ a: 'avl.clasico', b: 'rojo-negro.clasico', texto: 'AVL y rojo-negro: altura frente a número de giros' },
+	{ a: 'rojo-negro.clasico', b: 'rojo-negro-izquierdo.clasico', texto: 'Rojo-negro clásico e inclinado: la misma secuencia, otra forma' },
+	{ a: 'monticulo-binomial.clasico', b: 'monticulo-fibonacci.clasico', texto: 'Binomial y Fibonacci: ordenar en cada inserción o dejarlo para luego' },
 	{ a: 'monticulo.minimo', b: 'abb.predecesor', texto: 'Montículo y árbol de búsqueda: dos órdenes que se confunden' }
 ];
 

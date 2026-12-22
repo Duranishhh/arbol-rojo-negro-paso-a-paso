@@ -177,11 +177,14 @@
 .tramo.estado-encontrado .corchete, .tramo.estado-nuevo .corchete { stroke: var(--positivo); stroke-width: 2.5; }
 
 /* Enlaces de distinta clase */
-.arista.tono-a .trazo { stroke: color-mix(in srgb, var(--dato-a) 60%, var(--tinta)); }
-.arista.tono-a .punta { fill: color-mix(in srgb, var(--dato-a) 60%, var(--tinta)); }
-.arista.tono-b .trazo { stroke: color-mix(in srgb, var(--dato-b) 60%, var(--tinta)); }
-.arista.tono-b .punta { fill: color-mix(in srgb, var(--dato-b) 60%, var(--tinta)); }
-.arista.tono-c .trazo { stroke: color-mix(in srgb, var(--dato-c) 60%, var(--tinta)); }
-.arista.tono-c .punta { fill: color-mix(in srgb, var(--dato-c) 60%, var(--tinta)); }
-.arista.tono-d .trazo { stroke: color-mix(in srgb, var(--dato-d) 60%, var(--tinta)); }
-.arista.tono-d .punta { fill: color-mix(in srgb, var(--dato-d) 60%, var(--tinta)); }
+.arista.tono-a:not([class*="estado-"]) .trazo { stroke: color-mix(in srgb, var(--dato-a) 60%, var(--tinta)); }
+.arista.tono-a:not([class*="estado-"]) .punta { fill: color-mix(in srgb, var(--dato-a) 60%, var(--tinta)); }
+.arista.tono-b:not([class*="estado-"]) .trazo { stroke: color-mix(in srgb, var(--dato-b) 60%, var(--tinta)); }
+.arista.tono-b:not([class*="estado-"]) .punta { fill: color-mix(in srgb, var(--dato-b) 60%, var(--tinta)); }
+.arista.tono-c:not([class*="estado-"]) .trazo { stroke: color-mix(in srgb, var(--dato-c) 60%, var(--tinta)); }
+.arista.tono-c:not([class*="estado-"]) .punta { fill: color-mix(in srgb, var(--dato-c) 60%, var(--tinta)); }
+.arista.tono-d:not([class*="estado-"]) .trazo { stroke: color-mix(in srgb, var(--dato-d) 60%, var(--tinta)); }
+.arista.tono-d:not([class*="estado-"]) .punta { fill: color-mix(in srgb, var(--dato-d) 60%, var(--tinta)); }
+
+/* En piezas con color propio, «visitado» no puede cambiar el relleno: lleva un anillo fino. */
+.estado-visitado:not(.tono-normal) .anillo { stroke: var(--borde-fuerte); stroke-width: 2; }

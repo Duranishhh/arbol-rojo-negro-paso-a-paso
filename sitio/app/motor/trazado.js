@@ -73,7 +73,9 @@ export function puerto(pieza, caja, donde, margen = 0) {
  * @returns {{ d: string, fin: number[], angulo: number, medio: number[] }}
  */
 export function trazar(arista, origen, cajaO, destino, cajaD, avance = 1) {
-	const margen = arista.flecha ? 2 : 0;
+	// Si el destino lleva anillo, la punta acaba fuera de él.
+	const anillo = destino.estado && !['visitado', 'descartado'].includes(destino.estado) && ['nodo', 'ficha', 'marco'].includes(destino.tipo);
+	const margen = arista.flecha ? (anillo ? 7 : 2) : 0;
 	const { ruta } = arista;
 
 	if (ruta === 'lazo') {

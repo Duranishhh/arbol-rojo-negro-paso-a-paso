@@ -615,12 +615,12 @@ export const FAMILIAS = [
 			{
 				id: 'monticulo-binomial', titulo: 'Montículo binomial', nivel: 3, antes: ['monticulo'], pendiente: true,
 				resumen: 'Un bosque que suma como los números binarios.',
-				alias: ['binomial heap']
+				alias: ['binomial heap', 'cola binomial', 'binomial queue', 'fusionable']
 			},
 			{
 				id: 'monticulo-fibonacci', titulo: 'Montículo de Fibonacci', nivel: 3, antes: ['monticulo-binomial'], pendiente: true,
 				resumen: 'Dejar el orden para luego y pagar todo junto.',
-				alias: ['fibonacci heap']
+				alias: ['fibonacci heap', 'decrease key', 'cortes en cascada']
 			},
 			{
 				id: 'monticulo-emparejamiento', titulo: 'Montículo de emparejamiento', nivel: 3, antes: ['monticulo-izquierdista'], pendiente: true,
