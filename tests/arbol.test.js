@@ -6,10 +6,15 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { abrir } = require("./entorno.js");
 
-// Generador con semilla: si una prueba falla, falla siempre igual.
+// Generador con semilla (mulberry32): si una prueba falla, falla siempre igual.
 function azar(semilla) {
 	let s = semilla;
-	return n => (s = (s * 1103515245 + 12345) & 0x7fffffff) % n;
+	return n => {
+		s = (s + 0x6D2B79F5) | 0;
+		let t = Math.imul(s ^ (s >>> 15), 1 | s);
+		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+		return ((t ^ (t >>> 14)) >>> 0) % n;
+	};
 }
 
 const esReal = nodo => nodo != null && !nodo.phantomLeaf;
