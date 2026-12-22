@@ -184,7 +184,7 @@ export const FAMILIAS = [
 		resumen: 'El primero que llega es el primero en salir.',
 		estructuras: [
 			{
-				id: 'cola', titulo: 'Cola', nivel: 1, antes: ['arreglo', 'lista-simple'], pendiente: true,
+				id: 'cola', titulo: 'Cola', nivel: 1, antes: ['arreglo', 'lista-simple'],
 				resumen: 'Se entra por el final y se sale por el frente.',
 				alias: ['queue', 'FIFO', 'encolar', 'desencolar', 'cola circular', 'ring buffer', 'búfer circular', 'circular queue']
 			},
