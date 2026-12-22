@@ -21,8 +21,10 @@ export class Escena {
 	/**
 	 * @param {HTMLElement} contenedor
 	 * @param {object} [avisos] { alTocar(id, pieza), alArrastrar(id, x, y, fin), alTocarFondo(x, y) }
+	 * @param {number} [pie] Sitio que se deja abajo para lo que haya encima del lienzo.
 	 */
-	constructor(contenedor, avisos = {}) {
+	constructor(contenedor, avisos = {}, pie = 48) {
+		this.pie = pie;
 		this.contenedor = contenedor;
 		this.avisos = avisos;
 		this.actores = new Map();
@@ -283,8 +285,7 @@ export class Escena {
 		}
 		const c = caja || { x1: -60, y1: -40, x2: 60, y2: 40 };
 		const margen = Math.min(36, ancho * 0.05);
-		// Abajo se deja sitio para los contadores y los botones de zoom.
-		const pie = Math.max(margen, 48);
+		const pie = Math.max(margen, this.pie);
 		const cabe = Math.min((ancho - 2 * margen) / Math.max(1, c.x2 - c.x1), (alto - margen - pie) / Math.max(1, c.y2 - c.y1));
 		const escala = Math.max(0.2, Math.min(1.3, cabe)) * this.zoomUsuario;
 		const meta = {

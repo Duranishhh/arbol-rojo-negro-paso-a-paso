@@ -1,0 +1,37 @@
+// La ruta principal, las comparaciones propuestas y la tabla «¿cuál me conviene?».
+
+export const RUTA = [
+	{ titulo: 'Casillas y enlaces', paradas: ['memoria', 'arreglo', 'arreglo-ordenado', 'costes', 'arreglo-dinamico', 'matriz', 'lista-simple', 'lista-doble', 'lista-circular'] },
+	{ titulo: 'Entrar y salir en orden', paradas: ['pila', 'expresiones', 'cola', 'bicola', 'recursion'] },
+	{ titulo: 'Ordenar y encontrar', paradas: ['ordenacion-simple', 'ordenacion-mezcla', 'ordenacion-rapida', 'funciones-hash', 'hash-encadenado', 'hash-abierto'] },
+	{ titulo: 'Árboles', paradas: ['arbol-general', 'arbol-binario', 'recorridos', 'abb', 'rotaciones', 'avl', 'rojo-negro', 'monticulo', 'arbol-b', 'trie'] },
+	{ titulo: 'Grafos', paradas: ['grafo', 'anchura', 'profundidad', 'orden-topologico', 'dijkstra', 'conjuntos-disjuntos', 'kruskal'] }
+];
+
+/** Parejas que enseñan algo al verlas a la vez. Cada lado es estructura.variante. */
+export const COMPARACIONES = [
+	{ a: 'cola.lineal', b: 'cola.circular', texto: 'Cola lineal y circular: qué pasa con los huecos que quedan delante' },
+	{ a: 'pila.estatica', b: 'pila.dinamica', texto: 'Pila sobre arreglo y sobre lista: quién se llena y quién no' },
+	{ a: 'lista-simple.cabeza', b: 'lista-simple.cola', texto: 'Lista con y sin puntero a la cola: insertar al final' },
+	{ a: 'arreglo-dinamico.duplicar', b: 'arreglo-dinamico.sumar', texto: 'Crecer al doble o de poco en poco: cuántas copias cuesta' },
+	{ a: 'arreglo-ordenado.lineal', b: 'arreglo-ordenado.binaria', texto: 'Buscar uno a uno o por mitades' },
+	{ a: 'hash-abierto.lineal', b: 'hash-abierto.doble', texto: 'Sondeo lineal y doble hash: cómo se forman los racimos' },
+	{ a: 'abb.predecesor', b: 'avl.clasico', texto: 'Árbol de búsqueda y AVL con los mismos datos en orden' },
+	{ a: 'avl.clasico', b: 'rojo-negro.clasico', texto: 'AVL y rojo-negro: altura frente a número de giros' },
+	{ a: 'monticulo.minimo', b: 'abb.predecesor', texto: 'Montículo y árbol de búsqueda: dos órdenes que se confunden' }
+];
+
+export const NECESIDADES = [
+	['Ir a una posición concreta', ['arreglo', 'arreglo-dinamico']],
+	['Encontrar algo por su nombre', ['hash-encadenado', 'hash-abierto']],
+	['Encontrarlo y, además, tenerlo todo en orden', ['avl', 'rojo-negro', 'lista-saltos', 'arbol-b-mas']],
+	['Meter y quitar por los extremos', ['pila', 'cola', 'bicola']],
+	['Atender siempre al más urgente', ['monticulo', 'monticulo-indexado']],
+	['Insertar y quitar en medio sin mover el resto', ['lista-doble']],
+	['Completar palabras a medio escribir', ['trie', 'arbol-ternario']],
+	['Sumar o buscar el mínimo de un tramo', ['sumas-prefijas', 'fenwick', 'segmentos']],
+	['Saber si dos cosas están conectadas', ['conjuntos-disjuntos', 'componentes']],
+	['El camino más corto', ['anchura', 'dijkstra', 'a-estrella']],
+	['Lo que está cerca en un mapa', ['arbol-kd', 'arbol-cuadrantes', 'arbol-r']],
+	['Saber si algo está, casi sin memoria', ['filtro-bloom', 'arreglo-bits']]
+];
