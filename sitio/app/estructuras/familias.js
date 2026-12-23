@@ -836,7 +836,7 @@ export const FAMILIAS = [
 				alias: ['minimum spanning tree', 'MST', 'árbol de expansión mínima', 'árbol recubridor']
 			},
 			{
-				id: 'kruskal', titulo: 'Kruskal', nivel: 2, antes: ['conjuntos-disjuntos', 'grafo'], pendiente: true,
+				id: 'kruskal', titulo: 'Kruskal', nivel: 2, antes: ['conjuntos-disjuntos', 'grafo'],
 				resumen: 'Unirlo todo empezando por la arista más barata.',
 				alias: ['minimum spanning tree', 'MST', 'árbol de expansión mínima']
 			},
