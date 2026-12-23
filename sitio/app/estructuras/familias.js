@@ -816,7 +816,7 @@ export const FAMILIAS = [
 				alias: ['topological sort', 'Kahn', 'DAG']
 			},
 			{
-				id: 'bipartito', titulo: 'Grafo bipartito', nivel: 2, antes: ['anchura'], pendiente: true,
+				id: 'bipartito', titulo: 'Grafo bipartito', nivel: 2, antes: ['anchura'],
 				resumen: '¿Bastan dos colores?',
 				alias: ['bipartite', 'dos colores']
 			},
