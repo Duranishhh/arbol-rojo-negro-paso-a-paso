@@ -680,7 +680,7 @@ export const FAMILIAS = [
 				alias: ['suffix tree', 'Ukkonen']
 			},
 			{
-				id: 'arreglo-sufijos', titulo: 'Arreglo de sufijos', nivel: 3, antes: ['trie-sufijos', 'arreglo-ordenado'], pendiente: true,
+				id: 'arreglo-sufijos', titulo: 'Arreglo de sufijos', nivel: 3, antes: ['trie-sufijos', 'arreglo-ordenado'],
 				resumen: 'Los finales del texto, ordenados alfabéticamente.',
 				alias: ['suffix array', 'LCP']
 			},
