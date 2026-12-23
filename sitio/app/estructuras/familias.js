@@ -226,7 +226,7 @@ export const FAMILIAS = [
 				alias: ['shellsort', 'shell sort']
 			},
 			{
-				id: 'ordenacion-mezcla', titulo: 'Ordenación por mezcla', nivel: 2, antes: ['recursion', 'arreglo'], pendiente: true,
+				id: 'ordenacion-mezcla', titulo: 'Ordenación por mezcla', nivel: 2, antes: ['recursion', 'arreglo'],
 				resumen: 'Partir, ordenar las mitades y mezclarlas.',
 				alias: ['merge sort', 'mergesort', 'mezcla']
 			},
