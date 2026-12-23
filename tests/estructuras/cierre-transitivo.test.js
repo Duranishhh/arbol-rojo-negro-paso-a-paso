@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import cierre from '../../sitio/app/estructuras/grafos/cierre-transitivo/index.js';
 import { Sesion } from '../../sitio/app/nucleo/sesion.js';
-import { alAzar } from '../kit/bateria.js';
+import { alAzar, sinEfecto } from '../kit/bateria.js';
 
 const VARIANTES = ['warshall', 'reflexivo', 'recorridos'];
 const SEMILLAS = 20;
@@ -38,7 +38,7 @@ for (const variante of VARIANTES) {
 		for (let semilla = 1; semilla <= SEMILLAS; semilla++) {
 			alAzar(cierre, variante, { semilla, operaciones: 60, revisar(sesion, contexto, nombre, args) {
 				const m = sesion.modelo;
-				if (!m.completo) {
+				if (!m.completo || sinEfecto(sesion)) {
 					return;
 				}
 				const real = referencia(m, variante === 'reflexivo');

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import ciclos from '../../sitio/app/estructuras/grafos/ciclos/index.js';
 import { Sesion } from '../../sitio/app/nucleo/sesion.js';
-import { alAzar } from '../kit/bateria.js';
+import { alAzar, sinEfecto } from '../kit/bateria.js';
 
 const SEMILLAS = 24;
 
@@ -65,6 +65,9 @@ for (const [variante, hayCiclo] of [['noDirigido', hayCicloNoDirigido], ['dirigi
 		for (let semilla = 1; semilla <= SEMILLAS; semilla++) {
 			alAzar(ciclos, variante, { semilla, operaciones: 60, revisar(sesion, contexto, nombre) {
 				const m = sesion.modelo;
+				if (sinEfecto(sesion)) {
+					return;
+				}
 				if (nombre !== 'buscar') {
 					assert.equal(m.ciclo, null, contexto);
 					return;

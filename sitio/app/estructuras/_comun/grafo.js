@@ -79,13 +79,14 @@ export class GrafoEditable extends Modelo {
 	}
 
 	// ---- Editar ---------------------------------------------------------------
+	// El resultado anterior se borra solo si el grafo cambia de verdad.
 
 	agregarVertice() {
-		this.limpiar();
 		if (this.vertices.length >= MAX_VERTICES) {
 			this.paso('grafo.lleno', { maximo: MAX_VERTICES });
 			return;
 		}
+		this.limpiar();
 		const usados = new Set(this.vertices.map(v => v.id));
 		const id = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].find(l => !usados.has(l));
 		// El hueco más despejado de una retícula alrededor del grafo.
@@ -107,12 +108,12 @@ export class GrafoEditable extends Modelo {
 	}
 
 	quitarVertice({ vertice }) {
-		this.limpiar();
 		const v = this.vertice(vertice);
 		if (!v) {
 			this.paso('grafo.noEsta', { vertice });
 			return;
 		}
+		this.limpiar();
 		const suyas = this.aristas.filter(e => e.de === vertice || e.a === vertice);
 		this.paso('grafo.quitar', { vertice: v, cuantas: suyas.length }, { borrar: [v, ...suyas] });
 		this.aristas = this.aristas.filter(e => !suyas.includes(e));
@@ -121,7 +122,6 @@ export class GrafoEditable extends Modelo {
 	}
 
 	conectar({ de, a, peso = 1 }) {
-		this.limpiar();
 		const [v, w] = [this.vertice(de), this.vertice(a)];
 		if (!v || !w) {
 			this.paso('grafo.noEsta', { vertice: v ? a : de });
@@ -134,6 +134,7 @@ export class GrafoEditable extends Modelo {
 		const ya = this.aristaEntre(de, a);
 		if (ya) {
 			if (this.constructor.conPeso && ya.peso !== peso) {
+				this.limpiar();
 				const antes = ya.peso;
 				ya.peso = peso;
 				this.paso('grafo.pesoCambia', { de: v, a: w, antes, peso }, { activo: [v, w, ya] });
@@ -142,18 +143,19 @@ export class GrafoEditable extends Modelo {
 			this.paso('grafo.yaUnidos', { de: v, a: w }, { activo: [v, w, ya] });
 			return;
 		}
+		this.limpiar();
 		const arista = { id: `${de}>${a}`, de, a, peso };
 		this.aristas.push(arista);
 		this.paso(this.constructor.conPeso ? 'grafo.aristaPeso' : 'grafo.arista', { de: v, a: w, peso }, { nuevo: [arista], activo: [v, w] });
 	}
 
 	desconectar({ de, a }) {
-		this.limpiar();
 		const arista = this.vertice(de) && this.vertice(a) && this.aristaEntre(de, a);
 		if (!arista) {
 			this.paso('grafo.noUnidos', { de, a });
 			return;
 		}
+		this.limpiar();
 		this.paso('grafo.cortar', { de: this.vertice(de), a: this.vertice(a) }, { borrar: [arista] });
 		this.aristas = this.aristas.filter(e => e !== arista);
 		this.paso('grafo.cortada', { aristas: this.aristas.length });

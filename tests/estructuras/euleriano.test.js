@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import euleriano from '../../sitio/app/estructuras/grafos/euleriano/index.js';
 import { Sesion } from '../../sitio/app/nucleo/sesion.js';
-import { alAzar } from '../kit/bateria.js';
+import { alAzar, sinEfecto } from '../kit/bateria.js';
 
 const SEMILLAS = 24;
 /** Con más aristas, probar todos los recorridos posibles tarda demasiado. */
@@ -79,7 +79,7 @@ for (const variante of ['hierholzer', 'fleury']) {
 				if (nombre === 'recorrer') {
 					revisarResultado(sesion, contexto, args.origen) ? hechos++ : imposibles++;
 				}
-				else {
+				else if (!sinEfecto(sesion)) {
 					assert.equal(sesion.modelo.recorrido.length, 0, contexto);
 				}
 			} });

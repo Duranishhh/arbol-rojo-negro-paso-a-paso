@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import anchuraPesos from '../../sitio/app/estructuras/grafos/anchura-pesos/index.js';
 import { Sesion } from '../../sitio/app/nucleo/sesion.js';
-import { alAzar } from '../kit/bateria.js';
+import { alAzar, sinEfecto } from '../kit/bateria.js';
 
 const SEMILLAS = 24;
 
@@ -49,7 +49,7 @@ for (const variante of ['ceroUno', 'dial']) {
 			for (let semilla = 1; semilla <= SEMILLAS; semilla++) {
 				alAzar(anchuraPesos, variante, { semilla, operaciones: 50, parametros: { dirigido }, revisar(sesion, contexto, operacion, args) {
 					const m = sesion.modelo;
-					if (m.origen === null) {
+					if (m.origen === null || sinEfecto(sesion)) {
 						return;
 					}
 					const real = distanciasDesde(m, args.origen);

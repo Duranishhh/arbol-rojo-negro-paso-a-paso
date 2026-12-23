@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import profundidad from '../../sitio/app/estructuras/grafos/profundidad/index.js';
 import { Sesion } from '../../sitio/app/nucleo/sesion.js';
-import { alAzar } from '../kit/bateria.js';
+import { alAzar, sinEfecto } from '../kit/bateria.js';
 
 const SEMILLAS = 24;
 
@@ -76,7 +76,11 @@ const claves = sesion => sesion.traza.map(c => c.clave);
 test('el recursivo entra y sale en el orden de los libros', () => {
 	let recorridos = 0;
 	for (let semilla = 1; semilla <= SEMILLAS; semilla++) {
-		alAzar(profundidad, 'recursivo', { semilla, revisar({ modelo }, contexto, nombre, args) {
+		alAzar(profundidad, 'recursivo', { semilla, revisar(sesion, contexto, nombre, args) {
+			const { modelo } = sesion;
+			if (sinEfecto(sesion)) {
+				return;
+			}
 			if (nombre !== 'recorrerTodo' && !(nombre === 'recorrer' && existe(modelo, args))) {
 				assert.equal(modelo.entran.length, 0, contexto);
 				return;

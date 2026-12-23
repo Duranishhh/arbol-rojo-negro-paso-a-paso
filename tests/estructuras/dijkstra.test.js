@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import dijkstra from '../../sitio/app/estructuras/grafos/dijkstra/index.js';
 import { Sesion } from '../../sitio/app/nucleo/sesion.js';
-import { alAzar } from '../kit/bateria.js';
+import { alAzar, sinEfecto } from '../kit/bateria.js';
 import { enumerar } from '../../sitio/app/nucleo/textos.js';
 
 const SEMILLAS = 24;
@@ -63,6 +63,9 @@ for (const variante of ['cola', 'repetidas']) {
 		const vistas = { recorrer: 0, irA: 0, leerCamino: 0 };
 		for (let semilla = 1; semilla <= SEMILLAS; semilla++) {
 			alAzar(dijkstra, variante, { semilla, operaciones: 60, revisar(sesion, contexto, nombre, args) {
+				if (sinEfecto(sesion)) {
+					return;
+				}
 				const m = sesion.modelo;
 				const paso = claves(sesion);
 				if (nombre === 'recorrer' && m.origen) {

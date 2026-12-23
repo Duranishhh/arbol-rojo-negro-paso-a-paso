@@ -252,3 +252,8 @@ function revisarCoste(c, donde) {
 function sinCodigo(frase, contexto) {
 	assert.doesNotMatch(frase.replaceAll('C++', 'C'), PARECE_CODIGO, `${contexto}: parece código: «${frase}»`);
 }
+
+/** Una edición de un grafo que no cambió nada (unir dos ya unidos, cortar lo que no hay): el resultado anterior sigue en pie. */
+export function sinEfecto(sesion) {
+	return /^grafo\.(lleno|noEsta|bucle|yaUnidos|noUnidos)$/.test(sesion.traza.at(-1).clave);
+}

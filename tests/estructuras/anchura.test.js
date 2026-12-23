@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import anchura from '../../sitio/app/estructuras/grafos/anchura/index.js';
+import { Sesion } from '../../sitio/app/nucleo/sesion.js';
 import { alAzar } from '../kit/bateria.js';
 
 /** Distancias por relajación repetida: otro método, para no comparar el código consigo mismo. */
@@ -33,4 +34,16 @@ test('las distancias son las mínimas y se visita por orden de cercanía', () =>
 		});
 	}
 	assert.ok(recorridos > 100);
+});
+
+test('una edición que no cambia nada conserva el resultado, y una de verdad lo borra', () => {
+	const sesion = new Sesion(anchura, { variante: 'cola' });
+	const { de, a } = sesion.modelo.aristas[0];
+	sesion.ejecutar('recorrer', { origen: de });
+	const orden = sesion.modelo.orden.map(f => f.v);
+	assert.ok(orden.length > 1);
+	sesion.ejecutar('conectar', { de, a });
+	assert.deepEqual(sesion.modelo.orden.map(f => f.v), orden);
+	sesion.ejecutar('desconectar', { de, a });
+	assert.equal(sesion.modelo.orden.length, 0);
 });

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import emparejamiento from '../../sitio/app/estructuras/grafos/emparejamiento/index.js';
 import { Sesion } from '../../sitio/app/nucleo/sesion.js';
-import { alAzar } from '../kit/bateria.js';
+import { alAzar, sinEfecto } from '../kit/bateria.js';
 
 const SEMILLAS = 30;
 const VARIANTES = ['uno', 'fases'];
@@ -68,6 +68,9 @@ for (const variante of VARIANTES) {
 		let comprobados = 0;
 		for (let semilla = 1; semilla <= SEMILLAS; semilla++) {
 			alAzar(emparejamiento, variante, { semilla, operaciones: 40, revisar(sesion, contexto, nombre) {
+				if (sinEfecto(sesion)) {
+					return;
+				}
 				const m = sesion.modelo;
 				const parejas = parejasDelDibujo(sesion.traza.at(-1));
 				sinRepetir(parejas, contexto);
