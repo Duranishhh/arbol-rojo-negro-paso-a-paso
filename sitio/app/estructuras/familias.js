@@ -422,7 +422,7 @@ export const FAMILIAS = [
 				alias: ['tree traversal', 'preorden', 'inorden', 'postorden', 'por niveles', 'level order']
 			},
 			{
-				id: 'abb', titulo: 'Árbol binario de búsqueda', nivel: 1, antes: ['arbol-binario', 'arreglo-ordenado'], pendiente: true,
+				id: 'abb', titulo: 'Árbol binario de búsqueda', nivel: 1, antes: ['arbol-binario', 'arreglo-ordenado'],
 				resumen: 'Los menores a un lado, los mayores al otro.',
 				alias: ['BST', 'binary search tree', 'ABB']
 			},
