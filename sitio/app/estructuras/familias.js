@@ -593,7 +593,7 @@ export const FAMILIAS = [
 				alias: ['indexed priority queue', 'decrease key']
 			},
 			{
-				id: 'arbol-torneo', titulo: 'Árbol de torneo', nivel: 2, antes: ['arbol-binario'], pendiente: true,
+				id: 'arbol-torneo', titulo: 'Árbol de torneo', nivel: 2, antes: ['arbol-binario'],
 				resumen: 'El campeón, y a quién habría que preguntar después.',
 				alias: ['tournament tree', 'winner tree', 'loser tree', 'perdedores']
 			},
