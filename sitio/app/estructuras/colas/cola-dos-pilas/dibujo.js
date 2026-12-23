@@ -21,6 +21,11 @@ export function dibujarCola(l, m) {
 	}, { donde: 'derecha', separacion: 40 });
 }
 
+/** Solo las dos pilas: en el móvil, con todo a la vez, no se leería nada. */
+export function dibujarSoloPilas(l, m) {
+	l.grupo('dentro', null, g => dibujarPilas(g, m));
+}
+
 function dibujarPilas(l, m) {
 	for (const [nombre, lado] of [['entrada', 'izq'], ['salida', 'der']]) {
 		const x = X_PILA[nombre];
@@ -34,7 +39,7 @@ function dibujarPilas(l, m) {
 		l.valor(m.sale, X_PILA.salida, arriba - 28, { insignia: m.sale.movimientos });
 		l.rotulo('sale', X_PILA.salida + 34, arriba - 28, 'sale', { ancla: 'inicio' });
 	}
-	l.rotulo('leyenda', 0, PLATO.h / 2 + 40, 'El número pequeño cuenta sus movimientos');
+	l.rotulo('leyenda', 0, PLATO.h / 2 + 40, 'El número pequeño: movimientos de cada dato');
 	reservar(l, -176, arriba - 48, 176, PLATO.h / 2 + 48);
 }
 
@@ -69,6 +74,10 @@ export function dibujarPila(l, m) {
 	l.grupo('fuera', 'Desde fuera: una pila', g => dibujarPilaVista(g, m.desdeFuera), { donde: 'derecha', separacion: 40 });
 }
 
+export function dibujarSoloColas(l, m) {
+	l.grupo('dentro', null, g => dibujarColas(g, m));
+}
+
 function dibujarColas(l, m) {
 	const mitad = MAXIMO * CASILLA.w / 2;
 	for (const nombre of ['A', 'B']) {
@@ -87,7 +96,7 @@ function dibujarColas(l, m) {
 		l.valor(m.sale, -mitad - 34, Y_COLA[m.enUso], { insignia: m.sale.movimientos });
 		l.rotulo('sale', -mitad - 34, Y_COLA[m.enUso] - 33, 'sale');
 	}
-	l.rotulo('leyenda', 0, Y_COLA.B + 46, 'El número pequeño cuenta sus movimientos');
+	l.rotulo('leyenda', 0, Y_COLA.B + 46, 'El número pequeño: movimientos de cada dato');
 	reservar(l, -mitad - 60, -72, mitad + 72, Y_COLA.B + 54);
 }
 
@@ -110,7 +119,7 @@ function dibujarGastos(l, m, tope) {
 	});
 	l.linea('suelo', 0, 1, GASTOS_VISIBLES * BARRA.paso, 1, { tono: 'tenue' });
 	l.rotulo('titulo', 0, 38, 'Movimientos de cada operación', { clase: 'titulo', ancla: 'inicio' });
-	l.rotulo('media', 0, 58, m.hechas ? `Media: ${mostrar(m.total / m.hechas)}` : 'Todavía no se ha hecho ninguna', { ancla: 'inicio' });
+	l.rotulo('media', 0, 58, m.hechas ? `Media desde el principio: ${mostrar(m.total / m.hechas)}` : 'Todavía no se ha hecho ninguna', { ancla: 'inicio' });
 	reservar(l, 0, -tope * BARRA.porMovimiento, GASTOS_VISIBLES * BARRA.paso, 66);
 }
 

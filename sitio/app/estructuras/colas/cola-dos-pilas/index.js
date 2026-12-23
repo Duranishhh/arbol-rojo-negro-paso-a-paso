@@ -1,6 +1,6 @@
 import { definir, numero } from '../../../nucleo/definir.js';
 import { ColaConDosPilas, ColaDeIdaYVuelta, PilaConDosColas } from './modelo.js';
-import { dibujarCola, dibujarPila } from './dibujo.js';
+import { dibujarCola, dibujarPila, dibujarSoloPilas, dibujarSoloColas } from './dibujo.js';
 import textos from './textos.js';
 import guia from './guia.js';
 
@@ -50,11 +50,18 @@ const operacionesDeCola = {
 	vaciar: { titulo: 'Vaciar' }
 };
 
+const vistasDeCola = {
+	todo: { titulo: 'Por dentro y por fuera', dibujar: dibujarCola },
+	dentro: { titulo: 'Solo las dos pilas', dibujar: dibujarSoloPilas }
+};
+
 const cola = {
 	titulo: 'Cola',
-	resumen: 'Los datos solo cambian de pila cuando la salida se queda vacía.',
+	resumen: 'Los datos solo cambian de pila cuando hay que sacar a alguien y la salida está vacía.',
 	modelo: ColaConDosPilas,
 	dibujar: dibujarCola,
+	vistas: vistasDeCola,
+	vistaMovil: 'dentro',
 	operaciones: operacionesDeCola,
 	reglas: [enOrdenEntreLasDos, cuatroMovimientos, mediaDeTres],
 	costes: [
@@ -74,7 +81,7 @@ const cola = {
 			preparar: [...encolar(10, 20, 30), ...desencolar(), ...encolar(40, 50)], mostrar: desencolar(3), muestra: ['cola.sale.directa', 'trasvase.inicio']
 		},
 		{
-			titulo: 'Entran seis y salen seis', texto: 'Mira la gráfica: una barra alta y todas las demás en uno. La media se queda por debajo de tres.',
+			titulo: 'Entran seis y salen seis', texto: 'La primera salida gasta trece movimientos y todo lo demás, uno. La media acaba en dos.',
 			preparar: encolar(11, 22, 33, 44, 55, 66), mostrar: desencolar(6), muestra: ['trasvase.sigue', 'cola.sale.directa']
 		},
 		{
@@ -110,12 +117,14 @@ const vuelta = {
 	resumen: 'El error caro: después de cada salida se devuelve todo a la entrada.',
 	modelo: ColaDeIdaYVuelta,
 	dibujar: dibujarCola,
+	vistas: vistasDeCola,
+	vistaMovil: 'dentro',
 	operaciones: operacionesDeCola,
 	reglas: [enOrdenEntreLasDos],
 	costes: [
 		{ operacion: 'Encolar', medio: '1', peor: '1' },
-		{ operacion: 'Desencolar', medio: 'n', peor: 'n', porque: 'Cada salida mueve todos los datos dos veces: ida y vuelta.' },
-		{ operacion: 'Mirar el frente', medio: 'n', peor: 'n' },
+		{ operacion: 'Desencolar', medio: 'n', peor: 'n', porque: 'Cada salida pasa todos los datos y después devuelve los que quedan.' },
+		{ operacion: 'Mirar el frente', medio: 'n', peor: 'n', porque: 'Van y vuelven todos, aunque no salga nadie.' },
 		{ operacion: 'Sacar n datos seguidos', medio: 'n²', peor: 'n²', porque: 'Con la otra versión serían unos tres movimientos por dato.' }
 	],
 	memoria: 'solo los datos que haya, repartidos entre las dos pilas.',
@@ -125,12 +134,12 @@ const vuelta = {
 			preparar: encolar(1, 2, 3), mostrar: desencolar(2), muestra: ['trasvase.inicio', 'vuelta.sale', 'vuelta.devuelve']
 		},
 		{
-			titulo: 'Entran seis y salen seis', texto: 'La misma historia que en la otra versión. Compara las barras: aquí cada salida vuelve a moverlos a todos.',
+			titulo: 'Entran seis y salen seis', texto: 'La misma historia que en la otra versión, pero aquí cada salida vuelve a moverlos a todos. La media acaba en siete.',
 			preparar: [...encolar(11, 22, 33, 44, 55, 66), ...desencolar(3)], mostrar: desencolar(3), muestra: ['vuelta.devuelve', 'vuelta.sale']
 		},
 		{
 			titulo: 'Solo por mirar', texto: 'Ida y vuelta de todos los datos sin que salga nadie.',
-			preparar: encolar(9, 4, 13), mostrar: [mirar], muestra: ['cola.mirar', 'vuelta.devuelve']
+			preparar: encolar(9, 4, 13), mostrar: [mirar], muestra: ['vuelta.mirar', 'vuelta.devuelve']
 		}
 	],
 	retos: [
@@ -151,13 +160,18 @@ const pila = {
 	resumen: 'Al revés: una pila hecha con colas. Para llegar al último hay que apartar a todos los demás.',
 	modelo: PilaConDosColas,
 	dibujar: dibujarPila,
+	vistas: {
+		todo: { titulo: 'Por dentro y por fuera', dibujar: dibujarPila },
+		dentro: { titulo: 'Solo las dos colas', dibujar: dibujarSoloColas }
+	},
+	vistaMovil: 'dentro',
 	operaciones: {
 		apilar: { titulo: 'Apilar', principal: true, frecuencia: 9, campos: [numero()], ayuda: 'Entra por la cima' },
 		desapilar: { titulo: 'Desapilar', frecuencia: 6, ayuda: 'Sale el último que llegó' },
 		mirar: { titulo: 'Mirar la cima', frecuencia: 2, ayuda: 'Dice quién es el último, sin sacarlo' },
 		vaciar: { titulo: 'Vaciar' }
 	},
-	reglas: [porOrdenDeLlegada('Leyendo primero la otra cola y después la que está en uso, los datos van por orden de llegada.'), unaVacia],
+	reglas: [porOrdenDeLlegada('Los datos van por orden de llegada: primero los de la otra cola y después los de la cola en uso.'), unaVacia],
 	costes: [
 		{ operacion: 'Apilar', medio: '1', peor: '1' },
 		{ operacion: 'Desapilar', medio: 'n', peor: 'n', porque: 'Todos los demás cambian de cola, y la próxima vez también.' },
@@ -171,7 +185,7 @@ const pila = {
 			preparar: apilar(1, 2, 3), mostrar: [...desapilar(), ...apilar(4)], muestra: ['pila.inicio', 'pila.pasa', 'pila.sale', 'pila.cambio', 'pila.apilar']
 		},
 		{
-			titulo: 'Caro una vez y otra', texto: 'En la gráfica no hay descanso: cada salida vuelve a moverlos a todos.',
+			titulo: 'Caro una vez y otra', texto: 'Aquí no hay descanso: cada salida vuelve a mover a todos los demás.',
 			preparar: apilar(10, 20, 30, 40), mostrar: desapilar(3), muestra: ['pila.pasa.sigue', 'pila.sale']
 		},
 		{

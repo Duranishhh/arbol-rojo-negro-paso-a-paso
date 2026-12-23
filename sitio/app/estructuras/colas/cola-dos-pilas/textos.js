@@ -10,24 +10,28 @@ export default {
 	},
 	'cola.encolar': {
 		t: 'Encolar es apilar en la entrada: {valor} queda en la cima. Basta un movimiento.',
-		porque: 'Todos los que llegan van a la entrada, haya o no datos en la salida. Si {valor} se pusiera en la salida, quedaría encima de los que llevan más tiempo y saldría antes que ellos.',
+		porque: 'Quien llega va siempre a la entrada. Si cayera en la salida habiendo alguien dentro, quedaría encima de quien lleva más tiempo esperando y saldría antes.',
 		pregunta: { t: 'Llega {valor} y hay datos en la salida. ¿En qué pila entra?', opciones: ['En la entrada', 'En la salida'] }
 	},
 	'trasvase.inicio': {
-		t: 'La salida está vacía. Para llegar al que lleva más tiempo esperando hay que pasarle todos los datos de la entrada.', caso: 'Trasvase',
+		t: 'La salida está vacía. Para llegar a quien lleva más tiempo esperando hay que pasar todos los datos de la entrada a la salida.', caso: 'Trasvase',
 		porque: 'De una pila solo se saca por la cima, y en la entrada el más antiguo está en la base. Al pasarlos uno a uno, el orden se da la vuelta y queda arriba.',
-		pregunta: { t: 'La salida está vacía y hace falta el que llegó primero. ¿Qué se hace?', opciones: ['Sacar {cima}, la cima de la entrada', 'Pasar todos los datos a la salida'] }
+		pregunta: { t: 'La salida está vacía y hace falta el que llegó primero. ¿Qué se hace?', opciones: ['Sacar {cima}, la cima de la entrada', 'Pasar todos los datos a la salida', 'Sacarlo directamente de la base de la entrada'] }
+	},
+	'trasvase.inicio.unico': {
+		t: 'La salida está vacía y en la entrada solo está {valor}. También se pasa, porque siempre se saca por la salida.', caso: 'Trasvase',
+		porque: 'Con un solo dato no hay ningún orden al que dar la vuelta. Se podría sacar directamente de la entrada, pero así el procedimiento es siempre el mismo.'
 	},
 	'trasvase.primero': { t: 'Se empieza por la cima de la entrada: {valor} se desapila y se apila en la salida. Son dos movimientos.' },
 	'trasvase.sigue': { t: 'Le toca a {valor}, que queda encima de {debajo}. En la entrada estaba debajo: el orden se da la vuelta.' },
 	'trasvase.ultimo': { t: '{valor}, que estaba en la base de la entrada, pasa el último. Ahora es la cima de la salida.' },
-	'trasvase.unico': { t: '{valor} es el único dato: se desapila de la entrada y se apila en la salida.' },
+	'trasvase.unico': { t: '{valor} se desapila de la entrada y se apila en la salida. Son dos movimientos.' },
 	'cola.sale': {
 		t: 'Sale {valor}, la cima de la salida: es quien llegó antes. Esta operación ha gastado {gasto} movimientos.',
-		porque: 'Parece caro, pero el trabajo queda hecho: los que siguen en la salida ya están en orden y cada uno saldrá con un solo movimiento.'
+		porque: 'Parece caro, pero el trabajo queda hecho: los que queden en la salida ya están en orden y cada uno saldrá con un solo movimiento.'
 	},
 	'cola.sale.directa': {
-		t: 'La salida no está vacía, y su cima es quien lleva más tiempo esperando. Sale {valor} con un solo movimiento.',
+		t: 'No hace falta trasvase: la cima de la salida es quien lleva más tiempo esperando. Sale {valor} con un solo movimiento.',
 		porque: 'Mientras quede alguien en la salida no se pasa a nadie. Los de la entrada llegaron después: si cayeran encima, saldrían antes de que les toque.',
 		pregunta: { t: 'Hay datos en las dos pilas y toca desencolar. ¿Qué se hace?', opciones: ['Sacar la cima de la salida', 'Pasar antes a los de la entrada'] }
 	},
@@ -38,8 +42,9 @@ export default {
 
 	// ---- Ida y vuelta ----
 	'vuelta.sale': { t: 'Sale {valor}, la cima de la salida: es quien llegó antes.' },
+	'vuelta.mirar': { t: 'En la cima de la salida está {valor}: es el frente de la cola. Mirarlo no lo saca.' },
 	'vuelta.devuelve': {
-		t: 'Los demás vuelven a la entrada, uno a uno. Esta operación ha gastado {gasto} movimientos.', caso: 'De vuelta',
+		t: 'Lo que queda en la salida vuelve a la entrada, dato a dato. Esta operación ha gastado {gasto} movimientos.', caso: 'De vuelta',
 		porque: 'El orden sigue siendo correcto, pero el trabajo se tira: la próxima vez habrá que pasarlos todos otra vez. Si se quedaran en la salida, cada uno saldría con un movimiento.'
 	},
 
@@ -49,7 +54,7 @@ export default {
 	'pila.inicio': {
 		t: 'La cima de la pila es el último que llegó, {ultimo}. Pero está al final de la cola {cola}, y de una cola solo se saca al del frente.',
 		porque: 'Hay que quitarle de delante a todos los demás sin perderlos ni desordenarlos. Para eso está la otra cola.',
-		pregunta: { t: 'Hay que llegar a {ultimo}, que está al final de la cola {cola}. ¿Cómo?', opciones: ['Sacándolo directamente', 'Pasando a los demás a la otra cola', 'Pasando a todos a la otra cola'] }
+		pregunta: { t: 'Hay que llegar a {ultimo}, que está al final de la cola {cola}. ¿Cómo?', opciones: ['Sacándolo directamente', 'Pasando a los demás a la otra cola', 'Pasándolo a él el primero a la otra cola'] }
 	},
 	'pila.pasa': { t: '{valor} sale por el frente de la cola {cola} y entra por el final de la {otra}. Son dos movimientos.' },
 	'pila.pasa.sigue': {
@@ -58,7 +63,7 @@ export default {
 	},
 	'pila.sale': {
 		t: 'En la cola {cola} solo quedaba {valor}, ya en el frente: sale. La operación ha gastado {gasto} movimientos.',
-		porque: 'Este trabajo no se aprovecha. El próximo en salir vuelve a estar al final de su cola, y habrá que apartar otra vez a todos los demás.'
+		porque: 'Este trabajo no se aprovecha. Si quedan varios, el próximo en salir vuelve a estar al final de su cola y habrá que apartar otra vez a todos los demás.'
 	},
 	'pila.sale.unico': { t: 'En la cola {cola} solo estaba {valor}, así que ya era el del frente. Sale con un solo movimiento.', caso: 'Uno solo' },
 	'pila.cambio': {
@@ -69,5 +74,6 @@ export default {
 		t: 'En el frente de la cola {cola} está {valor}: es la cima de la pila. Mirarlo no lo saca.',
 		porque: 'Es mucho trabajo solo para mirar. Muchas versiones apuntan aparte quién fue el último en llegar y se lo ahorran.'
 	},
+	'pila.mirar.unico': { t: 'En la cola {cola} solo está {valor}, así que ya está en el frente: es la cima de la pila. Mirarlo no cuesta ningún movimiento.', caso: 'Uno solo' },
 	'pila.mirar.pasa': { t: 'Como no sale, {valor} también pasa a la cola {otra}. Entra detrás de todos: sigue siendo el último que llegó.' }
 };

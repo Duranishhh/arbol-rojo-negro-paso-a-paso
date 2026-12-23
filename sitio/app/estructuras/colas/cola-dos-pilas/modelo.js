@@ -23,8 +23,9 @@ class ConDosPiezas extends Modelo {
 		this.gastos = [...this.gastos, { id: this.id('g'), v: 0 }].slice(-GASTOS_VISIBLES);
 	}
 
+	/** Lo que lleva gastado la última operación; cero si todavía no se ha hecho ninguna. */
 	get gasto() {
-		return this.gastos.at(-1).v;
+		return this.gastos.at(-1)?.v ?? 0;
 	}
 
 	mover(dato, veces = 1) {
@@ -121,7 +122,12 @@ export class ColaConDosPilas extends ConDosPiezas {
 	/** Pasa todos los datos de la entrada a la salida, que tiene que estar vacía. */
 	trasvasar() {
 		const cuantos = this.entrada.length;
-		this.paso('trasvase.inicio', { cima: this.entrada.at(-1) }, {}, cuantos > 1 ? { respuesta: 1 } : {});
+		const cima = this.entrada.at(-1);
+		if (cuantos === 1) {
+			this.paso('trasvase.inicio.unico', { valor: cima });
+		} else {
+			this.paso('trasvase.inicio', { cima }, {}, { respuesta: 1 });
+		}
 		while (this.entrada.length > 0) {
 			const dato = this.entrada.pop();
 			const debajo = this.salida.at(-1);
@@ -176,7 +182,13 @@ export class ColaDeIdaYVuelta extends ColaConDosPilas {
 	}
 
 	mirar() {
-		super.mirar();
+		if (this.estaVacia()) {
+			return;
+		}
+		this.empezarGasto();
+		this.trasvasar();
+		const primero = this.salida.at(-1);
+		this.paso('vuelta.mirar', { valor: primero }, { encontrado: [primero] });
 		this.devolver();
 	}
 
@@ -260,7 +272,7 @@ export class PilaConDosColas extends ConDosPiezas {
 		const estabaSolo = this.colas[this.enUso].length === 1;
 		this.apartarALosDemas();
 		const cima = this.colas[this.enUso][0];
-		this.paso('pila.mirar', { valor: cima, cola: this.enUso }, { encontrado: [cima] });
+		this.paso(estabaSolo ? 'pila.mirar.unico' : 'pila.mirar', { valor: cima, cola: this.enUso }, { encontrado: [cima] });
 		if (!estabaSolo) {
 			this.pasarUno();
 			this.paso('pila.mirar.pasa', { valor: cima, otra: this.auxiliar }, { activo: [cima] });
@@ -314,6 +326,10 @@ export class PilaConDosColas extends ConDosPiezas {
 
 	describir() {
 		const { valores } = this;
-		return valores.length === 0 ? 'Pila vacía: las dos colas están vacías.' : `Pila de ${valores.length}, de la cima a la base: ${[...valores].reverse().join(', ')}. Los guarda la cola ${this.enUso}.`;
+		if (valores.length === 0) {
+			return 'Pila vacía: las dos colas están vacías.';
+		}
+		const cola = datos => (datos.length ? datos.map(d => d.v).join(', ') : 'nadie');
+		return `Pila de ${valores.length}, de la cima a la base: ${[...valores].reverse().join(', ')}. Del frente al final, en la cola A: ${cola(this.colas.A)}; en la B: ${cola(this.colas.B)}.`;
 	}
 }

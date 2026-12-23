@@ -194,7 +194,7 @@ export const FAMILIAS = [
 				alias: ['deque', 'cola doble', 'double-ended queue']
 			},
 			{
-				id: 'cola-dos-pilas', titulo: 'Cola con dos pilas', nivel: 2, antes: ['cola', 'pila'], pendiente: true,
+				id: 'cola-dos-pilas', titulo: 'Cola con dos pilas', nivel: 2, antes: ['cola', 'pila'],
 				resumen: 'Una pila para entrar y otra para salir.',
 				alias: ['queue using stacks', 'pila con dos colas']
 			},
