@@ -801,7 +801,7 @@ export const FAMILIAS = [
 				alias: ['DFS', 'depth-first search']
 			},
 			{
-				id: 'componentes', titulo: 'Componentes conexas', nivel: 2, antes: ['anchura', 'conjuntos-disjuntos'], pendiente: true,
+				id: 'componentes', titulo: 'Componentes conexas', nivel: 2, antes: ['anchura', 'conjuntos-disjuntos'],
 				resumen: 'Cuántas islas hay.',
 				alias: ['connected components', 'islas']
 			},
