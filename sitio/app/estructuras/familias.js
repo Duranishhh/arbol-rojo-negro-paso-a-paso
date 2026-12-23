@@ -365,7 +365,7 @@ export const FAMILIAS = [
 				alias: ['bloom filter', 'counting bloom']
 			},
 			{
-				id: 'filtro-cuckoo', titulo: 'Filtro cuckoo', nivel: 3, antes: ['filtro-bloom', 'hash-cuckoo'], pendiente: true,
+				id: 'filtro-cuckoo', titulo: 'Filtro cuckoo', nivel: 3, antes: ['filtro-bloom', 'hash-cuckoo'],
 				resumen: 'Como un filtro de Bloom del que se puede borrar.',
 				alias: ['cuckoo filter', 'filtro del cuco']
 			},
