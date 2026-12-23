@@ -172,7 +172,7 @@ export const FAMILIAS = [
 				alias: ['two stacks', 'multiple stacks', 'varias pilas']
 			},
 			{
-				id: 'pila-monotona', titulo: 'Pila y cola monótonas', nivel: 3, antes: ['pila', 'bicola'], pendiente: true,
+				id: 'pila-monotona', titulo: 'Pila y cola monótonas', nivel: 3, antes: ['pila', 'bicola'],
 				resumen: 'Se tira lo que ya nunca podrá ganar.',
 				alias: ['monotonic stack', 'monotonic queue', 'siguiente mayor', 'máximo en ventana deslizante']
 			}
