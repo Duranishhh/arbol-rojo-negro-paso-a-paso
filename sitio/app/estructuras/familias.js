@@ -737,7 +737,7 @@ export const FAMILIAS = [
 				alias: ['priority search tree']
 			},
 			{
-				id: 'van-emde-boas', titulo: 'Árbol de van Emde Boas', nivel: 3, antes: ['arreglo-bits'], pendiente: true,
+				id: 'van-emde-boas', titulo: 'Árbol de van Emde Boas', nivel: 3, antes: ['arreglo-bits'],
 				resumen: 'El siguiente, en menos pasos que cifras.',
 				alias: ['vEB tree']
 			},
