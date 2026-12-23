@@ -375,7 +375,7 @@ export const FAMILIAS = [
 				alias: ['quotient filter']
 			},
 			{
-				id: 'conteo-minimo', titulo: 'Conteo aproximado', nivel: 3, antes: ['filtro-bloom'], pendiente: true,
+				id: 'conteo-minimo', titulo: 'Conteo aproximado', nivel: 3, antes: ['filtro-bloom'],
 				resumen: 'Cuántas veces ha pasado algo, casi sin memoria.',
 				alias: ['count-min sketch', 'bosquejo']
 			},
