@@ -38,7 +38,7 @@ export const FAMILIAS = [
 				alias: ['array', 'vector', 'arreglo estático', 'lista secuencial']
 			},
 			{
-				id: 'arreglo-ordenado', titulo: 'Búsqueda en un arreglo ordenado', nivel: 1, antes: ['arreglo'], pendiente: true,
+				id: 'arreglo-ordenado', titulo: 'Búsqueda en un arreglo ordenado', nivel: 1, antes: ['arreglo'],
 				resumen: 'Si está ordenado, cada mirada descarta la mitad.',
 				alias: ['binary search', 'búsqueda binaria', 'búsqueda lineal', 'interpolación', 'búsqueda exponencial', 'búsqueda por saltos']
 			},
