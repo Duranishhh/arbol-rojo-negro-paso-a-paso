@@ -759,7 +759,7 @@ export const FAMILIAS = [
 				alias: ['k-d tree', 'vecino más cercano', 'nearest neighbor']
 			},
 			{
-				id: 'arbol-cuadrantes', titulo: 'Árbol de cuadrantes', nivel: 2, antes: ['arbol-general'], pendiente: true,
+				id: 'arbol-cuadrantes', titulo: 'Árbol de cuadrantes', nivel: 2, antes: ['arbol-general'],
 				resumen: 'Cada cuadro lleno se parte en cuatro.',
 				alias: ['quadtree', 'cuadtree']
 			},
