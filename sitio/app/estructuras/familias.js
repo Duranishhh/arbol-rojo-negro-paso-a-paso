@@ -241,7 +241,7 @@ export const FAMILIAS = [
 				alias: ['counting sort', 'radix sort', 'bucket sort', 'ordenación lineal']
 			},
 			{
-				id: 'ordenacion-externa', titulo: 'Ordenación externa', nivel: 3, antes: ['ordenacion-mezcla'], pendiente: true,
+				id: 'ordenacion-externa', titulo: 'Ordenación externa', nivel: 3, antes: ['ordenacion-mezcla'],
 				resumen: 'Cuando los datos no caben en memoria.',
 				alias: ['external sort', 'mezcla de k vías', 'k-way merge']
 			}
