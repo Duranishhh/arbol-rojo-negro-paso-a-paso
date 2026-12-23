@@ -157,7 +157,7 @@ export const FAMILIAS = [
 				alias: ['infix', 'postfix', 'prefix', 'notación polaca', 'postfija', 'infija', 'prefija', 'shunting yard']
 			},
 			{
-				id: 'deshacer-rehacer', titulo: 'Deshacer y rehacer', nivel: 1, antes: ['pila'], pendiente: true,
+				id: 'deshacer-rehacer', titulo: 'Deshacer y rehacer', nivel: 1, antes: ['pila'],
 				resumen: 'Dos pilas enfrentadas guardan lo hecho y lo deshecho.',
 				alias: ['undo', 'redo', 'historial', 'atrás y adelante']
 			},
