@@ -846,7 +846,7 @@ export const FAMILIAS = [
 				alias: ['sollin', 'MST']
 			},
 			{
-				id: 'bellman-ford', titulo: 'Bellman-Ford', nivel: 3, antes: ['dijkstra'], pendiente: true,
+				id: 'bellman-ford', titulo: 'Bellman-Ford', nivel: 3, antes: ['dijkstra'],
 				resumen: 'Caminos mínimos aunque haya pesos negativos.',
 				alias: ['negative weights', 'ciclo negativo']
 			},
