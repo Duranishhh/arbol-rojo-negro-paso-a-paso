@@ -796,7 +796,7 @@ export const FAMILIAS = [
 				alias: ['BFS', 'breadth-first search', 'amplitud']
 			},
 			{
-				id: 'profundidad', titulo: 'Recorrido en profundidad', nivel: 2, antes: ['grafo', 'pila', 'recursion'], pendiente: true,
+				id: 'profundidad', titulo: 'Recorrido en profundidad', nivel: 2, antes: ['grafo', 'pila', 'recursion'],
 				resumen: 'Hasta el fondo, y luego se vuelve.',
 				alias: ['DFS', 'depth-first search']
 			},
