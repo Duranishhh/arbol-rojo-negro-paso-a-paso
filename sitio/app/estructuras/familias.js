@@ -162,7 +162,7 @@ export const FAMILIAS = [
 				alias: ['undo', 'redo', 'historial', 'atrás y adelante']
 			},
 			{
-				id: 'pila-minimo', titulo: 'Pila con mínimo', nivel: 2, antes: ['pila'], pendiente: true,
+				id: 'pila-minimo', titulo: 'Pila con mínimo', nivel: 2, antes: ['pila'],
 				resumen: 'El menor de toda la pila, siempre a la vista.',
 				alias: ['min stack', 'pila de mínimos']
 			},
