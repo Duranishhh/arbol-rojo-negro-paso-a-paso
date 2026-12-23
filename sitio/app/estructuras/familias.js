@@ -380,7 +380,7 @@ export const FAMILIAS = [
 				alias: ['count-min sketch', 'bosquejo']
 			},
 			{
-				id: 'mas-frecuentes', titulo: 'Los más frecuentes', nivel: 3, antes: ['hash-encadenado'], pendiente: true,
+				id: 'mas-frecuentes', titulo: 'Los más frecuentes', nivel: 3, antes: ['hash-encadenado'],
 				resumen: 'Quién domina un flujo interminable con unos pocos contadores.',
 				alias: ['misra-gries', 'space-saving', 'heavy hitters', 'boyer-moore majority']
 			},
