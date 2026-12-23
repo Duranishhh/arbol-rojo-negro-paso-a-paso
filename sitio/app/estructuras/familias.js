@@ -236,7 +236,7 @@ export const FAMILIAS = [
 				alias: ['quicksort', 'quick sort', 'partición', 'Lomuto', 'Hoare']
 			},
 			{
-				id: 'ordenacion-reparto', titulo: 'Conteo, cubetas y radix', nivel: 2, antes: ['arreglo'], pendiente: true,
+				id: 'ordenacion-reparto', titulo: 'Conteo, cubetas y radix', nivel: 2, antes: ['arreglo'],
 				resumen: 'Mandar cada valor a su sitio en vez de compararlos.',
 				alias: ['counting sort', 'radix sort', 'bucket sort', 'ordenación lineal']
 			},
