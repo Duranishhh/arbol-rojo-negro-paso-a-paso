@@ -732,7 +732,7 @@ export const FAMILIAS = [
 				alias: ['range tree']
 			},
 			{
-				id: 'busqueda-prioridad', titulo: 'Árbol de búsqueda con prioridad', nivel: 3, antes: ['abb', 'monticulo'], pendiente: true,
+				id: 'busqueda-prioridad', titulo: 'Árbol de búsqueda con prioridad', nivel: 3, antes: ['abb', 'monticulo'],
 				resumen: 'Orden en horizontal y montículo en vertical.',
 				alias: ['priority search tree']
 			},
