@@ -273,7 +273,7 @@ export const FAMILIAS = [
 				alias: ['rehash', 'load factor', 'factor de carga', 'redimensionar']
 			},
 			{
-				id: 'hash-cubetas', titulo: 'Cubetas con desbordamiento', nivel: 2, antes: ['hash-abierto'], pendiente: true,
+				id: 'hash-cubetas', titulo: 'Cubetas con desbordamiento', nivel: 2, antes: ['hash-abierto'],
 				resumen: 'Varias plazas por casilla y una zona de sobra.',
 				alias: ['bucket hashing', 'overflow area', 'zona de desbordamiento']
 			},
