@@ -499,7 +499,7 @@ export const FAMILIAS = [
 				alias: ['LLRB', 'left-leaning red-black']
 			},
 			{
-				id: 'arbol-aa', titulo: 'Árbol AA', nivel: 3, antes: ['rojo-negro'], pendiente: true,
+				id: 'arbol-aa', titulo: 'Árbol AA', nivel: 3, antes: ['rojo-negro'],
 				resumen: 'Dos arreglos, torcer y partir, y nada más.',
 				alias: ['AA tree', 'Andersson']
 			},
