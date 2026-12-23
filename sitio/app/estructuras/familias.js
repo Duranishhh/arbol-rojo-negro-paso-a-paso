@@ -821,7 +821,7 @@ export const FAMILIAS = [
 				alias: ['bipartite', 'dos colores']
 			},
 			{
-				id: 'laberinto', titulo: 'Rejilla y laberinto', nivel: 2, antes: ['anchura', 'profundidad'], pendiente: true,
+				id: 'laberinto', titulo: 'Rejilla y laberinto', nivel: 2, antes: ['anchura', 'profundidad'],
 				resumen: 'Un plano de cuadros también es un grafo.',
 				alias: ['grid', 'flood fill', 'relleno', 'maze']
 			},
