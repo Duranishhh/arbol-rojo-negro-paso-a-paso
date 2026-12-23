@@ -437,7 +437,7 @@ export const FAMILIAS = [
 				alias: ['expression tree', 'árbol sintáctico']
 			},
 			{
-				id: 'reconstruccion', titulo: 'Reconstruir un árbol', nivel: 2, antes: ['recorridos'], pendiente: true,
+				id: 'reconstruccion', titulo: 'Reconstruir un árbol', nivel: 2, antes: ['recorridos'],
 				resumen: 'De dos recorridos sale un único árbol.',
 				alias: ['tree reconstruction', 'preorden e inorden']
 			},
