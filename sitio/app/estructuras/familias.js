@@ -100,7 +100,7 @@ export const FAMILIAS = [
 				alias: ['sorted list', 'sorted linked list', 'mezclar listas']
 			},
 			{
-				id: 'lista-cursores', titulo: 'Lista estática con cursores', nivel: 2, antes: ['lista-simple', 'arreglo'], pendiente: true,
+				id: 'lista-cursores', titulo: 'Lista estática con cursores', nivel: 2, antes: ['lista-simple', 'arreglo'],
 				resumen: 'Una lista enlazada dentro de un arreglo, sin pedir memoria.',
 				alias: ['cursor list', 'lista estática', 'free list', 'lista de libres']
 			},
