@@ -53,7 +53,7 @@ export const FAMILIAS = [
 				alias: ['matrix', 'arreglo bidimensional', '2D array', 'orden por filas']
 			},
 			{
-				id: 'sumas-prefijas', titulo: 'Sumas prefijas y diferencias', nivel: 2, antes: ['arreglo'], pendiente: true,
+				id: 'sumas-prefijas', titulo: 'Sumas prefijas y diferencias', nivel: 2, antes: ['arreglo'],
 				resumen: 'Un poco de trabajo antes para responder cualquier suma después.',
 				alias: ['prefix sum', 'suma acumulada', 'difference array']
 			},
