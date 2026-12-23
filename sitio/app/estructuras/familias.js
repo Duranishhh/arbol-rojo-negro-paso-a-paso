@@ -283,7 +283,7 @@ export const FAMILIAS = [
 				alias: ['robin hood hashing']
 			},
 			{
-				id: 'hash-cuckoo', titulo: 'Hash cuckoo', nivel: 3, antes: ['hash-abierto'], pendiente: true,
+				id: 'hash-cuckoo', titulo: 'Hash cuckoo', nivel: 3, antes: ['hash-abierto'],
 				resumen: 'Dos casas posibles y quien llega echa al que estaba.',
 				alias: ['cuckoo hashing', 'hash del cuco']
 			},
