@@ -26,7 +26,8 @@
 
 .tramo { display: grid; grid-template-columns: 178px minmax(0, 1fr); gap: 20px; padding: 16px 0; }
 .tramo h3 { padding-top: 11px; font-size: 1.02rem; color: var(--texto-2); }
-.cadena { display: flex; flex-wrap: wrap; gap: 26px 38px; }
+/* El margen de la derecha deja sitio a la flecha del último de cada fila. */
+.cadena { display: flex; flex-wrap: wrap; gap: 26px 38px; padding-right: 38px; }
 .eslabon { position: relative; }
 .eslabon a { display: flex; align-items: stretch; min-height: 44px; color: var(--texto); text-decoration: none; background: var(--superficie); border: 2px solid var(--texto); border-radius: 9px; transition: background 0.12s; }
 .eslabon a:hover { background: var(--acento-suave); }
