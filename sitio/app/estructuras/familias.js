@@ -871,7 +871,7 @@ export const FAMILIAS = [
 				alias: ['0-1 BFS', 'Dial']
 			},
 			{
-				id: 'johnson', titulo: 'Johnson', nivel: 3, antes: ['bellman-ford', 'dijkstra'], pendiente: true,
+				id: 'johnson', titulo: 'Johnson', nivel: 3, antes: ['bellman-ford', 'dijkstra'],
 				resumen: 'Repesar para poder usar Dijkstra desde todos.',
 				alias: ['johnson', 'all pairs']
 			},
