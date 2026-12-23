@@ -650,7 +650,7 @@ export const FAMILIAS = [
 				alias: ['trie', 'árbol de prefijos', 'prefix tree', 'autocompletar']
 			},
 			{
-				id: 'trie-comprimido', titulo: 'Trie comprimido', nivel: 2, antes: ['trie'], pendiente: true,
+				id: 'trie-comprimido', titulo: 'Trie comprimido', nivel: 2, antes: ['trie'],
 				resumen: 'Los caminos sin ramas se pliegan en uno.',
 				alias: ['radix tree', 'patricia', 'compressed trie', 'árbol radix']
 			},
