@@ -289,7 +289,7 @@ export class Escena {
 		const margen = Math.min(36, ancho * 0.05);
 		const pie = Math.max(margen, this.pie);
 		const cabe = Math.min((ancho - 2 * margen) / Math.max(1, c.x2 - c.x1), (alto - margen - pie) / Math.max(1, c.y2 - c.y1));
-		const escala = Math.max(0.2, Math.min(1.3, cabe)) * this.zoomUsuario;
+		const escala = Math.max(0.08, Math.min(1.3, cabe)) * this.zoomUsuario;
 		const meta = {
 			escala,
 			x: ancho / 2 - ((c.x1 + c.x2) / 2 + this.desvio.x) * escala,
@@ -323,7 +323,7 @@ export class Escena {
 	}
 
 	zoom(factor) {
-		this.zoomUsuario = Math.max(0.4, Math.min(4, this.zoomUsuario * factor));
+		this.zoomUsuario = Math.max(0.4, Math.min(8, this.zoomUsuario * factor));
 		this.encuadrar(this.cajaVisible, !this.sinMovimiento);
 	}
 
@@ -366,7 +366,7 @@ export class Escena {
 			dedos.set(e.pointerId, [e.clientX, e.clientY]);
 			if (gesto.pellizco && dedos.size === 2) {
 				const [a, b] = [...dedos.values()];
-				this.zoomUsuario = Math.max(0.4, Math.min(4, gesto.zoom * Math.hypot(a[0] - b[0], a[1] - b[1]) / gesto.pellizco));
+				this.zoomUsuario = Math.max(0.4, Math.min(8, gesto.zoom * Math.hypot(a[0] - b[0], a[1] - b[1]) / gesto.pellizco));
 				this.encuadrar(this.cajaVisible, false);
 				return;
 			}
@@ -411,7 +411,7 @@ export class Escena {
 			// La rueda sola desplaza la página; con Ctrl o con el foco aquí, amplía.
 			if (e.ctrlKey || document.activeElement === this.raiz) {
 				e.preventDefault();
-				this.zoomUsuario = Math.max(0.4, Math.min(4, this.zoomUsuario * Math.exp(-e.deltaY / 500)));
+				this.zoomUsuario = Math.max(0.4, Math.min(8, this.zoomUsuario * Math.exp(-e.deltaY / 500)));
 				this.encuadrar(this.cajaVisible, false);
 			}
 		}, { passive: false });
