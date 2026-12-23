@@ -390,7 +390,7 @@ export const FAMILIAS = [
 				alias: ['hyperloglog', 'cardinalidad']
 			},
 			{
-				id: 'parecido-conjuntos', titulo: 'Parecido entre conjuntos', nivel: 3, antes: ['conjunto', 'funciones-hash'], pendiente: true,
+				id: 'parecido-conjuntos', titulo: 'Parecido entre conjuntos', nivel: 3, antes: ['conjunto', 'funciones-hash'],
 				resumen: 'Comparar documentos con una firma corta.',
 				alias: ['minhash', 'jaccard', 'similitud']
 			},
