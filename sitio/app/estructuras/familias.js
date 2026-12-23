@@ -350,7 +350,7 @@ export const FAMILIAS = [
 				alias: ['sparse set']
 			},
 			{
-				id: 'cache-lru', titulo: 'Caché LRU', nivel: 2, antes: ['hash-encadenado', 'lista-doble'], pendiente: true,
+				id: 'cache-lru', titulo: 'Caché LRU', nivel: 2, antes: ['hash-encadenado', 'lista-doble'],
 				resumen: 'Se olvida lo que hace más tiempo que no se usa.',
 				alias: ['LRU cache', 'FIFO', 'reloj', 'segunda oportunidad', 'clock']
 			},
