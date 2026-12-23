@@ -152,7 +152,7 @@ export const FAMILIAS = [
 				alias: ['balanced parentheses', 'paréntesis', 'delimitadores', 'corchetes']
 			},
 			{
-				id: 'expresiones', titulo: 'Expresiones con una pila', nivel: 2, antes: ['pila'], pendiente: true,
+				id: 'expresiones', titulo: 'Expresiones con una pila', nivel: 2, antes: ['pila'],
 				resumen: 'Cómo se calcula 3 + 4 × 2 sin equivocarse de orden.',
 				alias: ['infix', 'postfix', 'prefix', 'notación polaca', 'postfija', 'infija', 'prefija', 'shunting yard']
 			},
