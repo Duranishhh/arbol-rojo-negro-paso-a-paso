@@ -318,7 +318,7 @@ export const FAMILIAS = [
 				alias: ['linear hashing', 'Litwin']
 			},
 			{
-				id: 'hash-consistente', titulo: 'Hash consistente', nivel: 3, antes: ['funciones-hash'], pendiente: true,
+				id: 'hash-consistente', titulo: 'Hash consistente', nivel: 3, antes: ['funciones-hash'],
 				resumen: 'Un anillo para repartir datos entre servidores.',
 				alias: ['consistent hashing', 'anillo hash']
 			}
