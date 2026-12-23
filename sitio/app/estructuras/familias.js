@@ -335,7 +335,7 @@ export const FAMILIAS = [
 				alias: ['set', 'unión', 'intersección', 'diferencia', 'multiconjunto']
 			},
 			{
-				id: 'conjuntos-disjuntos', titulo: 'Conjuntos disjuntos', nivel: 2, antes: ['arbol-general'], pendiente: true,
+				id: 'conjuntos-disjuntos', titulo: 'Conjuntos disjuntos', nivel: 2, antes: ['arbol-general'],
 				resumen: '¿Están estos dos en el mismo grupo?',
 				alias: ['union-find', 'disjoint set', 'unir-buscar', 'compresión de caminos', 'DSU']
 			},
