@@ -856,7 +856,7 @@ export const FAMILIAS = [
 				alias: ['all pairs shortest path']
 			},
 			{
-				id: 'a-estrella', titulo: 'A*', nivel: 2, antes: ['dijkstra', 'laberinto'], pendiente: true,
+				id: 'a-estrella', titulo: 'A*', nivel: 2, antes: ['dijkstra', 'laberinto'],
 				resumen: 'Dijkstra con sentido de la orientación.',
 				alias: ['A star', 'heurística']
 			},
