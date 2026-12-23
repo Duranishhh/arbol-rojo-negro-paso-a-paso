@@ -504,7 +504,7 @@ export const FAMILIAS = [
 				alias: ['AA tree', 'Andersson']
 			},
 			{
-				id: 'chivo-expiatorio', titulo: 'Árbol del chivo expiatorio', nivel: 3, antes: ['abb'], pendiente: true,
+				id: 'chivo-expiatorio', titulo: 'Árbol del chivo expiatorio', nivel: 3, antes: ['abb'],
 				resumen: 'Cuando algo se tuerce, se rehace esa rama entera.',
 				alias: ['scapegoat tree']
 			},
