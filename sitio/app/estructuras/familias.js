@@ -608,7 +608,7 @@ export const FAMILIAS = [
 				alias: ['leftist heap', 'fusionable']
 			},
 			{
-				id: 'monticulo-sesgado', titulo: 'Montículo sesgado', nivel: 3, antes: ['monticulo-izquierdista'], pendiente: true,
+				id: 'monticulo-sesgado', titulo: 'Montículo sesgado', nivel: 3, antes: ['monticulo-izquierdista'],
 				resumen: 'Lo mismo, pero sin llevar ninguna cuenta.',
 				alias: ['skew heap']
 			},
