@@ -524,7 +524,7 @@ export const FAMILIAS = [
 				alias: ['zip tree']
 			},
 			{
-				id: 'estadisticas-orden', titulo: 'Árbol con posiciones', nivel: 3, antes: ['avl'], pendiente: true,
+				id: 'estadisticas-orden', titulo: 'Árbol con posiciones', nivel: 3, antes: ['avl'],
 				resumen: '¿Quién ocupa el puesto 7? ¿Qué puesto tiene el 40?',
 				alias: ['order statistic tree', 'k-ésimo', 'rango']
 			},
