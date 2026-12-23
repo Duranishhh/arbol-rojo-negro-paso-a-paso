@@ -911,7 +911,7 @@ export const FAMILIAS = [
 				alias: ['TSP', 'travelling salesman', 'hamiltonian']
 			},
 			{
-				id: 'coloreo', titulo: 'Coloreo de vértices', nivel: 2, antes: ['grafo'], pendiente: true,
+				id: 'coloreo', titulo: 'Coloreo de vértices', nivel: 2, antes: ['grafo'],
 				resumen: 'Vecinos siempre de distinto color.',
 				alias: ['graph coloring', 'Welsh-Powell', 'DSatur']
 			}
