@@ -95,7 +95,7 @@ export const FAMILIAS = [
 				alias: ['circular linked list', 'anillo', 'josefo', 'josephus']
 			},
 			{
-				id: 'lista-ordenada', titulo: 'Lista ordenada', nivel: 1, antes: ['lista-simple'], pendiente: true,
+				id: 'lista-ordenada', titulo: 'Lista ordenada', nivel: 1, antes: ['lista-simple'],
 				resumen: 'Cada valor entra directamente en su sitio.',
 				alias: ['sorted list', 'sorted linked list', 'mezclar listas']
 			},
