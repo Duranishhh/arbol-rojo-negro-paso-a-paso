@@ -618,7 +618,7 @@ export const FAMILIAS = [
 				alias: ['binomial heap', 'cola binomial', 'binomial queue', 'fusionable']
 			},
 			{
-				id: 'monticulo-fibonacci', titulo: 'Montículo de Fibonacci', nivel: 3, antes: ['monticulo-binomial'], pendiente: true,
+				id: 'monticulo-fibonacci', titulo: 'Montículo de Fibonacci', nivel: 3, antes: ['monticulo-binomial'],
 				resumen: 'Dejar el orden para luego y pagar todo junto.',
 				alias: ['fibonacci heap', 'decrease key', 'cortes en cascada']
 			},
