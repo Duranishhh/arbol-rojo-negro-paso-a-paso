@@ -707,7 +707,7 @@ export const FAMILIAS = [
 				alias: ['sqrt decomposition', 'descomposición en raíz']
 			},
 			{
-				id: 'fenwick', titulo: 'Árbol de Fenwick', nivel: 2, antes: ['sumas-prefijas'], pendiente: true,
+				id: 'fenwick', titulo: 'Árbol de Fenwick', nivel: 2, antes: ['sumas-prefijas'],
 				resumen: 'Sumas que se actualizan, en un simple arreglo.',
 				alias: ['binary indexed tree', 'BIT', 'árbol binario indexado']
 			},
