@@ -546,7 +546,7 @@ export const FAMILIAS = [
 				alias: ['2-3 tree']
 			},
 			{
-				id: 'arbol-2-3-4', titulo: 'Árbol 2-3-4', nivel: 2, antes: ['arbol-2-3'], pendiente: true,
+				id: 'arbol-2-3-4', titulo: 'Árbol 2-3-4', nivel: 2, antes: ['arbol-2-3'],
 				resumen: 'El molde del que sale el rojo-negro.',
 				alias: ['2-3-4 tree', '2-4 tree']
 			},
