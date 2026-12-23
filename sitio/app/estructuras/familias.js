@@ -355,7 +355,7 @@ export const FAMILIAS = [
 				alias: ['LRU cache', 'FIFO', 'reloj', 'segunda oportunidad', 'clock']
 			},
 			{
-				id: 'cache-lfu', titulo: 'Caché LFU', nivel: 3, antes: ['cache-lru'], pendiente: true,
+				id: 'cache-lfu', titulo: 'Caché LFU', nivel: 3, antes: ['cache-lru'],
 				resumen: 'Se olvida lo que menos veces se ha usado.',
 				alias: ['LFU cache', 'frecuencia']
 			},
