@@ -588,7 +588,7 @@ export const FAMILIAS = [
 				alias: ['d-ary heap']
 			},
 			{
-				id: 'monticulo-indexado', titulo: 'Montículo indexado', nivel: 2, antes: ['monticulo'], pendiente: true,
+				id: 'monticulo-indexado', titulo: 'Montículo indexado', nivel: 2, antes: ['monticulo'],
 				resumen: 'Cambiar la prioridad de alguien que ya está dentro.',
 				alias: ['indexed priority queue', 'decrease key']
 			},
