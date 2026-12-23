@@ -670,7 +670,7 @@ export const FAMILIAS = [
 				alias: ['aho-corasick', 'enlaces de fallo']
 			},
 			{
-				id: 'trie-sufijos', titulo: 'Trie de sufijos', nivel: 3, antes: ['trie'], pendiente: true,
+				id: 'trie-sufijos', titulo: 'Trie de sufijos', nivel: 3, antes: ['trie'],
 				resumen: 'Todos los finales de un texto, en un árbol.',
 				alias: ['suffix trie']
 			},
