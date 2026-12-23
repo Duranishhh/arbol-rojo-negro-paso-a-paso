@@ -221,7 +221,7 @@ export const FAMILIAS = [
 				alias: ['insertion sort', 'selection sort', 'bubble sort', 'inserción', 'selección', 'burbuja']
 			},
 			{
-				id: 'ordenacion-shell', titulo: 'Ordenación de Shell', nivel: 2, antes: ['ordenacion-simple'], pendiente: true,
+				id: 'ordenacion-shell', titulo: 'Ordenación de Shell', nivel: 2, antes: ['ordenacion-simple'],
 				resumen: 'Inserción a grandes saltos, cada vez más cortos.',
 				alias: ['shellsort', 'shell sort']
 			},
