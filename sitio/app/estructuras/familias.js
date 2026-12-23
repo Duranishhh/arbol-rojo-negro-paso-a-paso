@@ -105,7 +105,7 @@ export const FAMILIAS = [
 				alias: ['cursor list', 'lista estática', 'free list', 'lista de libres']
 			},
 			{
-				id: 'lista-autoorganizada', titulo: 'Lista autoorganizada', nivel: 2, antes: ['lista-simple'], pendiente: true,
+				id: 'lista-autoorganizada', titulo: 'Lista autoorganizada', nivel: 2, antes: ['lista-simple'],
 				resumen: 'Lo que más se busca acaba delante.',
 				alias: ['self-organizing list', 'move to front', 'mover al frente', 'transposición']
 			},
