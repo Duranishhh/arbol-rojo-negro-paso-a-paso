@@ -395,7 +395,7 @@ export const FAMILIAS = [
 				alias: ['minhash', 'jaccard', 'similitud']
 			},
 			{
-				id: 'indice-invertido', titulo: 'Índice invertido', nivel: 2, antes: ['hash-encadenado', 'lista-ordenada'], pendiente: true,
+				id: 'indice-invertido', titulo: 'Índice invertido', nivel: 2, antes: ['hash-encadenado', 'lista-ordenada'],
 				resumen: 'De cada palabra a los textos que la contienen.',
 				alias: ['inverted index', 'buscador']
 			}
