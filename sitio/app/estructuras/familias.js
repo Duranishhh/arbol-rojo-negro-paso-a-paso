@@ -866,7 +866,7 @@ export const FAMILIAS = [
 				alias: ['DAG shortest path', 'CPM', 'PERT', 'ruta crítica']
 			},
 			{
-				id: 'anchura-pesos', titulo: 'Anchura con pesos pequeños', nivel: 3, antes: ['anchura', 'dijkstra'], pendiente: true,
+				id: 'anchura-pesos', titulo: 'Anchura con pesos pequeños', nivel: 3, antes: ['anchura', 'dijkstra'],
 				resumen: 'Una bicola o unas cubetas bastan.',
 				alias: ['0-1 BFS', 'Dial']
 			},
