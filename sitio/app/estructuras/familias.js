@@ -115,7 +115,7 @@ export const FAMILIAS = [
 				alias: ['unrolled linked list']
 			},
 			{
-				id: 'multilista', titulo: 'Multilista', nivel: 3, antes: ['lista-simple'], pendiente: true,
+				id: 'multilista', titulo: 'Multilista', nivel: 3, antes: ['lista-simple'],
 				resumen: 'Los mismos nodos en varias listas a la vez.',
 				alias: ['multilist', 'lista multienlazada', 'lista ortogonal']
 			},
