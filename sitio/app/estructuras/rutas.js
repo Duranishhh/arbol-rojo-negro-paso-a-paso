@@ -27,7 +27,17 @@ export const COMPARACIONES = [
 	{ a: 'avl.clasico', b: 'rojo-negro.clasico', texto: 'AVL y rojo-negro: altura frente a número de giros' },
 	{ a: 'rojo-negro.clasico', b: 'rojo-negro-izquierdo.clasico', texto: 'Rojo-negro clásico e inclinado: la misma secuencia, otra forma' },
 	{ a: 'monticulo-binomial.clasico', b: 'monticulo-fibonacci.clasico', texto: 'Binomial y Fibonacci: ordenar en cada inserción o dejarlo para luego' },
-	{ a: 'monticulo.minimo', b: 'abb.predecesor', texto: 'Montículo y árbol de búsqueda: dos órdenes que se confunden' }
+	{ a: 'monticulo.minimo', b: 'abb.predecesor', texto: 'Montículo y árbol de búsqueda: dos órdenes que se confunden' },
+	{ a: 'monticulo.minimo', b: 'monticulo-d.minimo', texto: 'Montículo binario y d-ario: menos niveles, más hijos que mirar' },
+	{ a: 'monticulo-izquierdista.clasico', b: 'monticulo-sesgado.clasico', texto: 'Izquierdista y sesgado: llevar la cuenta o girar siempre' },
+	{ a: 'avl.clasico', b: 'splay.ascendente', texto: 'AVL y biselado: estar siempre equilibrado o tener a mano lo último' },
+	{ a: 'lista-ordenada.simple', b: 'lista-saltos.azar', texto: 'Lista ordenada y por saltos: lo que ahorran los carriles rápidos' },
+	{ a: 'hash-abierto.lineal', b: 'hash-robin-hood.robinHood', texto: 'Sondeo lineal y Robin Hood: repartir mejor el camino' },
+	{ a: 'redispersion.deGolpe', b: 'redispersion.incremental', texto: 'Mudar la tabla de golpe o poco a poco' },
+	{ a: 'cache-lru.lru', b: 'cache-lru.fifo', texto: 'Echar a quien hace más que no se usa o a quien llegó antes' },
+	{ a: 'laberinto.anchura', b: 'laberinto.profundidad', texto: 'Salir de un laberinto por capas o siguiendo un pasillo' },
+	{ a: 'a-estrella.estrella', b: 'a-estrella.dijkstra', texto: 'A* y Dijkstra: con prisa por llegar o en todas direcciones' },
+	{ a: 'coloreo.voraz', b: 'coloreo.saturacion', texto: 'Colorear en cualquier orden o empezar por el más difícil' }
 ];
 
 export const NECESIDADES = [
