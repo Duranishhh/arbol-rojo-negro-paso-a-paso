@@ -948,7 +948,7 @@ export const FAMILIAS = [
 				alias: ['malloc', 'first fit', 'best fit', 'buddy', 'fragmentación']
 			},
 			{
-				id: 'recoleccion-basura', titulo: 'Recolección de basura', nivel: 3, antes: ['memoria', 'grafo'], pendiente: true,
+				id: 'recoleccion-basura', titulo: 'Recolección de basura', nivel: 3, antes: ['memoria', 'grafo'],
 				resumen: 'Encontrar lo que ya nadie señala.',
 				alias: ['garbage collection', 'mark and sweep', 'reference counting']
 			}
