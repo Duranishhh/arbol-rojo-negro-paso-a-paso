@@ -412,7 +412,7 @@ export const FAMILIAS = [
 				alias: ['tree', 'general tree', 'n-ary tree', 'hijo izquierdo hermano derecho', 'bosque']
 			},
 			{
-				id: 'arbol-binario', titulo: 'Árbol binario', nivel: 1, antes: ['arbol-general'], pendiente: true,
+				id: 'arbol-binario', titulo: 'Árbol binario', nivel: 1, antes: ['arbol-general'],
 				resumen: 'Como mucho dos hijos, y formas con nombre propio.',
 				alias: ['binary tree', 'completo', 'lleno', 'perfecto', 'degenerado']
 			},
