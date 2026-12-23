@@ -370,7 +370,7 @@ export const FAMILIAS = [
 				alias: ['cuckoo filter', 'filtro del cuco']
 			},
 			{
-				id: 'filtro-cociente', titulo: 'Filtro de cociente', nivel: 3, antes: ['filtro-bloom', 'hash-abierto'], pendiente: true,
+				id: 'filtro-cociente', titulo: 'Filtro de cociente', nivel: 3, antes: ['filtro-bloom', 'hash-abierto'],
 				resumen: 'Huellas repartidas en una sola tabla compacta.',
 				alias: ['quotient filter']
 			},
