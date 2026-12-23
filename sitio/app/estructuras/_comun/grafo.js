@@ -228,15 +228,15 @@ export const casosLimiteGrafo = [
  * Dibuja el grafo. Cada opción recibe el vértice o la arista:
  * pie (texto debajo), insignia, tono, tonoArista, peso (true o función).
  */
-export function dibujarGrafo(l, m, ajustes = {}, { pie, insignia, tono, tonoArista, peso = false, estado, estadoArista } = {}) {
+export function dibujarGrafo(l, m, ajustes = {}, { pie, insignia, insigniaEn, tono, tonoArista, trazoArista, peso = false, estado, estadoArista } = {}) {
 	if (m.vertices.length === 0) {
 		l.rotulo('vacio', 0, 0, 'No hay vértices: añade uno.');
 		return;
 	}
 	const sitio = v => ajustes.posiciones?.[v.id] || [v.x, v.y];
 	l.grafo(
-		m.vertices.map(v => ({ id: v.id, x: sitio(v)[0], y: sitio(v)[1], texto: v.v, pie: pie?.(v), insignia: insignia?.(v), tono: tono?.(v), estado: estado?.(v) })),
-		m.aristas.map(e => ({ ...e, peso: peso === true ? e.peso : peso ? peso(e) : undefined, tono: tonoArista?.(e), estado: estadoArista?.(e) })),
+		m.vertices.map(v => ({ id: v.id, x: sitio(v)[0], y: sitio(v)[1], texto: v.v, pie: pie?.(v), insignia: insignia?.(v), insigniaEn: insigniaEn?.(v), tono: tono?.(v), estado: estado?.(v) })),
+		m.aristas.map(e => ({ ...e, peso: peso === true ? e.peso : peso ? peso(e) : undefined, tono: tonoArista?.(e), trazo: trazoArista?.(e), estado: estadoArista?.(e) })),
 		{ dirigido: m.dirigido }
 	);
 }

@@ -24,7 +24,7 @@ export function conciliar(antes, despues) {
 		if (nueva.x !== undefined) {
 			distancia = Math.max(distancia, Math.hypot(nueva.x - vieja.x, nueva.y - vieja.y));
 		}
-		cambia ||= GEOMETRIA.some(g => vieja[g] !== nueva[g]) || vieja.a !== nueva.a || vieja.de !== nueva.de;
+		cambia ||= GEOMETRIA.some(g => vieja[g] !== nueva[g]) || vieja.a !== nueva.a || vieja.de !== nueva.de || vieja.curva !== nueva.curva;
 	}
 	const salen = [];
 	for (const [clave, vieja] of antes?.piezas || []) {

@@ -188,3 +188,16 @@
 
 /* En piezas con color propio, «visitado» no puede cambiar el relleno: lleva un anillo fino. */
 .estado-visitado:not(.tono-normal) .anillo { stroke: var(--borde-fuerte); stroke-width: 2; }
+
+.linea.estado-activo .punta { fill: var(--activo); }
+.linea.estado-comparando .punta { fill: var(--comparando); }
+.linea.estado-nuevo .punta, .linea.estado-solucion .punta { fill: var(--positivo); }
+.linea.estado-error .trazo, .linea.estado-borrar .trazo { stroke: var(--borrar); stroke-width: 3; }
+.linea.estado-error .punta, .linea.estado-borrar .punta { fill: var(--borrar); }
+.arista.estado-frontera .trazo { stroke: var(--activo); stroke-width: 3; stroke-dasharray: 0.1 6; }
+.arista.estado-frontera .punta { fill: var(--activo); }
+.linea.tono-a:not([class*="estado-"]) .trazo { stroke: color-mix(in srgb, var(--dato-a) 60%, var(--tinta)); }
+.linea.tono-b:not([class*="estado-"]) .trazo { stroke: color-mix(in srgb, var(--dato-b) 60%, var(--tinta)); }
+.linea.tono-c:not([class*="estado-"]) .trazo { stroke: color-mix(in srgb, var(--dato-c) 60%, var(--tinta)); }
+.linea.tono-d:not([class*="estado-"]) .trazo { stroke: color-mix(in srgb, var(--dato-d) 60%, var(--tinta)); }
+.tono-neutro .cuerpo { fill: var(--superficie-2); }

@@ -1,7 +1,7 @@
 // Textos que comparten todas las estructuras.
 
 export const CONTADORES = {
-	comparaciones: 'Comparaciones', movimientos: 'Movimientos', intercambios: 'Intercambios', enlaces: 'Enlaces cambiados', visitas: 'Nodos visitados',
+	comparaciones: 'Comparaciones', movimientos: 'Movimientos', intercambios: 'Intercambios', enlaces: 'Enlaces cambiados', visitas: 'Visitas',
 	accesos: 'Accesos', rotaciones: 'Rotaciones', colores: 'Cambios de color', sondeos: 'Sondeos', copias: 'Copias', calculos: 'Cálculos', divisiones: 'Divisiones',
 	fusiones: 'Fusiones', saltos: 'Saltos', aristas: 'Aristas revisadas', reservas: 'Reservas de memoria', llamadas: 'Llamadas', lecturas: 'Lecturas de disco'
 };

@@ -81,7 +81,7 @@ export class Escena {
 			const actor = this.actores.get(nueva.clave);
 			actor.desde = { ...actor.val };
 			actor.hasta = numeros(nueva);
-			actor.anterior = vieja.tipo === 'arista' && vieja.a !== nueva.a ? vieja : null;
+			actor.anterior = vieja.tipo === 'arista' && (vieja.a !== nueva.a || vieja.curva !== nueva.curva) ? vieja : null;
 			this.vestir(actor, nueva);
 		}
 		for (const pieza of cambio.entran) {

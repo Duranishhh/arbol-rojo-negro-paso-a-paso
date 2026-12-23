@@ -33,7 +33,7 @@ export class Lapiz {
 			throw new Error(`Dos piezas con el mismo id en la figura: ${clave}`);
 		}
 		const pieza = { tipo, clave, id: String(id), ...props };
-		pieza.estado = props.estado ?? this.estados.get(String(id));
+		pieza.estado = props.estado ?? this.estados.get(String(id).split('/').pop());
 		this.piezas.set(clave, pieza);
 		return pieza;
 	}
@@ -557,7 +557,7 @@ export class Lapiz {
 	 */
 	grafo(vertices, aristas, { dirigido = false, x = 0, y = 0, curva: abierta = 0.2 } = {}) {
 		for (const v of vertices) {
-			this.nodo(v.id, x + v.x, y + v.y, { texto: v.texto, tono: v.tono, pie: v.pie, insignia: v.insignia, estado: v.estado });
+			this.nodo(v.id, x + v.x, y + v.y, { texto: v.texto, tono: v.tono, pie: v.pie, insignia: v.insignia, insigniaEn: v.insigniaEn, insigniaGrande: v.insigniaGrande, estado: v.estado });
 		}
 		const pares = new Map();
 		for (const e of aristas) {

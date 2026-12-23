@@ -87,7 +87,7 @@ export class ArbolBusqueda extends Modelo {
 			// La copia nace sobre el nodo y viaja hasta la salida.
 			this.salida.push({ id: `s${n.id}`, v: n.v, desde: `/${n.id}` });
 			this.contar('visitas');
-			this.paso('recorrer.visita', { nodo: n }, { visitado: vistos, activo: [n] });
+			this.paso(n.izq ? 'recorrer.visita' : 'recorrer.directo', { nodo: n }, { visitado: vistos, activo: [n] });
 			vistos.push(n);
 		}
 		this.paso('recorrer.fin', {}, { visitado: vistos });
@@ -199,12 +199,13 @@ const LADO = { t: '¿Por dónde sigue {valor}?', opciones: ['Por la izquierda', 
 export const textosArbol = {
 	'vacio': { t: 'El árbol está vacío.' },
 	'vaciar': { t: 'Se quitan todos los nodos: la raíz pasa a ser nula.' },
-	'lleno': { t: 'El dibujo admite {maximo} nodos. Elimina alguno para seguir.' },
+	'lleno': { t: 'El dibujo admite {maximo} nodos. Haz sitio antes de añadir otro.' },
 	'bajar.izq': { t: '{valor} es menor que {actual}: seguimos por la izquierda.', pregunta: LADO },
 	'bajar.der': { t: '{valor} no es menor que {actual}: seguimos por la derecha.', pregunta: LADO },
 	'buscar.si': { t: '{nodo} está en el árbol. Comparaciones: {veces}.' },
 	'buscar.no': { t: 'Aquí ya no hay nadie: {valor} no está en el árbol.' },
-	'recorrer.visita': { t: 'Primero todo lo que hay a su izquierda; después, {nodo}.' },
+	'recorrer.directo': { t: 'A la izquierda de {nodo} no hay nadie: le toca a él.' },
+	'recorrer.visita': { t: 'Ya ha salido todo lo que hay a su izquierda: le toca a {nodo}.' },
 	'recorrer.fin': { t: 'Los valores han salido de menor a mayor, sin ordenar nada.' }
 };
 
