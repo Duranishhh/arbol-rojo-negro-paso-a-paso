@@ -216,7 +216,7 @@ export const FAMILIAS = [
 		resumen: 'Poner en fila lo que está revuelto.',
 		estructuras: [
 			{
-				id: 'ordenacion-simple', titulo: 'Inserción, selección y burbuja', nivel: 1, antes: ['arreglo'], pendiente: true,
+				id: 'ordenacion-simple', titulo: 'Inserción, selección y burbuja', nivel: 1, antes: ['arreglo'],
 				resumen: 'Las tres formas más directas, comparadas.',
 				alias: ['insertion sort', 'selection sort', 'bubble sort', 'inserción', 'selección', 'burbuja']
 			},
