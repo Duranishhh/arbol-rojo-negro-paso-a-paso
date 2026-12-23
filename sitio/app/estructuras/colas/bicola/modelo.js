@@ -6,6 +6,10 @@ const SALIDAS_VISIBLES = 10;
 
 const OTRO = { frente: 'final', final: 'frente' };
 
+/** Qué opción es la buena en las preguntas del arreglo, según el extremo que se mueve. */
+const RESPUESTA_AL_ENTRAR = { 'final.vuelta': 1, 'frente.vuelta': 1, frente: 2 };
+const RESPUESTA_AL_SALIR = { frente: 1, final: 2 };
+
 /** Lo que comparten todas: cuatro operaciones, dos por cada extremo. */
 class Bicola extends Modelo {
 	insertarFrente({ valor }) {
@@ -44,7 +48,8 @@ class Bicola extends Modelo {
 
 	describir() {
 		const { valores } = this;
-		return valores.length === 0 ? 'Bicola vacía.' : `Bicola de ${valores.length}, del frente al final: ${valores.join(', ')}.`;
+		const datos = valores.length === 1 ? 'dato' : 'datos';
+		return valores.length === 0 ? 'Bicola vacía.' : `Bicola con ${valores.length} ${datos}, del frente al final: ${valores.join(', ')}.`;
 	}
 }
 
@@ -123,7 +128,7 @@ export class BicolaArreglo extends Bicola {
 		}
 		// Con una sola casilla libre, los dos extremos llevan a la misma y la pregunta sobra.
 		const hayDuda = extremo === 'frente' && posicion !== trasElFinal;
-		this.paso(`arreglo.entrar.${extremo}${daLaVuelta ? '.vuelta' : ''}`, datos, marcas, daLaVuelta || hayDuda ? { respuesta: 0 } : {});
+		this.paso(`arreglo.entrar.${extremo}${daLaVuelta ? '.vuelta' : ''}`, datos, marcas, daLaVuelta || hayDuda ? { respuesta: RESPUESTA_AL_ENTRAR[`${extremo}${daLaVuelta ? '.vuelta' : ''}`] } : {});
 	}
 
 	// ---- Quitar -----------------------------------------------------------------
@@ -162,7 +167,7 @@ export class BicolaArreglo extends Bicola {
 			this.paso('arreglo.salir.sinNadie', { ...datos, extremo }, marcas);
 		}
 		else if (daLaVuelta) {
-			this.paso(`arreglo.salir.${extremo}.vuelta`, datos, marcas, { respuesta: 0 });
+			this.paso(`arreglo.salir.${extremo}.vuelta`, datos, marcas, { respuesta: RESPUESTA_AL_SALIR[extremo] });
 		}
 		else {
 			this.paso(`arreglo.salir.${extremo}`, { ...datos, nuevo }, marcas);
@@ -216,11 +221,7 @@ export class BicolaLista extends Bicola {
 		this.paso('lista.nuevo', { valor: nuevo }, { nuevo: [nuevo] });
 		const vecino = this[extremo];
 		if (!vecino) {
-			this.frente = nuevo;
-			this.final = nuevo;
-			this.contar('enlaces', 2);
-			this.fuera = null;
-			this.paso('lista.entrar.unico', { valor: nuevo }, { nuevo: [nuevo] });
+			this.senalarUnico(nuevo, extremo);
 			return;
 		}
 		nuevo[HACIA_DENTRO[extremo]] = vecino;
@@ -235,6 +236,18 @@ export class BicolaLista extends Bicola {
 		this.paso(`lista.entrar.${extremo}.puntero`, { valor: nuevo }, { nuevo: [nuevo] });
 	}
 
+	/** Con la bicola vacía no hay vecino al que enlazar: los dos punteros van al mismo nodo. */
+	senalarUnico(nuevo, extremo) {
+		const otro = OTRO[extremo];
+		this[extremo] = nuevo;
+		this.contar('enlaces');
+		this.paso('lista.entrar.unico', { valor: nuevo, extremo }, { nuevo: [nuevo] });
+		this[otro] = nuevo;
+		this.contar('enlaces');
+		this.fuera = null;
+		this.paso('lista.entrar.unico.otro', { valor: nuevo, otro }, { nuevo: [nuevo] });
+	}
+
 	quitar(extremo) {
 		const nodo = this[extremo];
 		if (!nodo) {
@@ -245,21 +258,30 @@ export class BicolaLista extends Bicola {
 		this.fuera = { nodo, extremo };
 		this.paso(`sale.${extremo}`, { valor: nodo }, { borrar: [nodo] });
 		if (vecino) {
+			// Con dos nodos, el vecino está en el otro extremo y se llega a él por los dos caminos.
+			const hayDuda = extremo === 'final' && vecino !== this.frente;
 			this[extremo] = vecino;
 			this.contar('enlaces');
-			this.paso(`lista.salir.${extremo}.puntero`, { valor: nodo, vecino }, { borrar: [nodo], activo: [vecino] }, extremo === 'final' ? { respuesta: 0 } : {});
+			this.paso(`lista.salir.${extremo}.puntero`, { valor: nodo, vecino }, { borrar: [nodo], activo: [vecino] }, hayDuda ? { respuesta: 1 } : {});
 			vecino[HACIA_FUERA[extremo]] = null;
 			this.contar('enlaces');
 			this.paso(`lista.salir.${extremo}.suelta`, { valor: nodo, vecino }, { borrar: [nodo], activo: [vecino] });
 		}
 		else {
-			this.frente = null;
-			this.final = null;
-			this.contar('enlaces', 2);
-			this.paso('lista.salir.unico', { valor: nodo }, { borrar: [nodo] });
+			this.soltarUnico(nodo, extremo);
 		}
 		this.fuera = null;
 		this.paso('lista.salir.libera', { valor: { texto: nodo.v } });
+	}
+
+	soltarUnico(nodo, extremo) {
+		const otro = OTRO[extremo];
+		this[extremo] = null;
+		this.contar('enlaces');
+		this.paso('lista.salir.unico', { valor: nodo, extremo }, { borrar: [nodo] });
+		this[otro] = null;
+		this.contar('enlaces');
+		this.paso('lista.salir.unico.otro', { valor: nodo, otro }, { borrar: [nodo] });
 	}
 
 	vaciar() {
@@ -276,12 +298,14 @@ export class BicolaLista extends Bicola {
  * turno de llegada y el lado por el que entró.
  *
  * «enPuerta» son los que están cruzando una puerta: { dato, extremo, sentido }.
+ * «salieron» guarda solo los últimos; «salidas» los cuenta todos.
  */
 class BicolaRestringida extends Bicola {
 	crear() {
 		this.enOrden = [];
 		this.enPuerta = [];
 		this.salieron = [];
+		this.salidas = 0;
 		this.llegadas = 0;
 	}
 
@@ -310,8 +334,9 @@ class BicolaRestringida extends Bicola {
 		else {
 			this.enOrden.push(nuevo);
 		}
+		const hayDuda = extremo === 'frente' && vecino && vecino.v !== nuevo.v;
 		this.contar('movimientos');
-		this.paso(vecino ? `restringida.entrar.${extremo}` : 'restringida.entrar.unico', { valor: nuevo, extremo, vecino }, { nuevo: [nuevo], activo: [`entra.${extremo}`] });
+		this.paso(vecino ? `restringida.entrar.${extremo}` : 'restringida.entrar.unico', { valor: nuevo, extremo, vecino }, { nuevo: [nuevo], activo: [`entra.${extremo}`] }, hayDuda ? { respuesta: 1 } : {});
 	}
 
 	quitar(extremo) {
@@ -323,11 +348,14 @@ class BicolaRestringida extends Bicola {
 			this.paso('vacia');
 			return;
 		}
-		const [primero, ultimo] = [this.enOrden[0], this.enOrden.at(-1)];
 		const dato = this.sacar(extremo);
-		// Si solo queda uno, o valen lo mismo, no hay nada que adivinar.
-		const respuesta = extremo === 'frente' ? 0 : 1;
-		this.paso(this.claveAlSalir(dato, extremo), { valor: dato, primero, ultimo }, { borrar: [dato], activo: [`sale.${extremo}`] }, primero.v !== ultimo.v ? { respuesta } : {});
+		const marcas = { borrar: [dato], activo: [`sale.${extremo}`] };
+		if (this.enOrden.length === 0) {
+			this.paso('restringida.sale.unico', { valor: dato }, marcas);
+		}
+		else {
+			this.contarSalida(dato, extremo, marcas);
+		}
 		this.despedir();
 		const nuevo = extremo === 'frente' ? this.enOrden[0] : this.enOrden.at(-1);
 		this.paso(nuevo ? `restringida.queda.${extremo}` : 'restringida.queda.vacia', { nuevo });
@@ -343,8 +371,14 @@ class BicolaRestringida extends Bicola {
 
 	/** Los de la puerta pasan a la fila de los que ya se fueron. */
 	despedir() {
+		this.salidas += this.enPuerta.length;
 		this.salieron = [...this.salieron, ...this.enPuerta.map(p => p.dato)].slice(-SALIDAS_VISIBLES);
 		this.enPuerta = [];
+	}
+
+	/** Solo se conservan los últimos que salieron: si faltan los primeros, se dice. */
+	get tituloDeSalidas() {
+		return this.salidas > this.salieron.length ? `Los ${this.salieron.length} últimos en salir, en orden` : 'Han salido, en este orden';
 	}
 
 	vaciar() {
@@ -353,8 +387,13 @@ class BicolaRestringida extends Bicola {
 	}
 
 	describir() {
-		const salidas = this.salieron.map(d => d.v);
-		return `${super.describir()} ${salidas.length ? `Han salido, en este orden: ${salidas.join(', ')}.` : 'No ha salido nadie.'}`;
+		const saliendo = this.enPuerta.filter(p => p.sentido === 'sale').map(p => p.dato.v);
+		const fuera = this.salieron.map(d => d.v).join(', ');
+		return [
+			super.describir(),
+			saliendo.length > 0 && `En la puerta de salida: ${saliendo.join(' y ')}.`,
+			fuera ? `${this.tituloDeSalidas}: ${fuera}.` : saliendo.length === 0 && 'Todavía no ha salido nadie.'
+		].filter(Boolean).join(' ');
 	}
 }
 
@@ -364,8 +403,8 @@ export class EntradaRestringida extends BicolaRestringida {
 		return { entra: ['final'], sale: ['frente', 'final'] };
 	}
 
-	claveAlSalir(dato, extremo) {
-		return this.enOrden.length === 0 ? 'restringida.sale.unico' : `entrada.sale.${extremo}`;
+	contarSalida(dato, extremo, marcas) {
+		this.paso(`entrada.sale.${extremo}`, { valor: dato }, marcas, { respuesta: extremo === 'frente' ? 0 : 1 });
 	}
 
 	/** Quita y compara los dos extremos a la vez, hasta que no coincidan o no queden parejas. */
@@ -397,10 +436,7 @@ export class SalidaRestringida extends BicolaRestringida {
 		return { entra: ['frente', 'final'], sale: ['frente'] };
 	}
 
-	claveAlSalir(dato) {
-		if (this.enOrden.length === 0) {
-			return 'restringida.sale.unico';
-		}
-		return dato.extremo === 'frente' ? 'salida.sale.pila' : 'salida.sale.cola';
+	contarSalida(dato, _extremo, marcas) {
+		this.paso(dato.extremo === 'frente' ? 'salida.sale.pila' : 'salida.sale.cola', { valor: dato }, marcas);
 	}
 }

@@ -10,9 +10,9 @@ const FUERA_DEL_ANILLO = 138;
 export function dibujarArreglo(l, m) {
 	l.grupo('anillo', null, g => {
 		dibujarAnillo(g, m);
-		g.rotulo('titulo', -214, -186, 'Como se piensa', { clase: 'titulo', ancla: 'inicio' });
+		g.rotulo('titulo', -214, -176, 'Así se piensa', { clase: 'titulo', ancla: 'inicio' });
 	});
-	l.grupo('arreglo', 'Como se guarda', g => dibujarFila(g, m), { donde: 'derecha', separacion: 28 });
+	l.grupo('arreglo', 'Así se guarda', g => dibujarFila(g, m), { donde: 'derecha', separacion: 28 });
 }
 
 export function dibujarSoloAnillo(l, m) {
@@ -39,11 +39,10 @@ function dibujarAnillo(l, m) {
 		l.puntero(extremo, `borde.${extremo}`, { fijo: true, lado });
 	}
 	if (m.fuera) {
-		// En las esquinas, donde nunca llegan los punteros.
-		const altura = m.fuera.sentido === 'sale' ? 1 : -1;
-		datoFuera(l, m.fuera, SIGNO[m.fuera.extremo] * 192, altura * 130, altura * 33);
+		// En las esquinas de abajo, donde nunca llegan los punteros.
+		datoFuera(l, m.fuera, SIGNO[m.fuera.extremo] * 194, 134, 33);
 	}
-	reservar(l, -214, -182, 214, 182);
+	reservar(l, -218, -176, 218, 176);
 }
 
 /** El lado que mira hacia fuera del anillo en ese punto. */
@@ -57,8 +56,9 @@ function haciaFuera(x, y) {
 function dibujarFila(l, m) {
 	const n = m.casillas.length;
 	const { x1, x2 } = l.fila('a', m.casillas, { w: CELDA });
+	// Sin punta: en una bicola se da la vuelta en los dos sentidos.
 	l.arista('vuelta', `a[${n - 1}]`, 'a[0]', {
-		ruta: 'bajo', puerto: { lado: 'abajo', dx: 14 }, puertoFin: { lado: 'abajo', dx: -14 }, tono: 'tenue'
+		ruta: 'bajo', puerto: { lado: 'abajo', dx: 14 }, puertoFin: { lado: 'abajo', dx: -14 }, tono: 'tenue', flecha: false
 	});
 	l.puntero('frente', `a[${m.frente}]`, { fijo: true });
 	l.puntero('final', `a[${m.final}]`, { fijo: true });
@@ -109,46 +109,49 @@ function senalar(l, nombre, nodo, xNulo) {
 	if (!nodo) {
 		l.nulo(`${nombre}.nulo`, xNulo, 0, { texto: 'nulo' });
 	}
-	l.puntero(nombre, nodo ? nodo.id : `${nombre}.nulo`, { fijo: true });
+	// En el móvil la lista ocupa varios renglones: por debajo del último no pasa ningún enlace.
+	const lado = l.estrecho && nodo && nombre === 'final' ? 'abajo' : 'arriba';
+	l.puntero(nombre, nodo ? nodo.id : `${nombre}.nulo`, { fijo: true, lado });
 }
 
 // ---- Restringidas -------------------------------------------------------------
 
-const PASO = 52;
-const FICHA = { forma: 'caja', w: 44, h: 44 };
-const PASILLO = { ancho: 380, alto: 104 };
-const PUERTA = { ancho: 66, alto: 48, x: 227, y: 28 };
-const X_FUERA = 290;
-const Y_SALIDAS = 132;
+const ALTO_PASILLO = 104;
+const PUERTA = { alto: 48, y: 28 };
+const alturaDe = sentido => (sentido === 'entra' ? -PUERTA.y : PUERTA.y);
 // Algo por encima del centro: debajo de cada dato va su turno.
 const Y_DENTRO = -8;
 
+/** Quien cruza una puerta espera a su lado; en el móvil no hay ancho y se pone encima o debajo. */
+const NORMAL = { lado: 44, paso: 52, pasillo: 380, puerta: 66, borde: 314, techo: -80, salidas: 132, fuera: sentido => [290, alturaDe(sentido)] };
+const ESTRECHO = { lado: 38, paso: 44, pasillo: 320, puerta: 58, borde: 222, techo: -128, salidas: 184, fuera: sentido => [193, sentido === 'entra' ? -108 : 82] };
+
 /** Un pasillo con dos puertas a cada lado: una para entrar y otra para salir. */
 export function dibujarPasillo(l, m) {
-	l.region('pasillo', 0, 0, PASILLO.ancho, PASILLO.alto);
+	const medidas = l.estrecho ? ESTRECHO : NORMAL;
+	l.region('pasillo', 0, 0, medidas.pasillo, ALTO_PASILLO);
 	for (const extremo of ['frente', 'final']) {
-		l.rotulo(`nombre.${extremo}`, SIGNO[extremo] * PUERTA.x, -72, extremo, { clase: 'titulo' });
+		const x = SIGNO[extremo] * ((medidas.pasillo + medidas.puerta) / 2 + 4);
+		l.rotulo(`nombre.${extremo}`, x, -72, extremo, { clase: 'titulo' });
 		for (const sentido of ['entra', 'sale']) {
-			dibujarPuerta(l, extremo, sentido, m.puertas[sentido].includes(extremo));
+			dibujarPuerta(l, medidas, x, extremo, sentido, m.puertas[sentido].includes(extremo));
 		}
 	}
-	m.enOrden.forEach((dato, i) => dibujarDato(l, dato, (i - (m.enOrden.length - 1) / 2) * PASO, Y_DENTRO));
+	m.enOrden.forEach((dato, i) => dibujarDato(l, medidas, dato, (i - (m.enOrden.length - 1) / 2) * medidas.paso, Y_DENTRO));
 	for (const { dato, extremo, sentido } of m.enPuerta) {
-		dibujarDato(l, dato, SIGNO[extremo] * X_FUERA, alturaDe(sentido));
+		const [x, y] = medidas.fuera(sentido);
+		dibujarDato(l, medidas, dato, SIGNO[extremo] * x, y);
 	}
 	l.rotulo('leyenda', 0, -72, 'Debajo de cada uno, su turno de llegada');
-	dibujarSalidas(l, m.salieron);
-	reservar(l, -X_FUERA - 24, -80, X_FUERA + 24, Y_SALIDAS + 44);
+	dibujarSalidas(l, medidas, m);
+	reservar(l, -medidas.borde, medidas.techo, medidas.borde, medidas.salidas + 44);
 }
 
-const alturaDe = sentido => (sentido === 'entra' ? -PUERTA.y : PUERTA.y);
-
 /** Una puerta cerrada se ve tachada; una abierta lleva la flecha de su sentido. */
-function dibujarPuerta(l, extremo, sentido, abierta) {
-	const x = SIGNO[extremo] * PUERTA.x;
+function dibujarPuerta(l, medidas, x, extremo, sentido, abierta) {
 	const y = alturaDe(sentido);
 	const id = `${sentido}.${extremo}`;
-	l.region(id, x, y, PUERTA.ancho, PUERTA.alto, { tono: abierta ? 'normal' : 'tenue' });
+	l.region(id, x, y, medidas.puerta, PUERTA.alto, { tono: abierta ? 'normal' : 'tenue' });
 	l.rotulo(`${id}.nombre`, x, y - 11, abierta ? sentido : 'cerrada');
 	if (abierta) {
 		const haciaDentro = sentido === 'entra' ? 1 : -1;
@@ -161,14 +164,13 @@ function dibujarPuerta(l, extremo, sentido, abierta) {
 	}
 }
 
-function dibujarDato(l, dato, x, y) {
-	l.nodo(dato.id, x, y, { ...FICHA, texto: dato.v, pie: dato.turno && `${dato.turno}.º`, desde: dato.desde });
+function dibujarDato(l, { lado }, dato, x, y) {
+	l.nodo(dato.id, x, y, { forma: 'caja', w: lado, h: lado, texto: dato.v, pie: dato.turno && `${dato.turno}.º`, desde: dato.desde });
 }
 
-function dibujarSalidas(l, salieron) {
-	const x = -X_FUERA - 24;
-	l.rotulo('salidas', x, Y_SALIDAS - 40, salieron.length ? 'Han salido, en este orden' : 'Todavía no ha salido nadie', { clase: 'titulo', ancla: 'inicio' });
-	salieron.forEach((dato, i) => dibujarDato(l, dato, x + 22 + i * PASO, Y_SALIDAS));
+function dibujarSalidas(l, medidas, m) {
+	l.rotulo('salidas', -medidas.borde, medidas.salidas - 40, m.salieron.length > 0 ? m.tituloDeSalidas : 'Aquí se verá quién ha salido, en orden', { clase: 'titulo', ancla: 'inicio' });
+	m.salieron.forEach((dato, i) => dibujarDato(l, medidas, dato, -medidas.borde + medidas.lado / 2 + i * medidas.paso, medidas.salidas));
 }
 
 // ---- Común --------------------------------------------------------------------

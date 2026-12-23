@@ -189,7 +189,7 @@ export const FAMILIAS = [
 				alias: ['queue', 'FIFO', 'encolar', 'desencolar', 'cola circular', 'ring buffer', 'búfer circular', 'circular queue']
 			},
 			{
-				id: 'bicola', titulo: 'Bicola', nivel: 2, antes: ['cola'], pendiente: true,
+				id: 'bicola', titulo: 'Bicola', nivel: 2, antes: ['cola'],
 				resumen: 'Se entra y se sale por los dos extremos.',
 				alias: ['deque', 'cola doble', 'double-ended queue']
 			},

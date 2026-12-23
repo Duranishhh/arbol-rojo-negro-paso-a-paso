@@ -10,11 +10,11 @@ const quitarFrente = (veces = 1) => Array.from({ length: veces }, () => ['quitar
 const quitarFinal = (veces = 1) => Array.from({ length: veces }, () => ['quitarFinal', {}]);
 
 const operaciones = {
-	insertarFrente: { titulo: 'Insertar por el frente', principal: true, frecuencia: 5, campos: [numero()] },
-	insertarFinal: { titulo: 'Insertar por el final', frecuencia: 5, campos: [numero()] },
-	quitarFrente: { titulo: 'Quitar por el frente' },
-	quitarFinal: { titulo: 'Quitar por el final' },
-	mirar: { titulo: 'Mirar los extremos', frecuencia: 2, ayuda: 'Dice quién está en cada extremo, sin sacarlo' },
+	insertarFrente: { titulo: 'Meter al frente', principal: true, frecuencia: 5, campos: [numero()] },
+	insertarFinal: { titulo: 'Meter al final', frecuencia: 5, campos: [numero()] },
+	quitarFrente: { titulo: 'Quitar del frente' },
+	quitarFinal: { titulo: 'Quitar del final' },
+	mirar: { titulo: 'Mirar', frecuencia: 2, ayuda: 'Dice quién está en cada extremo, sin sacarlo' },
 	vaciar: { titulo: 'Vaciar' }
 };
 
@@ -28,6 +28,9 @@ const seguidas = {
 		const n = m.casillas.length;
 		const ocupadas = m.casillas.filter(Boolean).length;
 		const mal = m.casillas.flatMap((d, i) => (Boolean(d) !== ((i - m.frente + n) % n < ocupadas) ? [`a[${i}]`] : []));
+		if (mal.length === 0 && m.final !== (m.frente + ocupadas - 1 + n) % n) {
+			return [`a[${m.final}]`];
+		}
 		return mal.length === 0 || mal;
 	}
 };
@@ -67,7 +70,7 @@ const ordenDeEntrada = texto => ({
 // ---- Costes -------------------------------------------------------------------
 
 const costesDeExtremos = [
-	{ operacion: 'Insertar por un extremo', medio: '1', peor: '1' },
+	{ operacion: 'Meter por un extremo', medio: '1', peor: '1' },
 	{ operacion: 'Quitar por un extremo', medio: '1', peor: '1' },
 	{ operacion: 'Mirar un extremo', medio: '1', peor: '1' },
 	{ operacion: 'Buscar un valor', mejor: '1', medio: 'n', peor: 'n', porque: 'Una bicola no está hecha para esto: habría que mirarlos de uno en uno.' }
@@ -80,6 +83,7 @@ const arreglo = {
 	resumen: 'Sobre un arreglo circular: frente y final avanzan y también retroceden.',
 	modelo: BicolaArreglo,
 	dibujar: dibujarArreglo,
+	vistaMovil: 'anillo',
 	vistas: {
 		ambos: { titulo: 'Anillo y arreglo', dibujar: dibujarArreglo },
 		anillo: { titulo: 'Solo el anillo', dibujar: dibujarSoloAnillo },
@@ -93,8 +97,8 @@ const arreglo = {
 	memoria: 'el arreglo entero desde el principio, y un número más para el contador.',
 	escenarios: [
 		{
-			titulo: 'Entrar por el frente', texto: 'Delante de la posición 0 no hay nada, así que el frente da la vuelta hacia atrás.',
-			preparar: alFinal(20, 30, 40), mostrar: alFrente(10, 5), muestra: ['arreglo.entrar.frente.vuelta', 'arreglo.entrar.frente', 'arreglo.guarda.frente']
+			titulo: 'Entrar por el frente', texto: 'El frente retrocede una casilla para cada uno. Cuando delante no quedan más, da la vuelta.',
+			preparar: [...alFinal(9, 20, 30, 40), ...quitarFrente()], mostrar: alFrente(10, 8), muestra: ['arreglo.entrar.frente.vuelta', 'arreglo.entrar.frente', 'arreglo.guarda.frente']
 		},
 		{
 			titulo: 'Quitar por el final', texto: 'Una cola no lo permite. Aquí el final retrocede una casilla.',
@@ -102,15 +106,15 @@ const arreglo = {
 		},
 		{
 			titulo: 'El final da la vuelta hacia atrás', texto: 'El último está en la posición 0 y su vecino, en la otra punta del arreglo.',
-			preparar: [...alFinal(1, 2, 3, 4, 5, 6), ...quitarFrente(3), ...alFinal(7)], mostrar: quitarFinal(), muestra: ['arreglo.salir.final.vuelta']
+			preparar: [...alFinal(11, 12, 13, 14, 15, 16), ...quitarFrente(3), ...alFinal(17)], mostrar: quitarFinal(), muestra: ['arreglo.salir.final.vuelta']
 		},
 		{
 			titulo: 'Llenarla por los dos lados', texto: 'Las casillas son de los dos extremos: cuando se acaban, no entra nadie por ninguno.', parametros: { capacidad: 5 },
-			preparar: [...alFinal(30, 40), ...alFrente(20)], mostrar: [...alFrente(10), ...alFinal(50), ...alFrente(5)], muestra: ['arreglo.cuenta.llena', 'arreglo.llena']
+			preparar: [...alFinal(30, 40), ...alFrente(20)], mostrar: [...alFrente(10), ...alFinal(50), ...alFrente(8)], muestra: ['arreglo.cuenta.llena', 'arreglo.llena']
 		},
 		{
 			titulo: 'De pila y de cola', texto: 'Cuatro llegaron en orden. Por el final sale el más reciente; por el frente, el más antiguo.',
-			preparar: alFinal(1, 2, 3, 4), mostrar: [...quitarFinal(), ...quitarFrente()], muestra: ['sale.final', 'sale.frente', 'arreglo.salir.frente']
+			preparar: alFinal(11, 22, 33, 44), mostrar: [...quitarFinal(), ...quitarFrente()], muestra: ['sale.final', 'sale.frente', 'arreglo.salir.frente']
 		}
 	],
 	retos: [
@@ -156,8 +160,8 @@ const lista = {
 			preparar: alFinal(5, 11, 8, 17), mostrar: [...quitarFrente(), ...quitarFinal()], muestra: ['lista.salir.frente.puntero', 'lista.salir.final.puntero']
 		},
 		{
-			titulo: 'El primero en entrar y el último en salir', texto: 'Con un solo nodo, los dos punteros cambian a la vez.',
-			mostrar: [...alFrente(18), ...quitarFinal()], muestra: ['lista.entrar.unico', 'lista.salir.unico']
+			titulo: 'Un solo nodo', texto: 'Es el primero y el último: hay que cambiar los dos punteros al entrar y otra vez al salir.',
+			mostrar: [...alFrente(18), ...quitarFinal()], muestra: ['lista.entrar.unico', 'lista.entrar.unico.otro', 'lista.salir.unico', 'lista.salir.unico.otro']
 		}
 	],
 	retos: [
@@ -187,8 +191,8 @@ const entradaRestringida = {
 	estados: ['activo', 'comparando', 'nuevo', 'borrar', 'encontrado', 'error'],
 	operaciones: {
 		...operaciones,
-		insertarFrente: { titulo: 'Insertar por el frente', frecuencia: 1, campos: [numero()], ayuda: 'Prueba: esa puerta está cerrada' },
-		insertarFinal: { titulo: 'Insertar por el final', principal: true, frecuencia: 9, campos: [numero()] },
+		insertarFrente: { titulo: 'Meter al frente', frecuencia: 1, campos: [numero()], ayuda: 'Prueba: esa puerta está cerrada' },
+		insertarFinal: { titulo: 'Meter al final', principal: true, frecuencia: 9, campos: [numero()] },
 		capicua: { titulo: '¿Es capicúa?', frecuencia: 2, ayuda: 'Vacía la bicola comparando sus dos extremos' }
 	},
 	reglas: [ordenDeEntrada('Del frente al final están en el orden en que llegaron.')],
@@ -229,7 +233,7 @@ const entradaRestringida = {
 	casosLimite: [
 		[...quitarFrente(), ...quitarFinal(), ['mirar', {}], ['capicua', {}], ...alFrente(4), ...alFinal(1), ['mirar', {}], ...quitarFrente(), ...alFinal(2), ...quitarFinal()],
 		[...alFinal(1, 2, 3, 4, 5, 6, 7, 8), ...quitarFinal(3), ...quitarFrente(4), ['vaciar', {}]],
-		[...alFinal(6, 9, 9, 6), ['capicua', {}], ...alFinal(5), ['capicua', {}]]
+		[...alFinal(6, 9, 9, 6), ['capicua', {}], ...alFinal(5), ['capicua', {}], ...alFinal(7), ['capicua', {}]]
 	]
 };
 
@@ -241,8 +245,8 @@ const salidaRestringida = {
 	estados: ['activo', 'nuevo', 'borrar', 'encontrado', 'error'],
 	operaciones: {
 		...operaciones,
-		quitarFrente: { titulo: 'Quitar por el frente', frecuencia: 7 },
-		quitarFinal: { titulo: 'Quitar por el final', frecuencia: 1, ayuda: 'Prueba: esa puerta está cerrada' }
+		quitarFrente: { titulo: 'Quitar del frente', frecuencia: 7 },
+		quitarFinal: { titulo: 'Quitar del final', frecuencia: 1, ayuda: 'Prueba: esa puerta está cerrada' }
 	},
 	reglas: [ordenDeEntrada('Delante van los que entraron por el frente, el más reciente primero. Detrás, los que entraron por el final, por orden de llegada.')],
 	escenarios: [
