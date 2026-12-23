@@ -613,7 +613,7 @@ export const FAMILIAS = [
 				alias: ['skew heap']
 			},
 			{
-				id: 'monticulo-binomial', titulo: 'Montículo binomial', nivel: 3, antes: ['monticulo'], pendiente: true,
+				id: 'monticulo-binomial', titulo: 'Montículo binomial', nivel: 3, antes: ['monticulo'],
 				resumen: 'Un bosque que suma como los números binarios.',
 				alias: ['binomial heap', 'cola binomial', 'binomial queue', 'fusionable']
 			},
