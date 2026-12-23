@@ -457,7 +457,7 @@ export const FAMILIAS = [
 				alias: ['cartesian tree']
 			},
 			{
-				id: 'equilibrar-todo', titulo: 'Equilibrar de una vez', nivel: 3, antes: ['rotaciones'], pendiente: true,
+				id: 'equilibrar-todo', titulo: 'Equilibrar de una vez', nivel: 3, antes: ['rotaciones'],
 				resumen: 'Enderezar un árbol torcido con giros y sin memoria extra.',
 				alias: ['DSW', 'Day-Stout-Warren', 'balanceo global']
 			},
