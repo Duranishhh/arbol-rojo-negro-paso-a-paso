@@ -110,7 +110,8 @@ export function trazar(arista, origen, cajaO, destino, cajaD, avance = 1) {
 		const a = puerto(origen, cajaO, arista.puerto);
 		const b = puerto(destino, cajaD, arista.puertoFin, margen);
 		const s = Math.sign(b[1] - a[1]) || 1;
-		const m = cajaO.y + s * (cajaO.h / 2 + 24);
+		// Los dos carriles van pegados al renglón de arriba: así queda sitio para los punteros del de abajo.
+		const m = s > 0 ? cajaO.y + cajaO.h / 2 + 18 : cajaD.y + cajaD.h / 2 + 30;
 		const r = Math.min(REDONDEO, Math.abs(b[0] - a[0]) / 2, Math.abs(m - a[1]) / 2);
 		const h = Math.sign(b[0] - a[0]) || 1;
 		return {

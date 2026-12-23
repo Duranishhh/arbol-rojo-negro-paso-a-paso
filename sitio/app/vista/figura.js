@@ -21,6 +21,8 @@ export class Lapiz {
 		this.estados = estados;
 		// Pantalla estrecha: las filas largas se parten.
 		this.estrecho = estrecho;
+		// En qué renglón cae cada nodo de una lista partida, para que los punteros no tapen los enlaces que bajan.
+		this.partidas = new Map();
 		this.prefijo = prefijo;
 		this.piezas = new Map();
 	}
@@ -418,7 +420,13 @@ export class Lapiz {
 		const poner = (n, cx, cy) => this.ficha(n.id, cx, cy, { campos: campos(n), tono: tono?.(n), pie: pie?.(n), desde: n.desde });
 		const sx = v => x + (derechaAIzquierda ? total / 2 - v : v - total / 2);
 
-		nodos.forEach(n => poner(n, sx(centros.get(n.id)), alturas[renglon.get(n.id)]));
+		nodos.forEach((n, i) => {
+			const r = renglon.get(n.id);
+			poner(n, sx(centros.get(n.id)), alturas[r]);
+			if (renglones > 1) {
+				this.partidas.set(this.claveDe(n.id), { ultimo: r === renglones - 1, abre: r > 0 && renglon.get(nodos[i - 1].id) !== r });
+			}
+		});
 		const porSitio = new Map();
 		sueltos.forEach(({ nodo, junto }) => {
 			if (orden.has(nodo.id)) {
@@ -629,12 +637,16 @@ export class Lapiz {
 				this.apuntarSector(p, d, ocupados);
 				continue;
 			}
+			const partida = this.partidas.get(p.a);
+			if (partida && !partida.ultimo && p.lado === 'abajo') {
+				p.lado = 'arriba';
+			}
 			const sitio = `${p.a}|${p.lado}`;
 			const previos = ocupados.get(sitio) || 0;
 			const margen = 20 + (p.lado === 'abajo' && (d.indice || d.pie) && (d.ladoIndice ?? 'abajo') === 'abajo' ? 18 : 0);
 			if (p.lado === 'arriba' || p.lado === 'abajo') {
 				const s = p.lado === 'arriba' ? -1 : 1;
-				p.x = d.x;
+				p.x = partida?.abre && p.lado === 'arriba' ? d.x + p.w / 2 + 2 : d.x;
 				p.y = d.y + s * (d.h / 2 + margen + p.h / 2 + previos * (p.h + 4));
 				ocupados.set(sitio, previos + 1);
 			}
