@@ -598,7 +598,7 @@ export const FAMILIAS = [
 				alias: ['tournament tree', 'winner tree', 'loser tree', 'perdedores']
 			},
 			{
-				id: 'monticulo-min-max', titulo: 'Montículo mín-máx', nivel: 3, antes: ['monticulo'], pendiente: true,
+				id: 'monticulo-min-max', titulo: 'Montículo mín-máx', nivel: 3, antes: ['monticulo'],
 				resumen: 'El menor y el mayor, los dos a mano.',
 				alias: ['min-max heap', 'deap', 'interval heap', 'doble extremo']
 			},
