@@ -36,7 +36,7 @@ export function leerAcciones(escrito, operaciones, modelo) {
 					return false;
 				}
 			}
-			// Los límites que dependen del estado se comprueban al ejecutar.
+			// Los límites que dependen del estado los comprueba cabe(), al ejecutar.
 			const libre = campo.tipo === 'elemento' ? { valor: crudo } : leerCampo({ ...campo, max: typeof campo.max === 'function' ? 999 : campo.max }, crudo, modelo);
 			args[campo.nombre] = libre.valor;
 			return !libre.error;
@@ -46,4 +46,10 @@ export function leerAcciones(escrito, operaciones, modelo) {
 		}
 	}
 	return acciones;
+}
+
+/** ¿Están los números dentro de lo que admite la estructura en este momento? Un enlace se puede escribir a mano. */
+export function cabe(op, args, modelo) {
+	const limite = v => (typeof v === 'function' ? v(modelo) : v);
+	return (op?.campos || []).filter(c => c.tipo === 'numero').every(c => !(args[c.nombre] < limite(c.min)) && !(args[c.nombre] > limite(c.max)));
 }

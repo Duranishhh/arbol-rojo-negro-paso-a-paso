@@ -77,19 +77,24 @@ export class Sesion {
 	 * Hace varias operaciones de golpe y se coloca al principio de la que se
 	 * quiere enseñar. Las anteriores quedan hechas y las siguientes, en cola.
 	 */
-	ejecutarVarias(acciones, primera = 0) {
+	/** admite(operación, argumentos, modelo) descarta las que en ese momento no se pueden hacer. */
+	ejecutarVarias(acciones, primera = 0, admite = () => true) {
+		let hechas = 0;
 		for (const [nombre, args] of acciones) {
+			if (!admite(this.variante.operaciones[nombre], args || {}, this.modelo)) {
+				continue;
+			}
 			this.registrar(nombre, args || {});
 			this.operacion = this.historial.length - 1;
 			this.paso = 1;
+			hechas++;
 		}
-		if (acciones.length > 0) {
-			const base = this.historial.length - acciones.length;
-			if (primera >= acciones.length) {
+		if (hechas > 0) {
+			if (primera >= hechas) {
 				this.paso = this.traza.length;
 			}
 			else {
-				this.operacion = base + primera;
+				this.operacion = this.historial.length - hechas + primera;
 				this.paso = 1;
 			}
 		}

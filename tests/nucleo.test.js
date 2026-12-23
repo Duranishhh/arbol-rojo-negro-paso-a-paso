@@ -4,7 +4,7 @@ import { crearAzar, sortear } from '../sitio/app/nucleo/azar.js';
 import { Modelo } from '../sitio/app/nucleo/modelo.js';
 import { definir, leerCampo, proponerCampo, numero, posicion, lista, opcion } from '../sitio/app/nucleo/definir.js';
 import { trocear, rellenar, mostrar, resumir, enumerar } from '../sitio/app/nucleo/textos.js';
-import { escribirAcciones, leerAcciones } from '../sitio/app/nucleo/enlace.js';
+import { escribirAcciones, leerAcciones, cabe } from '../sitio/app/nucleo/enlace.js';
 import { Sesion } from '../sitio/app/nucleo/sesion.js';
 
 class Bolsa extends Modelo {
@@ -195,4 +195,12 @@ test('«y» y «o» cambian delante de su mismo sonido', () => {
 	assert.deepEqual(['8', '80', '11', '110', '7'].map(b => con('6 o {b}', b)), ['6 u 8', '6 u 80', '6 u 11', '6 o 110', '6 o 7']);
 	assert.equal(enumerar([3, 5, 8]), '3, 5 y 8');
 	assert.equal(enumerar(['G', 'H', 'I']), 'G, H e I');
+});
+
+test('un enlace escrito a mano no puede pedir una posición que no existe', () => {
+	const operaciones = { mirar: { campos: [posicion(m => m.datos.length - 1)] } };
+	const modelo = { datos: [7, 8, 9] };
+	const pedir = n => cabe(operaciones.mirar, leerAcciones(`mirar~${n}`, operaciones, modelo)[0][1], modelo);
+	assert.deepEqual([0, 2, 3, 50].map(pedir), [true, true, false, false]);
+	assert.equal(cabe({}, {}, modelo), true);
 });

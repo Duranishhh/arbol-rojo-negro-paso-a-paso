@@ -5,7 +5,7 @@ import { encabezado, direccion } from '../ui/encabezado.js';
 import { Laboratorio } from '../ui/laboratorio.js';
 import { Panel } from '../ui/panel.js';
 import { Sesion } from '../nucleo/sesion.js';
-import { leerAcciones, escribirAcciones } from '../nucleo/enlace.js';
+import { leerAcciones, escribirAcciones, cabe } from '../nucleo/enlace.js';
 import { fichaDe, familiaDe, vecinas, cargarEstructura } from '../estructuras/catalogo.js';
 import { NIVELES } from '../textos-comunes.js';
 import { anotar, guardar } from '../ui/preferencias.js';
@@ -147,9 +147,9 @@ async function montar() {
 	try {
 		if (recibidas.length > 0) {
 			sesion.empezar(sesion.idVariante, crudos);
-			sesion.ejecutarVarias(recibidas, recibidas.length - 1);
+			sesion.ejecutarVarias(recibidas, recibidas.length - 1, cabe);
 		}
-		else {
+		if (sesion.historial.length === 0) {
 			const n = Number(parametros.get('n')) || 0;
 			cargar(sesion.variante.escenarios[n] || sesion.variante.escenarios[0]);
 		}

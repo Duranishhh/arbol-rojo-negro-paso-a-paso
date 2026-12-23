@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Sesion } from '../../sitio/app/nucleo/sesion.js';
 import { proponerCampo } from '../../sitio/app/nucleo/definir.js';
-import { escribirAcciones, leerAcciones } from '../../sitio/app/nucleo/enlace.js';
+import { escribirAcciones, leerAcciones, cabe } from '../../sitio/app/nucleo/enlace.js';
 import { crearAzar } from '../../sitio/app/nucleo/azar.js';
 import { rellenar } from '../../sitio/app/nucleo/textos.js';
 import { COSTES } from '../../sitio/app/textos-comunes.js';
@@ -216,7 +216,7 @@ function seRepite(estructura, idVariante, donde) {
 	const otra = new Sesion(estructura, { variante: idVariante, parametros: sesion.parametros });
 	const leidas = leerAcciones(escribirAcciones(sesion.acciones, operaciones), operaciones, otra.modelo);
 	assert.deepEqual(leidas, sesion.acciones, `${donde}: un enlace compartido no conserva las operaciones`);
-	otra.ejecutarVarias(leidas, Infinity);
+	otra.ejecutarVarias(leidas, Infinity, cabe);
 	assert.deepEqual(otra.modelo.fotografiar(), final, `${donde}: abrir un enlace no llega al mismo estado`);
 }
 
