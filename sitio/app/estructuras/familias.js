@@ -702,7 +702,7 @@ export const FAMILIAS = [
 		resumen: 'Preguntar por un tramo sin recorrerlo.',
 		estructuras: [
 			{
-				id: 'raiz-cuadrada', titulo: 'Bloques de raíz cuadrada', nivel: 2, antes: ['sumas-prefijas'], pendiente: true,
+				id: 'raiz-cuadrada', titulo: 'Bloques de raíz cuadrada', nivel: 2, antes: ['sumas-prefijas'],
 				resumen: 'Un resumen por cada bloque de casillas.',
 				alias: ['sqrt decomposition', 'descomposición en raíz']
 			},
