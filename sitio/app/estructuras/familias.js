@@ -120,7 +120,7 @@ export const FAMILIAS = [
 				alias: ['multilist', 'lista multienlazada', 'lista ortogonal']
 			},
 			{
-				id: 'lista-generalizada', titulo: 'Lista generalizada', nivel: 3, antes: ['lista-simple', 'recursion'], pendiente: true,
+				id: 'lista-generalizada', titulo: 'Lista generalizada', nivel: 3, antes: ['lista-simple', 'recursion'],
 				resumen: 'Listas que contienen listas.',
 				alias: ['generalized list', 'lista de listas', 'sublistas']
 			},
