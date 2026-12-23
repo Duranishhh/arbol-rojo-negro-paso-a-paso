@@ -432,7 +432,7 @@ export const FAMILIAS = [
 				alias: ['tree rotation', 'rotación', 'simple', 'doble']
 			},
 			{
-				id: 'arbol-expresion', titulo: 'Árbol de expresión', nivel: 2, antes: ['recorridos', 'expresiones'], pendiente: true,
+				id: 'arbol-expresion', titulo: 'Árbol de expresión', nivel: 2, antes: ['recorridos', 'expresiones'],
 				resumen: 'Una cuenta convertida en dibujo.',
 				alias: ['expression tree', 'árbol sintáctico']
 			},
