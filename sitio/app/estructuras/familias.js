@@ -556,7 +556,7 @@ export const FAMILIAS = [
 				alias: ['B-tree', 'índice']
 			},
 			{
-				id: 'arbol-b-mas', titulo: 'Árbol B+', nivel: 2, antes: ['arbol-b'], pendiente: true,
+				id: 'arbol-b-mas', titulo: 'Árbol B+', nivel: 2, antes: ['arbol-b'],
 				resumen: 'Todos los datos abajo y enlazados.',
 				alias: ['B+ tree', 'base de datos']
 			},
