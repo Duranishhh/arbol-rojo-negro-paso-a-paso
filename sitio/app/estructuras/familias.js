@@ -901,7 +901,7 @@ export const FAMILIAS = [
 				alias: ['bipartite matching', 'Hopcroft-Karp']
 			},
 			{
-				id: 'euleriano', titulo: 'Camino euleriano', nivel: 2, antes: ['grafo', 'pila'], pendiente: true,
+				id: 'euleriano', titulo: 'Camino euleriano', nivel: 2, antes: ['grafo', 'pila'],
 				resumen: 'Pasar por todas las aristas una sola vez.',
 				alias: ['eulerian path', 'Hierholzer', 'Fleury', 'Königsberg']
 			},
