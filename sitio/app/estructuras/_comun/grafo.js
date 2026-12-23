@@ -203,7 +203,7 @@ export const textosGrafo = {
 	'grafo.lleno': { t: 'Con {maximo} vértices el dibujo ya está lleno.' },
 	'grafo.vertice': { t: 'Se añade el vértice {vertice}. De momento no está unido a nadie.' },
 	'grafo.noEsta': { t: 'El vértice {vertice} no está en el grafo.' },
-	'grafo.quitar': { t: 'Quitamos {vertice} y todas las aristas que llegaban hasta él: {cuantas}.' },
+	'grafo.quitar': { t: 'Quitamos {vertice}. Aristas que se van con él: {cuantas}.' },
 	'grafo.quitado': { t: '{vertice} ya no está. Vértices que quedan: {vertices}. Aristas: {aristas}.' },
 	'grafo.arista': { t: 'Una arista une {de} con {a}: ahora son vecinos.' },
 	'grafo.yaUnidos': { t: '{de} y {a} ya estaban unidos: no se añade otra arista.' },
