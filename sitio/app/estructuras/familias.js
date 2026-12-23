@@ -11,7 +11,7 @@ export const FAMILIAS = [
 		resumen: 'Las piezas con las que se construye todo lo demás.',
 		estructuras: [
 			{
-				id: 'memoria', titulo: 'Memoria, nodos y punteros', nivel: 1, antes: [], pendiente: true,
+				id: 'memoria', titulo: 'Memoria, nodos y punteros', nivel: 1, antes: [],
 				resumen: 'Qué es una casilla, qué es un enlace y qué pasa cuando se pierde.',
 				alias: ['pointer', 'puntero', 'referencia', 'memoria dinámica', 'heap memory', 'apuntador']
 			},
