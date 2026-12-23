@@ -938,7 +938,7 @@ export const FAMILIAS = [
 				alias: ['HAMT', 'hash array mapped trie']
 			},
 			{
-				id: 'arbol-merkle', titulo: 'Árbol de Merkle', nivel: 2, antes: ['arbol-binario', 'funciones-hash'], pendiente: true,
+				id: 'arbol-merkle', titulo: 'Árbol de Merkle', nivel: 2, antes: ['arbol-binario', 'funciones-hash'],
 				resumen: 'Un solo resumen vigila todos los datos.',
 				alias: ['merkle tree', 'hash tree', 'blockchain', 'git']
 			},
