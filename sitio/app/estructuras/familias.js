@@ -933,7 +933,7 @@ export const FAMILIAS = [
 				alias: ['persistent tree', 'path copying', 'copia de camino']
 			},
 			{
-				id: 'hamt', titulo: 'Trie de hash', nivel: 3, antes: ['trie', 'funciones-hash'], pendiente: true,
+				id: 'hamt', titulo: 'Trie de hash', nivel: 3, antes: ['trie', 'funciones-hash'],
 				resumen: 'El diccionario de los lenguajes funcionales.',
 				alias: ['HAMT', 'hash array mapped trie']
 			},
