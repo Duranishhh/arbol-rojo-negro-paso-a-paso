@@ -717,7 +717,7 @@ export const FAMILIAS = [
 				alias: ['segment tree', 'lazy propagation', 'propagación perezosa']
 			},
 			{
-				id: 'tabla-potencias', titulo: 'Tabla de potencias de dos', nivel: 2, antes: ['arreglo-ordenado'], pendiente: true,
+				id: 'tabla-potencias', titulo: 'Tabla de potencias de dos', nivel: 2, antes: ['arreglo-ordenado'],
 				resumen: 'Dos trozos que se solapan y ya está el mínimo.',
 				alias: ['sparse table', 'RMQ', 'mínimo en rango']
 			},
