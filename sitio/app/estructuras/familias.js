@@ -886,7 +886,7 @@ export const FAMILIAS = [
 				alias: ['SCC', 'Kosaraju', 'Tarjan']
 			},
 			{
-				id: 'articulacion', titulo: 'Puntos de articulación y puentes', nivel: 3, antes: ['profundidad'], pendiente: true,
+				id: 'articulacion', titulo: 'Puntos de articulación y puentes', nivel: 3, antes: ['profundidad'],
 				resumen: 'Lo que, si falla, parte la red.',
 				alias: ['articulation points', 'bridges', 'biconexas']
 			},
