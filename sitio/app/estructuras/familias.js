@@ -293,7 +293,7 @@ export const FAMILIAS = [
 				alias: ['hopscotch hashing']
 			},
 			{
-				id: 'hash-fusionado', titulo: 'Hash fusionado', nivel: 3, antes: ['hash-encadenado', 'hash-abierto'], pendiente: true,
+				id: 'hash-fusionado', titulo: 'Hash fusionado', nivel: 3, antes: ['hash-encadenado', 'hash-abierto'],
 				resumen: 'Cadenas que viven dentro de la propia tabla.',
 				alias: ['coalesced hashing', 'encadenamiento fusionado']
 			},
