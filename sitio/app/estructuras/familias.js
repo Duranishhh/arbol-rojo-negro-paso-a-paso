@@ -529,7 +529,7 @@ export const FAMILIAS = [
 				alias: ['order statistic tree', 'k-ésimo', 'rango']
 			},
 			{
-				id: 'arbol-intervalos', titulo: 'Árbol de intervalos', nivel: 3, antes: ['avl'], pendiente: true,
+				id: 'arbol-intervalos', titulo: 'Árbol de intervalos', nivel: 3, antes: ['avl'],
 				resumen: 'Qué citas se solapan con esta.',
 				alias: ['interval tree', 'solapamiento']
 			}
