@@ -125,7 +125,7 @@ export const FAMILIAS = [
 				alias: ['generalized list', 'lista de listas', 'sublistas']
 			},
 			{
-				id: 'lista-xor', titulo: 'Lista enlazada XOR', nivel: 3, antes: ['lista-doble'], pendiente: true,
+				id: 'lista-xor', titulo: 'Lista enlazada XOR', nivel: 3, antes: ['lista-doble'],
 				resumen: 'Dos direcciones guardadas en el sitio de una.',
 				alias: ['xor linked list']
 			},
