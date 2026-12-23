@@ -427,7 +427,7 @@ export const FAMILIAS = [
 				alias: ['BST', 'binary search tree', 'ABB']
 			},
 			{
-				id: 'rotaciones', titulo: 'Giros de un árbol', nivel: 2, antes: ['abb'], pendiente: true,
+				id: 'rotaciones', titulo: 'Giros de un árbol', nivel: 2, antes: ['abb'],
 				resumen: 'Cambiar la forma sin cambiar el orden.',
 				alias: ['tree rotation', 'rotación', 'simple', 'doble']
 			},
