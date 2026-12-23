@@ -861,7 +861,7 @@ export const FAMILIAS = [
 				alias: ['A star', 'heurística']
 			},
 			{
-				id: 'caminos-dag', titulo: 'Caminos sin ciclos y ruta crítica', nivel: 3, antes: ['orden-topologico'], pendiente: true,
+				id: 'caminos-dag', titulo: 'Caminos sin ciclos y ruta crítica', nivel: 3, antes: ['orden-topologico'],
 				resumen: 'El camino más corto, y el más largo, siguiendo el orden.',
 				alias: ['DAG shortest path', 'CPM', 'PERT', 'ruta crítica']
 			},
