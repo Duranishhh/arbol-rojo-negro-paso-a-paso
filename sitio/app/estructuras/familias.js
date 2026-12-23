@@ -665,7 +665,7 @@ export const FAMILIAS = [
 				alias: ['rope', 'cadena']
 			},
 			{
-				id: 'aho-corasick', titulo: 'Autómata de Aho-Corasick', nivel: 3, antes: ['trie', 'busqueda-patron'], pendiente: true,
+				id: 'aho-corasick', titulo: 'Autómata de Aho-Corasick', nivel: 3, antes: ['trie', 'busqueda-patron'],
 				resumen: 'Muchas palabras a la vez en una sola pasada.',
 				alias: ['aho-corasick', 'enlaces de fallo']
 			},
