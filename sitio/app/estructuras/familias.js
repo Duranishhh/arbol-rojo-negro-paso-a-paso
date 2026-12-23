@@ -16,7 +16,7 @@ export const FAMILIAS = [
 				alias: ['pointer', 'puntero', 'referencia', 'memoria dinámica', 'heap memory', 'apuntador']
 			},
 			{
-				id: 'costes', titulo: 'Cuánto cuesta una operación', nivel: 1, antes: [], pendiente: true,
+				id: 'costes', titulo: 'Cuánto cuesta una operación', nivel: 1, antes: [],
 				resumen: 'El mismo problema con diez datos y con mil: qué crece y qué no.',
 				alias: ['complejidad', 'big o', 'notación asintótica', 'eficiencia', 'O(n)']
 			},
