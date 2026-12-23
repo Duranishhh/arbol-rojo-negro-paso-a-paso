@@ -167,7 +167,7 @@ export const FAMILIAS = [
 				alias: ['min stack', 'pila de mínimos']
 			},
 			{
-				id: 'dos-pilas', titulo: 'Dos pilas en un arreglo', nivel: 2, antes: ['pila'], pendiente: true,
+				id: 'dos-pilas', titulo: 'Dos pilas en un arreglo', nivel: 2, antes: ['pila'],
 				resumen: 'Crecen una hacia la otra y comparten el hueco.',
 				alias: ['two stacks', 'multiple stacks', 'varias pilas']
 			},
