@@ -132,7 +132,7 @@ El lienzo es apaisado, más o menos 2 de ancho por 1 de alto. Lo auxiliar suele 
 
 ## 4. La guía
 
-`idea` (una frase que cualquiera entienda), `analogia`, `partes` `[[nombre, explicación]]`, `costes` `[{ operacion, mejor?, medio, peor, porque? }]`, `memoria`, `usos`, `evitar`, `errores`. Costes admitidos: `1`, `1 amortizado`, `α(n)`, `log log n`, `log n`, `log n amortizado`, `log² n`, `√n`, `n`, `n log n`, `n√n`, `n²`, `n³`, `2ⁿ`, `n!`; para palabras, `largo`; para grafos, `grado`, `V + A`, `(V + A) log V`, `A log A`, `V²`, `V³`, `V·A`; para listados, `k` y `log n + k`. Si los costes cambian entre variantes, van en `costes` de cada variante.
+`idea` (una frase que cualquiera entienda), `analogia`, `partes` `[[nombre, explicación]]`, `costes` `[{ operacion, mejor?, medio, peor, porque? }]`, `memoria`, `usos`, `evitar`, `errores`. Costes admitidos: `1`, `1 amortizado`, `α(n)`, `log log n`, `log n`, `log n amortizado`, `log² n`, `√n`, `n`, `n log n`, `n√n`, `n²`, `n³`, `2ⁿ`, `n!`; para palabras, `largo`; para grafos, `grado`, `V + A`, `(V + A) log V`, `A log A`, `V²`, `A²`, `V³`, `V·A`; para listados, `k` y `log n + k`. Si los costes cambian entre variantes, van en `costes` de cada variante.
 
 ## 5. La definición
 
