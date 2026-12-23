@@ -417,7 +417,7 @@ export const FAMILIAS = [
 				alias: ['binary tree', 'completo', 'lleno', 'perfecto', 'degenerado']
 			},
 			{
-				id: 'recorridos', titulo: 'Recorridos de un árbol', nivel: 1, antes: ['arbol-binario', 'recursion', 'cola'], pendiente: true,
+				id: 'recorridos', titulo: 'Recorridos de un árbol', nivel: 1, antes: ['arbol-binario', 'recursion', 'cola'],
 				resumen: 'Los mismos nodos en cuatro órdenes distintos.',
 				alias: ['tree traversal', 'preorden', 'inorden', 'postorden', 'por niveles', 'level order']
 			},
