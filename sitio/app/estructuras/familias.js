@@ -754,7 +754,7 @@ export const FAMILIAS = [
 		resumen: 'Ordenar cosas que tienen sitio, no turno.',
 		estructuras: [
 			{
-				id: 'arbol-kd', titulo: 'Árbol k-d', nivel: 2, antes: ['abb'], pendiente: true,
+				id: 'arbol-kd', titulo: 'Árbol k-d', nivel: 2, antes: ['abb'],
 				resumen: 'Cortar el plano alternando horizontal y vertical.',
 				alias: ['k-d tree', 'vecino más cercano', 'nearest neighbor']
 			},
