@@ -841,7 +841,7 @@ export const FAMILIAS = [
 				alias: ['minimum spanning tree', 'MST', 'árbol de expansión mínima']
 			},
 			{
-				id: 'boruvka', titulo: 'Borůvka', nivel: 3, antes: ['kruskal'], pendiente: true,
+				id: 'boruvka', titulo: 'Borůvka', nivel: 3, antes: ['kruskal'],
 				resumen: 'Cada grupo elige a la vez su salida más barata.',
 				alias: ['sollin', 'MST']
 			},
