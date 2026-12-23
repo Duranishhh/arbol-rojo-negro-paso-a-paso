@@ -43,7 +43,7 @@ export const FAMILIAS = [
 				alias: ['binary search', 'búsqueda binaria', 'búsqueda lineal', 'interpolación', 'búsqueda exponencial', 'búsqueda por saltos']
 			},
 			{
-				id: 'arreglo-dinamico', titulo: 'Arreglo dinámico', nivel: 2, antes: ['arreglo', 'costes'], pendiente: true,
+				id: 'arreglo-dinamico', titulo: 'Arreglo dinámico', nivel: 2, antes: ['arreglo', 'costes'],
 				resumen: 'Cuando se llena, se muda a otro el doble de grande.',
 				alias: ['dynamic array', 'vector', 'ArrayList', 'lista dinámica', 'redimensionar', 'amortizado']
 			},
