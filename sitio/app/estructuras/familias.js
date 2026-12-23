@@ -330,7 +330,7 @@ export const FAMILIAS = [
 		resumen: 'Saber si algo está, cuántos hay o qué conviene olvidar.',
 		estructuras: [
 			{
-				id: 'conjunto', titulo: 'Conjunto', nivel: 1, antes: ['hash-encadenado', 'arreglo-ordenado'], pendiente: true,
+				id: 'conjunto', titulo: 'Conjunto', nivel: 1, antes: ['hash-encadenado', 'arreglo-ordenado'],
 				resumen: 'Sin repetidos: unir, cruzar y restar.',
 				alias: ['set', 'unión', 'intersección', 'diferencia', 'multiconjunto']
 			},
