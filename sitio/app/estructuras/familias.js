@@ -360,7 +360,7 @@ export const FAMILIAS = [
 				alias: ['LFU cache', 'frecuencia']
 			},
 			{
-				id: 'filtro-bloom', titulo: 'Filtro de Bloom', nivel: 2, antes: ['funciones-hash', 'arreglo-bits'], pendiente: true,
+				id: 'filtro-bloom', titulo: 'Filtro de Bloom', nivel: 2, antes: ['funciones-hash', 'arreglo-bits'],
 				resumen: 'Dice «seguro que no» o «puede que sí».',
 				alias: ['bloom filter', 'counting bloom']
 			},
