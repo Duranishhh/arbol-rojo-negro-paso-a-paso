@@ -742,7 +742,7 @@ export const FAMILIAS = [
 				alias: ['vEB tree']
 			},
 			{
-				id: 'trie-rapido', titulo: 'Trie rápido de números', nivel: 3, antes: ['trie', 'funciones-hash'], pendiente: true,
+				id: 'trie-rapido', titulo: 'Trie rápido de números', nivel: 3, antes: ['trie', 'funciones-hash'],
 				resumen: 'Búsqueda binaria sobre los niveles de un trie.',
 				alias: ['x-fast trie', 'y-fast trie']
 			}
