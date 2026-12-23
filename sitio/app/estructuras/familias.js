@@ -943,7 +943,7 @@ export const FAMILIAS = [
 				alias: ['merkle tree', 'hash tree', 'blockchain', 'git']
 			},
 			{
-				id: 'memoria-dinamica', titulo: 'Repartir memoria', nivel: 3, antes: ['lista-simple', 'memoria'], pendiente: true,
+				id: 'memoria-dinamica', titulo: 'Repartir memoria', nivel: 3, antes: ['lista-simple', 'memoria'],
 				resumen: 'Buscar un hueco del tamaño justo.',
 				alias: ['malloc', 'first fit', 'best fit', 'buddy', 'fragmentación']
 			},
