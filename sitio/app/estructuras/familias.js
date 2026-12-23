@@ -769,7 +769,7 @@ export const FAMILIAS = [
 				alias: ['octree']
 			},
 			{
-				id: 'arbol-r', titulo: 'Árbol R', nivel: 3, antes: ['arbol-b', 'arbol-cuadrantes'], pendiente: true,
+				id: 'arbol-r', titulo: 'Árbol R', nivel: 3, antes: ['arbol-b', 'arbol-cuadrantes'],
 				resumen: 'Cajas que contienen cajas.',
 				alias: ['R-tree', 'mapas', 'rectángulos']
 			},
