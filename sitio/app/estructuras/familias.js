@@ -811,7 +811,7 @@ export const FAMILIAS = [
 				alias: ['cycle detection']
 			},
 			{
-				id: 'orden-topologico', titulo: 'Orden topológico', nivel: 2, antes: ['anchura', 'profundidad'], pendiente: true,
+				id: 'orden-topologico', titulo: 'Orden topológico', nivel: 2, antes: ['anchura', 'profundidad'],
 				resumen: 'Qué tarea va antes, si unas dependen de otras.',
 				alias: ['topological sort', 'Kahn', 'DAG']
 			},
