@@ -928,7 +928,7 @@ export const FAMILIAS = [
 				alias: ['persistent list', 'immutable', 'inmutable']
 			},
 			{
-				id: 'arbol-persistente', titulo: 'Árbol persistente', nivel: 3, antes: ['abb', 'lista-persistente'], pendiente: true,
+				id: 'arbol-persistente', titulo: 'Árbol persistente', nivel: 3, antes: ['abb', 'lista-persistente'],
 				resumen: 'Solo se copia el camino que cambia.',
 				alias: ['persistent tree', 'path copying', 'copia de camino']
 			},
