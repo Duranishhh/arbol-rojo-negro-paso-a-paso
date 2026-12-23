@@ -263,7 +263,7 @@ export const FAMILIAS = [
 				alias: ['hash table', 'separate chaining', 'dispersión abierta', 'hash map', 'diccionario']
 			},
 			{
-				id: 'hash-abierto', titulo: 'Tabla hash con sondeo', nivel: 2, antes: ['funciones-hash'], pendiente: true,
+				id: 'hash-abierto', titulo: 'Tabla hash con sondeo', nivel: 2, antes: ['funciones-hash'],
 				resumen: 'Si la casilla está ocupada, se busca otra.',
 				alias: ['open addressing', 'linear probing', 'quadratic probing', 'double hashing', 'sondeo lineal', 'cuadrático', 'doble hash']
 			},
