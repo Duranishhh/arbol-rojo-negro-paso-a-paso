@@ -489,7 +489,7 @@ export const FAMILIAS = [
 				alias: ['splay tree', 'árbol splay']
 			},
 			{
-				id: 'treap', titulo: 'Treap', nivel: 3, antes: ['rotaciones', 'monticulo'], pendiente: true,
+				id: 'treap', titulo: 'Treap', nivel: 3, antes: ['rotaciones', 'monticulo'],
 				resumen: 'Un sorteo mantiene el equilibrio.',
 				alias: ['treap', 'árbol montículo aleatorio']
 			},
