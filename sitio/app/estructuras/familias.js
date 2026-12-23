@@ -130,7 +130,7 @@ export const FAMILIAS = [
 				alias: ['xor linked list']
 			},
 			{
-				id: 'lista-saltos', titulo: 'Lista por saltos', nivel: 3, antes: ['lista-ordenada'], pendiente: true,
+				id: 'lista-saltos', titulo: 'Lista por saltos', nivel: 3, antes: ['lista-ordenada'],
 				resumen: 'Carriles rápidos por encima de una lista ordenada.',
 				alias: ['skip list', 'lista de saltos']
 			}
