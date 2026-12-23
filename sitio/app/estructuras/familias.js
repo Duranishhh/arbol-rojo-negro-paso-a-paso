@@ -313,7 +313,7 @@ export const FAMILIAS = [
 				alias: ['extendible hashing', 'directorio']
 			},
 			{
-				id: 'hash-lineal', titulo: 'Hash lineal de Litwin', nivel: 3, antes: ['hash-extensible'], pendiente: true,
+				id: 'hash-lineal', titulo: 'Hash lineal de Litwin', nivel: 3, antes: ['hash-extensible'],
 				resumen: 'Crece cubeta a cubeta, por turno.',
 				alias: ['linear hashing', 'Litwin']
 			},
