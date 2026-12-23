@@ -640,7 +640,7 @@ export const FAMILIAS = [
 		resumen: 'Buscar, completar y comprimir palabras.',
 		estructuras: [
 			{
-				id: 'busqueda-patron', titulo: 'Buscar una palabra en un texto', nivel: 2, antes: ['arreglo'], pendiente: true,
+				id: 'busqueda-patron', titulo: 'Buscar una palabra en un texto', nivel: 2, antes: ['arreglo'],
 				resumen: 'Fallar enseña cuánto se puede saltar.',
 				alias: ['string matching', 'KMP', 'Knuth-Morris-Pratt', 'Boyer-Moore', 'Rabin-Karp']
 			},
