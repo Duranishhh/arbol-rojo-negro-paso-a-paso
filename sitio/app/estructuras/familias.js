@@ -722,7 +722,7 @@ export const FAMILIAS = [
 				alias: ['sparse table', 'RMQ', 'mínimo en rango']
 			},
 			{
-				id: 'arbol-wavelet', titulo: 'Árbol wavelet', nivel: 3, antes: ['segmentos'], pendiente: true,
+				id: 'arbol-wavelet', titulo: 'Árbol wavelet', nivel: 3, antes: ['segmentos'],
 				resumen: '¿Cuál es el tercero más pequeño de este tramo?',
 				alias: ['wavelet tree']
 			},
