@@ -774,7 +774,7 @@ export const FAMILIAS = [
 				alias: ['R-tree', 'mapas', 'rectángulos']
 			},
 			{
-				id: 'arbol-bsp', titulo: 'Partición binaria del espacio', nivel: 3, antes: ['arbol-kd'], pendiente: true,
+				id: 'arbol-bsp', titulo: 'Partición binaria del espacio', nivel: 3, antes: ['arbol-kd'],
 				resumen: 'Qué se dibuja delante y qué detrás.',
 				alias: ['BSP tree', 'pintor']
 			}
