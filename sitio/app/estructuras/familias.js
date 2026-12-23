@@ -881,7 +881,7 @@ export const FAMILIAS = [
 				alias: ['transitive closure', 'Warshall']
 			},
 			{
-				id: 'fuertemente-conexas', titulo: 'Componentes fuertemente conexas', nivel: 3, antes: ['profundidad'], pendiente: true,
+				id: 'fuertemente-conexas', titulo: 'Componentes fuertemente conexas', nivel: 3, antes: ['profundidad'],
 				resumen: 'Grupos en los que se puede ir y volver.',
 				alias: ['SCC', 'Kosaraju', 'Tarjan']
 			},
