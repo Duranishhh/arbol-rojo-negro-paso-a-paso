@@ -103,8 +103,10 @@ export const DIBUJOS = {
 			partes.push(texto(p.mono ? 'mono' : 'dato', p.texto));
 		}
 		if (p.esquina !== undefined) {
-			const t = texto('mono esquina', p.esquina, -p.h / 2 + 9);
-			t.setAttribute('x', -p.w / 2 + 5);
+			// Con anillo, un poco más adentro para que no lo tape.
+			const dentro = p.estado ? 4 : 0;
+			const t = texto('mono esquina', p.esquina, -p.h / 2 + 9 + dentro);
+			t.setAttribute('x', -p.w / 2 + 5 + dentro);
 			partes.push(t);
 		}
 		if (p.indice !== undefined) {
