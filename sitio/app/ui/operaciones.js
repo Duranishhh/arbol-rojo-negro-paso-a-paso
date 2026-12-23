@@ -87,8 +87,8 @@ export class Operaciones {
 			if (campo.tipo === 'opcion' || campo.tipo === 'elemento') {
 				control = h('select.campo', { name: campo.nombre }, opcionesDe(campo, m).map(([v, rotulo]) => h('option', { value: String(v) }, rotulo)));
 				// Dos elementos seguidos no salen iguales: unir A con A no tiene sentido.
-				if (campo.nombre in juntos) {
-					control.value = String(juntos[campo.nombre]);
+				if (campo.nombre in juntos || campo.proponer) {
+					control.value = String(juntos[campo.nombre] ?? campo.proponer(m, this.azar));
 				}
 				else if (campo.tipo === 'elemento' && control.options.length > 0) {
 					control.selectedIndex = Math.min(elementos++, control.options.length - 1);
