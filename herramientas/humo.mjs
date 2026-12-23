@@ -45,7 +45,7 @@ try {
 finally {
 	await navegador.cerrar();
 }
-console.log(`${estructuras.length} estructuras, ${revisados} ejemplos vistos en Chrome.`);
+console.log(`${estructuras.length} estructuras, ${revisados} ejemplos vistos en el navegador.`);
 if (fallos.length) {
 	console.log(`\n${fallos.length} páginas con errores:\n${fallos.join('\n')}`);
 	process.exitCode = 1;

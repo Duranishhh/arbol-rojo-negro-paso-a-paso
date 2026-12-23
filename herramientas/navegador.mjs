@@ -1,4 +1,5 @@
-// Conduce un Chrome sin ventana por su protocolo de depuración, sin dependencias.
+// Conduce sin ventana un navegador de la familia de Chrome (Brave, Chrome, Chromium
+// o Edge), por su protocolo de depuración y sin dependencias.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -6,14 +7,22 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { crearServidor } from './servir.mjs';
 
+// Por orden de preferencia: Brave es el que menos memoria gasta y Edge, el que más.
 const CANDIDATOS = [
-	process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-	'/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+	process.env.NAVEGADOR, 'C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+	'/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+	'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', '/usr/bin/microsoft-edge'
+];
+
+/** Lo que un navegador trae y estas pruebas no usan. Sin ello ocupa menos de la mitad. */
+const LIGERO = [
+	'--no-default-browser-check', '--disable-extensions', '--disable-sync', '--disable-background-networking', '--disable-component-update',
+	'--disable-default-apps', '--disable-gpu', '--mute-audio', '--renderer-process-limit=1', '--disable-features=Translate,MediaRouter,OptimizationHints'
 ];
 
 const espera = ms => new Promise(listo => setTimeout(listo, ms));
 
-const MAX_NAVEGADORES = 3;
+const MAX_NAVEGADORES = 2;
 
 const vive = pid => {
 	try {
@@ -25,7 +34,7 @@ const vive = pid => {
 	}
 };
 
-/** Como mucho tres Chrome a la vez en todo el equipo; los demás esperan turno. */
+/** Como mucho dos navegadores a la vez en todo el equipo; los demás esperan turno. */
 async function pedirTurno() {
 	for (let i = 0; ; i++) {
 		const turno = path.join(os.tmpdir(), `edpp-turno-${i % MAX_NAVEGADORES}`);
@@ -61,14 +70,14 @@ async function pedirTurno() {
 export async function abrirNavegador(carpeta = fileURLToPath(new URL('../sitio', import.meta.url))) {
 	const ejecutable = CANDIDATOS.find(c => c && fs.existsSync(c));
 	if (!ejecutable) {
-		throw new Error('No encuentro Chrome. Indica su ruta en la variable de entorno CHROME.');
+		throw new Error('No encuentro Brave, Chrome ni Edge. Indica la ruta de uno en la variable de entorno NAVEGADOR.');
 	}
 	const soltarTurno = await pedirTurno();
 	const servidor = crearServidor(carpeta);
 	await new Promise(listo => servidor.listen(0, '127.0.0.1', listo));
 	const base = `http://127.0.0.1:${servidor.address().port}/`;
 	const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'edpp-'));
-	const chrome = spawn(ejecutable, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${perfil}`, '--no-first-run', '--hide-scrollbars', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+	const chrome = spawn(ejecutable, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${perfil}`, '--no-first-run', '--hide-scrollbars', ...LIGERO, ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 	const direccion = await new Promise((listo, fallo) => {
 		let salida = '';
 		chrome.stderr.on('data', d => {
@@ -77,7 +86,7 @@ export async function abrirNavegador(carpeta = fileURLToPath(new URL('../sitio',
 			if (m) { listo(m[0]); }
 		});
 		chrome.on('error', fallo);
-		setTimeout(() => fallo(new Error('Chrome no arranca: ' + salida)), 20000).unref();
+		setTimeout(() => fallo(new Error('El navegador no arranca: ' + salida)), 20000).unref();
 	});
 	const puerto = new URL(direccion).port;
 	const mando = new WebSocket(direccion);

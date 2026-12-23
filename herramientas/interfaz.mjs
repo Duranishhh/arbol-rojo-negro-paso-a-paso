@@ -113,7 +113,7 @@ const pruebas = {
 	async 'el enlace compartido repite las operaciones'(p) {
 		await p.ir('estructura.html?e=lista-doble&s=insertarFinal~4_insertarFinal~-9_insertarEn~7~1');
 		assert.equal(await p.evaluar('laboratorio.sesion.historial.length'), 3);
-		assert.match(await p.evaluar('laboratorio.sesion.traza.at(-1).descripcion'), /4, 7, -9/);
+		assert.match(await p.evaluar('laboratorio.sesion.traza.at(-1).descripcion'), /4, 7, −9/);
 	},
 
 	async 'cambiar de variante cambia operaciones, ejemplos y dirección'(p) {

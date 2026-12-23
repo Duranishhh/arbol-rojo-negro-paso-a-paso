@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { abrirNavegador } from './navegador.mjs';
 
-// Si la salida se corta (por ejemplo, con head), se sigue hasta cerrar Chrome.
+// Si la salida se corta (por ejemplo, con head), se sigue hasta cerrar el navegador.
 process.stdout.on('error', () => {});
 
 const [id, ...resto] = process.argv.slice(2);
@@ -73,7 +73,7 @@ try {
 					const f = document.createElement('p');
 					f.style.cssText = 'padding:7px 10px 9px;font-size:15px;line-height:1.35;min-height:52px';
 					const rotas = c.reglas.filter(r => !r.cumple).length;
-					f.textContent = c.rotulo + '. ' + (t.caso ? '[' + t.caso + '] ' : '') + rellenar(t.t, c.datos) + (c.respuesta !== undefined ? ' (se puede predecir)' : '') + (rotas ? ' (' + rotas + ' regla rota)' : '');
+					f.textContent = c.rotulo + '. ' + (t.caso ? '[' + t.caso + '] ' : '') + rellenar(t.t, c.datos) + (c.respuesta !== undefined ? ' (se puede predecir)' : '') + (rotas ? ' (reglas rotas: ' + rotas + ')' : '');
 					d.append(l, f);
 					m.append(d);
 					const e = new Escena(l, {}, 0);

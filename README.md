@@ -45,7 +45,7 @@ modelo  →  sesión  →  figura  →  motor  →  página
 | [`sitio/app/motor/`](sitio/app/motor/) | Compara dos figuras y anima la diferencia, en SVG |
 | [`sitio/app/ui/`](sitio/app/ui/) y [`paginas/`](sitio/app/paginas/) | El laboratorio, la portada, el comparador y la guía visual |
 | [`tests/`](tests/) | La batería que pasa toda estructura y las pruebas propias de cada una |
-| [`herramientas/`](herramientas/) | Servidor local, capturas, pruebas en Chrome y publicación |
+| [`herramientas/`](herramientas/) | Servidor local, capturas, pruebas en el navegador y publicación |
 
 La idea central es que **cada paso guarda un dibujo completo**. Avanzar, retroceder o cambiar de vista es ir a otra figura, y el motor deduce qué piezas se mueven, cuáles entran y cuáles salen. Quien escribe una estructura nunca anima nada: solo describe cómo está todo en ese momento.
 
@@ -57,7 +57,7 @@ Está explicado, con ejemplos, en [`docs/nueva-estructura.md`](docs/nueva-estruc
 
 ```bash
 node --test                      # lógica, dibujo y textos de todas las estructuras
-node herramientas/humo.mjs       # cada ejemplo, en Chrome
+node herramientas/humo.mjs       # cada ejemplo, en el navegador
 node herramientas/interfaz.mjs   # la página, usada como lo haría un alumno
 ```
 
