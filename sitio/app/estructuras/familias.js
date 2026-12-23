@@ -655,7 +655,7 @@ export const FAMILIAS = [
 				alias: ['radix tree', 'patricia', 'compressed trie', 'árbol radix']
 			},
 			{
-				id: 'arbol-ternario', titulo: 'Árbol ternario de búsqueda', nivel: 2, antes: ['trie', 'abb'], pendiente: true,
+				id: 'arbol-ternario', titulo: 'Árbol ternario de búsqueda', nivel: 2, antes: ['trie', 'abb'],
 				resumen: 'Un trie en el que cada letra tiene tres salidas.',
 				alias: ['ternary search tree', 'TST']
 			},
