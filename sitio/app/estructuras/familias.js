@@ -303,7 +303,7 @@ export const FAMILIAS = [
 				alias: ['swiss table', 'abseil', 'flat hash map']
 			},
 			{
-				id: 'hash-perfecto', titulo: 'Hash perfecto', nivel: 3, antes: ['hash-encadenado'], pendiente: true,
+				id: 'hash-perfecto', titulo: 'Hash perfecto', nivel: 3, antes: ['hash-encadenado'],
 				resumen: 'Ni una colisión, si las claves se conocen antes.',
 				alias: ['perfect hashing', 'FKS']
 			},
