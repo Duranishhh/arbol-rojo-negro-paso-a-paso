@@ -519,7 +519,7 @@ export const FAMILIAS = [
 				alias: ['weak AVL', 'rank-balanced tree']
 			},
 			{
-				id: 'arbol-cremallera', titulo: 'Árbol cremallera', nivel: 3, antes: ['treap', 'lista-saltos'], pendiente: true,
+				id: 'arbol-cremallera', titulo: 'Árbol cremallera', nivel: 3, antes: ['treap', 'lista-saltos'],
 				resumen: 'Se inserta partiendo el camino como una cremallera.',
 				alias: ['zip tree']
 			},
