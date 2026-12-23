@@ -786,7 +786,7 @@ export const FAMILIAS = [
 		resumen: 'Cosas y relaciones entre ellas.',
 		estructuras: [
 			{
-				id: 'grafo', titulo: 'Grafo y sus representaciones', nivel: 1, antes: ['matriz', 'lista-simple'], pendiente: true,
+				id: 'grafo', titulo: 'Grafo y sus representaciones', nivel: 1, antes: ['matriz', 'lista-simple'],
 				resumen: 'El mismo grafo en dibujo, matriz y listas.',
 				alias: ['graph', 'matriz de adyacencia', 'lista de adyacencia', 'adjacency', 'incidencia', 'lista de aristas']
 			},
