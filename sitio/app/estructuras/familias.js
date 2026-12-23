@@ -68,7 +68,7 @@ export const FAMILIAS = [
 				alias: ['sparse matrix', 'CSR', 'COO', 'listas cruzadas']
 			},
 			{
-				id: 'editor-texto', titulo: 'Búfer de hueco y tabla de piezas', nivel: 3, antes: ['arreglo-dinamico'], pendiente: true,
+				id: 'editor-texto', titulo: 'Búfer de hueco y tabla de piezas', nivel: 3, antes: ['arreglo-dinamico'],
 				resumen: 'Cómo escribe un editor sin mover el documento entero.',
 				alias: ['gap buffer', 'piece table', 'editor de texto']
 			}
