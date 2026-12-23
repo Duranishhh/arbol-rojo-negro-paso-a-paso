@@ -583,7 +583,7 @@ export const FAMILIAS = [
 				alias: ['heap', 'cola de prioridad', 'priority queue', 'heapsort', 'montón']
 			},
 			{
-				id: 'monticulo-d', titulo: 'Montículo d-ario', nivel: 2, antes: ['monticulo'], pendiente: true,
+				id: 'monticulo-d', titulo: 'Montículo d-ario', nivel: 2, antes: ['monticulo'],
 				resumen: 'Más hijos por nodo, menos niveles.',
 				alias: ['d-ary heap']
 			},
