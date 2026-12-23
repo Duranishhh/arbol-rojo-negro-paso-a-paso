@@ -102,7 +102,7 @@ Disposiciones ya hechas (en `sitio/app/vista/figura.js`, donde están todas las 
 
 Piezas sueltas: `nodo`, `casilla`, `valor`, `ficha`, `arista`, `nulo`, `puntero`, `rotulo`, `tramo`, `ancla`, `region`, `linea`, `circulo`, `barra`, `sector`.
 
-Un grupo con `donde: 'aqui'` se queda en sus coordenadas, y con `mismosIds: true` sus datos pueden viajar hacia fuera. Los enlaces por fuera y los arcos ya cuentan para el encuadre. Más opciones útiles: `casilla` admite `esquina` (un rótulo pequeño dentro); las aristas, los tonos `a`, `b`, `c`, `d` para distinguir clases de enlace; `l.reserva(id, x, y, w, h)` guarda sitio invisible para que el encuadre no salte entre pasos; la insignia de un nodo admite `insigniaEn: 'arriba-der'` (o cualquier esquina) e `insigniaGrande`; un enlace puede ir por fuera con `ruta: 'bajo' | 'sobre' | 'izq' | 'der'`; `l.cubetas` acepta `sig` y `primero` para dibujar los enlaces reales. En un anillo, un puntero sin `lado` se coloca solo por fuera.
+Un grupo con `donde: 'aqui'` se queda en sus coordenadas, y con `mismosIds: true` sus datos pueden viajar hacia fuera. Los enlaces por fuera y los arcos ya cuentan para el encuadre. Una pieza con `desde: 'id'` nace encima de otra de su grupo, y con `desde: '/grupo/id'`, de cualquiera. Más opciones útiles: `valor` admite `exacto: true` (no se ensancha con el texto) y el tono `neutro` (con fondo gris); `casilla` admite `esquina` (un rótulo pequeño dentro); las aristas, los tonos `a`, `b`, `c`, `d` para distinguir clases de enlace; `l.reserva(id, x, y, w, h)` guarda sitio invisible para que el encuadre no salte entre pasos; la insignia de un nodo admite `insigniaEn: 'arriba-der'` (o cualquier esquina) e `insigniaGrande`; un enlace puede ir por fuera con `ruta: 'bajo' | 'sobre' | 'izq' | 'der'`; `l.cubetas` acepta `sig` y `primero` para dibujar los enlaces reales. En un anillo, un puntero sin `lado` se coloca solo por fuera.
 
 Los punteros con nombre se colocan solos: `l.puntero('cabeza', n.id, { fijo: true })` si es de la estructura; sin `fijo` si es una variable de la operación. Con destino `null` no se dibuja.
 
@@ -172,7 +172,7 @@ export default definir({
 
 Cada variante puede tener también sus propios `estados`, `costes`, `memoria` y `contadores`.
 
-Si hay dos zonas en paralelo, en el móvil quedan pequeñas: ofrece una vista con una sola y ponla en `vistaMovil`.
+Si hay dos zonas en paralelo, en el móvil quedan pequeñas: ofrece una vista con una sola y ponla en `vistaMovil`, o mira `l.estrecho` (cierto por debajo de 720 px) para colocarlas de otra manera. `l.lista` ya se parte sola en renglones.
 
 Para grafos con pesos, `_comun/grafo.js` admite `static conPeso = true` en la clase (con `textosPeso` en los textos), `static ejemplos = {…}` para grafos propios, y `operacionesEditar({ conPeso: true, minimo: -9 })` para pesos negativos.
 
