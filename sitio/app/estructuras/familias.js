@@ -566,7 +566,7 @@ export const FAMILIAS = [
 				alias: ['B* tree']
 			},
 			{
-				id: 'arbol-lsm', titulo: 'Árbol LSM', nivel: 3, antes: ['arreglo-ordenado', 'filtro-bloom'], pendiente: true,
+				id: 'arbol-lsm', titulo: 'Árbol LSM', nivel: 3, antes: ['arreglo-ordenado', 'filtro-bloom'],
 				resumen: 'Escribir deprisa y ordenar después.',
 				alias: ['LSM tree', 'log-structured merge', 'compactación']
 			}
