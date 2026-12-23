@@ -308,7 +308,7 @@ export const FAMILIAS = [
 				alias: ['perfect hashing', 'FKS']
 			},
 			{
-				id: 'hash-extensible', titulo: 'Hash extensible', nivel: 3, antes: ['hash-cubetas'], pendiente: true,
+				id: 'hash-extensible', titulo: 'Hash extensible', nivel: 3, antes: ['hash-cubetas'],
 				resumen: 'La tabla crece dividiendo una sola página.',
 				alias: ['extendible hashing', 'directorio']
 			},
