@@ -764,7 +764,7 @@ export const FAMILIAS = [
 				alias: ['quadtree', 'cuadtree']
 			},
 			{
-				id: 'arbol-octantes', titulo: 'Árbol de octantes', nivel: 3, antes: ['arbol-cuadrantes'], pendiente: true,
+				id: 'arbol-octantes', titulo: 'Árbol de octantes', nivel: 3, antes: ['arbol-cuadrantes'],
 				resumen: 'Lo mismo, en tres dimensiones.',
 				alias: ['octree']
 			},
