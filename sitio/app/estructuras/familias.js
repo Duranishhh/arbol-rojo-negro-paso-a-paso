@@ -442,7 +442,7 @@ export const FAMILIAS = [
 				alias: ['tree reconstruction', 'preorden e inorden']
 			},
 			{
-				id: 'huffman', titulo: 'Árbol de Huffman', nivel: 2, antes: ['arbol-binario', 'monticulo'], pendiente: true,
+				id: 'huffman', titulo: 'Árbol de Huffman', nivel: 2, antes: ['arbol-binario', 'monticulo'],
 				resumen: 'Lo frecuente, en pocos bits.',
 				alias: ['huffman coding', 'compresión', 'código']
 			},
