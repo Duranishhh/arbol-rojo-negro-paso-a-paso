@@ -660,7 +660,7 @@ export const FAMILIAS = [
 				alias: ['ternary search tree', 'TST']
 			},
 			{
-				id: 'rope', titulo: 'Cuerda', nivel: 3, antes: ['arbol-binario'], pendiente: true,
+				id: 'rope', titulo: 'Cuerda', nivel: 3, antes: ['arbol-binario'],
 				resumen: 'Un texto enorme repartido en un árbol.',
 				alias: ['rope', 'cadena']
 			},
