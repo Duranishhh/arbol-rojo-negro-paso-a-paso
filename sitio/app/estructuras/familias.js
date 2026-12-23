@@ -645,7 +645,7 @@ export const FAMILIAS = [
 				alias: ['string matching', 'KMP', 'Knuth-Morris-Pratt', 'Boyer-Moore', 'Rabin-Karp']
 			},
 			{
-				id: 'trie', titulo: 'Trie', nivel: 1, antes: ['arbol-general'], pendiente: true,
+				id: 'trie', titulo: 'Trie', nivel: 1, antes: ['arbol-general'],
 				resumen: 'Las palabras que empiezan igual comparten camino.',
 				alias: ['trie', 'árbol de prefijos', 'prefix tree', 'autocompletar']
 			},
