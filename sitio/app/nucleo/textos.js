@@ -15,11 +15,22 @@ export function resumir(dato) {
 			return { texto: mostrar(dato.v), id: dato.id };
 		}
 		if (Array.isArray(dato)) {
-			return { texto: dato.map(d => resumir(d).texto).join(', ') };
+			return { texto: enumerar(dato) };
 		}
 		throw new Error('Dato sin texto en un paso: ' + JSON.stringify(dato));
 	}
 	return { texto: mostrar(dato) };
+}
+
+/** «8, 7 y 3», como se diría en voz alta. Admite números, textos y datos del modelo. */
+export function enumerar(lista) {
+	const partes = lista.map(d => resumir(d).texto);
+	if (partes.length < 2) {
+		return partes.join('');
+	}
+	// Delante del sonido i se dice «e»: «Ana e Inés».
+	const nexo = /^h?[ií](?![aeou])/i.test(partes.at(-1)) ? 'e' : 'y';
+	return `${partes.slice(0, -1).join(', ')} ${nexo} ${partes.at(-1)}`;
 }
 
 /** Número o texto tal y como se lee en español. */

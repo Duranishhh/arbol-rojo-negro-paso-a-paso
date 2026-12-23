@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import simple from '../../sitio/app/estructuras/listas/lista-simple/index.js';
 import { Sesion } from '../../sitio/app/nucleo/sesion.js';
-import { rellenar } from '../../sitio/app/nucleo/textos.js';
+import { rellenar, enumerar } from '../../sitio/app/nucleo/textos.js';
 import { Lapiz } from '../../sitio/app/vista/figura.js';
 import { alAzar } from '../kit/bateria.js';
 
@@ -187,7 +187,7 @@ test('en mal orden se pierde justo lo que iba detrás, y el nodo nuevo se señal
 		assert.deepEqual(valores(m), lista, 'al terminar queda como estaba');
 		const { sesion } = hacer('cabeza', [...llenar(...lista), ['insertarMal', { valor: 25, posicion }]]);
 		const cuadro = sesion.traza.find(c => c.clave === 'mal.perdidos');
-		assert.equal(cuadro.datos.perdidos.texto, lista.slice(posicion).join(', '));
+		assert.equal(cuadro.datos.perdidos.texto, enumerar(lista.slice(posicion)));
 		assert.ok(cuadro.reglas.every(r => !r.cumple), 'se ven rotas las dos reglas');
 	});
 });

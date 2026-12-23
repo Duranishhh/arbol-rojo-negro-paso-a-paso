@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import dijkstra from '../../sitio/app/estructuras/grafos/dijkstra/index.js';
 import { Sesion } from '../../sitio/app/nucleo/sesion.js';
 import { alAzar } from '../kit/bateria.js';
+import { enumerar } from '../../sitio/app/nucleo/textos.js';
 
 const SEMILLAS = 24;
 
@@ -156,8 +157,8 @@ test('cambiar un peso y repetir cambia el resultado', () => {
 test('una distancia falsa no se confunde con una que baja sin fin', () => {
 	const sesion = sesionCon('negativos', {}, ['agregarVertice'], ['agregarVertice'],
 		['conectar', { de: 'A', a: 'E', peso: 1 }], ['conectar', { de: 'E', a: 'F', peso: -3 }], ['conectar', { de: 'F', a: 'E', peso: 1 }], ['recorrer', { origen: 'A' }]);
-	assert.equal(nombrados(sesion, 'negativo.falso'), 'B, D');
-	assert.equal(nombrados(sesion, 'negativo.sinFin'), 'E, F');
+	assert.equal(nombrados(sesion, 'negativo.falso'), 'B y D');
+	assert.equal(nombrados(sesion, 'negativo.sinFin'), 'E y F');
 });
 
 test('la respuesta correcta de cada pregunta es lo que ocurre después', () => {
@@ -207,8 +208,8 @@ test('con pesos negativos avisa justo cuando se equivoca, y dice lo que miden de
 			assert.deepEqual(Object.keys(m.propuestas).sort(), falsas, contexto);
 			falsas.forEach(v => assert.equal(m.propuestas[v].v, real[v], `${contexto}: distancia real de ${v}`));
 			assert.equal(paso.at(-1) === 'negativo.sinFin', falsas.some(v => real[v] === -Infinity), contexto);
-			assert.equal(nombrados(sesion, 'negativo.sinFin'), falsas.filter(v => real[v] === -Infinity).join(', '), `${contexto}: a quién le falta el camino más corto`);
-			assert.equal(nombrados(sesion, 'negativo.falso'), falsas.filter(v => real[v] !== -Infinity).join(', '), `${contexto}: a quién se le da una distancia falsa`);
+			assert.equal(nombrados(sesion, 'negativo.sinFin'), enumerar(falsas.filter(v => real[v] === -Infinity)), `${contexto}: a quién le falta el camino más corto`);
+			assert.equal(nombrados(sesion, 'negativo.falso'), enumerar(falsas.filter(v => real[v] !== -Infinity)), `${contexto}: a quién se le da una distancia falsa`);
 			assert.equal(paso.at(-1) === 'negativo.suerte', falsas.length === 0 && m.aristas.some(e => e.peso < 0), contexto);
 		} });
 	}
