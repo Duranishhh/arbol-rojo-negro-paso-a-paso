@@ -5,19 +5,17 @@ export function dibujar(l, m) {
 	const fila = m.centinela ? [m.centinela, ...nodos] : nodos;
 	const suelto = m.suelto?.nodo;
 	const vuelve = quienesVuelven(fila);
-	const { x2, centro } = l.lista(fila, {
+	const { x2 } = l.lista(fila, {
 		// Con la lista vacía, el nodo suelto queda justo encima del nulo.
 		x: fila.length === 0 ? -PASO / 2 : 0,
 		sueltos: suelto ? [m.suelto] : [],
 		sig: n => (vuelve(n) ? undefined : n.sig),
-		campo: n => ({ texto: n === m.centinela ? '' : n.v }),
+		campo: n => (n === m.centinela ? { texto: 'centinela', grande: false } : { texto: n.v }),
 		tono: n => (n === m.centinela ? 'tenue' : undefined),
 		pie: n => (m.verPosiciones && nodos.includes(n) ? nodos.indexOf(n) : undefined)
 	});
 	[...fila, suelto].filter(vuelve).forEach(n => enlazarAtras(l, n));
-	if (m.centinela) {
-		l.rotulo('rotulo', centro(m.centinela), -40, 'centinela');
-	}
+
 	if (!m.cabeza || m.cola === null) {
 		l.nulo('vacia', m.cabeza ? x2 + 48 : 0, 0, { texto: 'nulo' });
 	}
