@@ -727,7 +727,7 @@ export const FAMILIAS = [
 				alias: ['wavelet tree']
 			},
 			{
-				id: 'arbol-rangos', titulo: 'Árbol de rangos', nivel: 3, antes: ['abb', 'segmentos'], pendiente: true,
+				id: 'arbol-rangos', titulo: 'Árbol de rangos', nivel: 3, antes: ['abb', 'segmentos'],
 				resumen: 'Puntos dentro de un rectángulo.',
 				alias: ['range tree']
 			},
