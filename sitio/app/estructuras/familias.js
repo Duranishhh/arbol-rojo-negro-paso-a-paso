@@ -690,7 +690,7 @@ export const FAMILIAS = [
 				alias: ['suffix automaton', 'DAWG']
 			},
 			{
-				id: 'burrows-wheeler', titulo: 'Transformada de Burrows-Wheeler', nivel: 3, antes: ['arreglo-sufijos'], pendiente: true,
+				id: 'burrows-wheeler', titulo: 'Transformada de Burrows-Wheeler', nivel: 3, antes: ['arreglo-sufijos'],
 				resumen: 'Reordenar un texto para que se comprima solo.',
 				alias: ['BWT', 'FM-index']
 			}
