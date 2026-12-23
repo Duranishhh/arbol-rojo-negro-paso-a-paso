@@ -891,7 +891,7 @@ export const FAMILIAS = [
 				alias: ['articulation points', 'bridges', 'biconexas']
 			},
 			{
-				id: 'flujo-maximo', titulo: 'Flujo máximo', nivel: 3, antes: ['anchura'], pendiente: true,
+				id: 'flujo-maximo', titulo: 'Flujo máximo', nivel: 3, antes: ['anchura'],
 				resumen: 'Cuánta agua cabe por la red.',
 				alias: ['max flow', 'Ford-Fulkerson', 'Edmonds-Karp', 'Dinic', 'corte mínimo']
 			},
