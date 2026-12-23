@@ -452,7 +452,7 @@ export const FAMILIAS = [
 				alias: ['threaded binary tree', 'hilvanado', 'morris']
 			},
 			{
-				id: 'arbol-cartesiano', titulo: 'Árbol cartesiano', nivel: 3, antes: ['monticulo', 'abb'], pendiente: true,
+				id: 'arbol-cartesiano', titulo: 'Árbol cartesiano', nivel: 3, antes: ['monticulo', 'abb'],
 				resumen: 'Montículo por valor y orden por posición, a la vez.',
 				alias: ['cartesian tree']
 			},
