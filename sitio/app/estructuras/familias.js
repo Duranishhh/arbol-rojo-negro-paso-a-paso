@@ -110,7 +110,7 @@ export const FAMILIAS = [
 				alias: ['self-organizing list', 'move to front', 'mover al frente', 'transposición']
 			},
 			{
-				id: 'lista-desenrollada', titulo: 'Lista desenrollada', nivel: 3, antes: ['lista-simple', 'arreglo'], pendiente: true,
+				id: 'lista-desenrollada', titulo: 'Lista desenrollada', nivel: 3, antes: ['lista-simple', 'arreglo'],
 				resumen: 'Cada nodo guarda varios valores seguidos.',
 				alias: ['unrolled linked list']
 			},
