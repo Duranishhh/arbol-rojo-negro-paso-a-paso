@@ -623,7 +623,7 @@ export const FAMILIAS = [
 				alias: ['fibonacci heap', 'decrease key', 'cortes en cascada']
 			},
 			{
-				id: 'monticulo-emparejamiento', titulo: 'Montículo de emparejamiento', nivel: 3, antes: ['monticulo-izquierdista'], pendiente: true,
+				id: 'monticulo-emparejamiento', titulo: 'Montículo de emparejamiento', nivel: 3, antes: ['monticulo-izquierdista'],
 				resumen: 'Los hijos se enfrentan de dos en dos.',
 				alias: ['pairing heap']
 			},
