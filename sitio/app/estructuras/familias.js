@@ -407,7 +407,7 @@ export const FAMILIAS = [
 		resumen: 'Un origen y ramas que se abren.',
 		estructuras: [
 			{
-				id: 'arbol-general', titulo: 'Árbol general', nivel: 1, antes: ['lista-simple'], pendiente: true,
+				id: 'arbol-general', titulo: 'Árbol general', nivel: 1, antes: ['lista-simple'],
 				resumen: 'Cada nodo puede tener los hijos que quiera.',
 				alias: ['tree', 'general tree', 'n-ary tree', 'hijo izquierdo hermano derecho', 'bosque']
 			},
