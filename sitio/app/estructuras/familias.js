@@ -48,7 +48,7 @@ export const FAMILIAS = [
 				alias: ['dynamic array', 'vector', 'ArrayList', 'lista dinámica', 'redimensionar', 'amortizado']
 			},
 			{
-				id: 'matriz', titulo: 'Matriz', nivel: 1, antes: ['arreglo'], pendiente: true,
+				id: 'matriz', titulo: 'Matriz', nivel: 1, antes: ['arreglo'],
 				resumen: 'Filas y columnas guardadas en una sola fila de casillas.',
 				alias: ['matrix', 'arreglo bidimensional', '2D array', 'orden por filas']
 			},
