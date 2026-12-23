@@ -268,7 +268,7 @@ export const FAMILIAS = [
 				alias: ['open addressing', 'linear probing', 'quadratic probing', 'double hashing', 'sondeo lineal', 'cuadrático', 'doble hash']
 			},
 			{
-				id: 'redispersion', titulo: 'Factor de carga y redispersión', nivel: 2, antes: ['hash-encadenado', 'arreglo-dinamico'], pendiente: true,
+				id: 'redispersion', titulo: 'Factor de carga y redispersión', nivel: 2, antes: ['hash-encadenado', 'arreglo-dinamico'],
 				resumen: 'Cuando se llena demasiado, toca mudarse.',
 				alias: ['rehash', 'load factor', 'factor de carga', 'redimensionar']
 			},
