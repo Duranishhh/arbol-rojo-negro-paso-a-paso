@@ -5,6 +5,7 @@
 // busca (también en inglés). El orden dentro de cada familia es el de estudio.
 
 import { FAMILIAS } from './familias.js';
+import { RUTA } from './rutas.js';
 
 export { FAMILIAS };
 
@@ -22,25 +23,35 @@ export function vecinas(id) {
 	return [TODAS[i - 1] || null, TODAS[i + 1] || null];
 }
 
-const plano = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const plano = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll('-', ' ');
+
+const DE_LA_RUTA = new Set(RUTA.flatMap(t => t.paradas));
+
+/** Cuánto se parece una palabra a un nombre: empieza por ella, la tiene como palabra o la contiene. */
+const parecido = (nombre, p) => (nombre === p ? 11 : nombre.startsWith(p) ? 9 : nombre.includes(` ${p}`) ? 8 : nombre.includes(p) ? 4 : 0);
 
 /** Busca por nombre, alias o descripción; lo que coincide mejor, primero. */
 export function buscar(consulta) {
-	const palabras = plano(consulta).split(/\s+/).filter(Boolean);
+	const entera = plano(consulta).trim();
+	const palabras = entera.split(/\s+/).filter(Boolean);
+	if (palabras.length === 0) {
+		return [];
+	}
 	return TODAS.map(e => {
 		const titulo = plano(e.titulo);
 		const alias = (e.alias || []).map(plano);
 		const resto = plano(`${e.resumen} ${FAMILIAS.find(f => f.id === e.familia).titulo}`);
-		let puntos = 0;
+		let puntos = [titulo, ...alias].includes(entera) ? 6 : 0;
 		for (const p of palabras) {
-			const mejor = titulo.startsWith(p) ? 10 : titulo.includes(p) ? 7 : alias.some(a => a === p) ? 9 : alias.some(a => a.startsWith(p)) ? 6 : alias.some(a => a.includes(p)) ? 4 : resto.includes(p) ? 1 : 0;
+			const mejor = Math.max(parecido(titulo, p), ...alias.map(a => parecido(a, p) - 1)) || (resto.includes(p) ? 1 : 0);
 			if (!mejor) {
-				return [e, 0];
+				return [e, null];
 			}
 			puntos += mejor;
 		}
-		return [e, puntos - titulo.length / 100];
-	}).filter(([, p]) => p > 0).sort((a, b) => b[1] - a[1]).map(([e]) => e);
+		// A igualdad, antes las de la ruta, lo más básico y los títulos más cortos.
+		return [e, puntos + (DE_LA_RUTA.has(e.id) ? 2 : 0) - e.nivel / 2 - titulo.length / 100];
+	}).filter(([, p]) => p !== null).sort((a, b) => b[1] - a[1]).map(([e]) => e);
 }
 
 export async function cargarEstructura(id) {

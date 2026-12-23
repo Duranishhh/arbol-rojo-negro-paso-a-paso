@@ -218,32 +218,32 @@ export const FAMILIAS = [
 			{
 				id: 'ordenacion-simple', titulo: 'Inserción, selección y burbuja', nivel: 1, antes: ['arreglo'],
 				resumen: 'Las tres formas más directas, comparadas.',
-				alias: ['insertion sort', 'selection sort', 'bubble sort', 'inserción', 'selección', 'burbuja']
+				alias: ['insertion sort', 'selection sort', 'bubble sort', 'inserción', 'selección', 'burbuja', 'ordenar', 'sort']
 			},
 			{
 				id: 'ordenacion-shell', titulo: 'Ordenación de Shell', nivel: 2, antes: ['ordenacion-simple'],
 				resumen: 'Inserción a grandes saltos, cada vez más cortos.',
-				alias: ['shellsort', 'shell sort']
+				alias: ['shellsort', 'shell sort', 'ordenar']
 			},
 			{
 				id: 'ordenacion-mezcla', titulo: 'Ordenación por mezcla', nivel: 2, antes: ['recursion', 'arreglo'],
 				resumen: 'Partir, ordenar las mitades y mezclarlas.',
-				alias: ['merge sort', 'mergesort', 'mezcla']
+				alias: ['merge sort', 'mergesort', 'mezcla', 'ordenar']
 			},
 			{
 				id: 'ordenacion-rapida', titulo: 'Ordenación rápida', nivel: 2, antes: ['recursion', 'arreglo'],
 				resumen: 'Un pivote separa los menores de los mayores.',
-				alias: ['quicksort', 'quick sort', 'partición', 'Lomuto', 'Hoare']
+				alias: ['quicksort', 'quick sort', 'partición', 'Lomuto', 'Hoare', 'ordenar']
 			},
 			{
 				id: 'ordenacion-reparto', titulo: 'Conteo, cubetas y radix', nivel: 2, antes: ['arreglo'],
 				resumen: 'Mandar cada valor a su sitio en vez de compararlos.',
-				alias: ['counting sort', 'radix sort', 'bucket sort', 'ordenación lineal']
+				alias: ['counting sort', 'radix sort', 'bucket sort', 'ordenación lineal', 'ordenar']
 			},
 			{
 				id: 'ordenacion-externa', titulo: 'Ordenación externa', nivel: 3, antes: ['ordenacion-mezcla'],
 				resumen: 'Cuando los datos no caben en memoria.',
-				alias: ['external sort', 'mezcla de k vías', 'k-way merge']
+				alias: ['external sort', 'mezcla de k vías', 'k-way merge', 'ordenar']
 			}
 		]
 	},
@@ -553,7 +553,7 @@ export const FAMILIAS = [
 			{
 				id: 'arbol-b', titulo: 'Árbol B', nivel: 2, antes: ['arbol-2-3-4'],
 				resumen: 'Un nodo por cada página de disco.',
-				alias: ['B-tree', 'índice']
+				alias: ['B-tree', 'índice', 'b tree']
 			},
 			{
 				id: 'arbol-b-mas', titulo: 'Árbol B+', nivel: 2, antes: ['arbol-b'],
@@ -793,7 +793,7 @@ export const FAMILIAS = [
 			{
 				id: 'anchura', titulo: 'Recorrido en anchura', nivel: 2, antes: ['grafo', 'cola'],
 				resumen: 'Por capas: primero los más cercanos.',
-				alias: ['BFS', 'breadth-first search', 'amplitud']
+				alias: ['BFS', 'breadth-first search', 'amplitud', 'camino más corto']
 			},
 			{
 				id: 'profundidad', titulo: 'Recorrido en profundidad', nivel: 2, antes: ['grafo', 'pila', 'recursion'],
@@ -828,7 +828,7 @@ export const FAMILIAS = [
 			{
 				id: 'dijkstra', titulo: 'Dijkstra', nivel: 2, antes: ['anchura', 'monticulo'],
 				resumen: 'El camino más barato cuando cada arista tiene su peso.',
-				alias: ['shortest path', 'camino mínimo']
+				alias: ['shortest path', 'camino mínimo', 'camino más corto']
 			},
 			{
 				id: 'prim', titulo: 'Prim', nivel: 2, antes: ['dijkstra'],
@@ -848,7 +848,7 @@ export const FAMILIAS = [
 			{
 				id: 'bellman-ford', titulo: 'Bellman-Ford', nivel: 3, antes: ['dijkstra'],
 				resumen: 'Caminos mínimos aunque haya pesos negativos.',
-				alias: ['negative weights', 'ciclo negativo']
+				alias: ['negative weights', 'ciclo negativo', 'camino más corto']
 			},
 			{
 				id: 'floyd-warshall', titulo: 'Floyd-Warshall', nivel: 2, antes: ['matriz', 'grafo'],
@@ -858,7 +858,7 @@ export const FAMILIAS = [
 			{
 				id: 'a-estrella', titulo: 'A*', nivel: 2, antes: ['dijkstra', 'laberinto'],
 				resumen: 'Dijkstra con sentido de la orientación.',
-				alias: ['A star', 'heurística']
+				alias: ['A star', 'heurística', 'camino más corto']
 			},
 			{
 				id: 'caminos-dag', titulo: 'Caminos sin ciclos y ruta crítica', nivel: 3, antes: ['orden-topologico'],

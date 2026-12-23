@@ -89,6 +89,11 @@ test('el buscador entiende sinónimos, acentos e inglés', () => {
 	assert.equal(primero('MONTICULO'), 'monticulo');
 	assert.equal(primero('red-black'), 'rojo-negro');
 	assert.equal(primero('bfs'), 'anchura');
+	assert.equal(primero('camino más corto'), 'dijkstra');
+	assert.equal(primero('b-tree'), 'arbol-b');
+	// Lo básico, antes que sus variantes.
+	assert.equal(primero('hash'), 'funciones-hash');
+	assert.equal(primero('lista'), 'lista-simple');
 	assert.deepEqual(buscar('zzzz'), []);
 	assert.deepEqual(buscar('  '), []);
 });
