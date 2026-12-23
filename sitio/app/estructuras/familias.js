@@ -514,7 +514,7 @@ export const FAMILIAS = [
 				alias: ['weight-balanced tree', 'BB alpha']
 			},
 			{
-				id: 'arbol-wavl', titulo: 'Árbol WAVL', nivel: 3, antes: ['avl', 'rojo-negro'], pendiente: true,
+				id: 'arbol-wavl', titulo: 'Árbol WAVL', nivel: 3, antes: ['avl', 'rojo-negro'],
 				resumen: 'Lo mejor del AVL y del rojo-negro.',
 				alias: ['weak AVL', 'rank-balanced tree']
 			},
