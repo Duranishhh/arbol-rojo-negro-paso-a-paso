@@ -628,7 +628,7 @@ export const FAMILIAS = [
 				alias: ['pairing heap']
 			},
 			{
-				id: 'cola-cubetas', titulo: 'Cola de cubetas', nivel: 3, antes: ['cola-prioridad'], pendiente: true,
+				id: 'cola-cubetas', titulo: 'Cola de cubetas', nivel: 3, antes: ['cola-prioridad'],
 				resumen: 'Si las prioridades son números pequeños, una casilla para cada una.',
 				alias: ['bucket queue', 'radix heap', 'montículo radix']
 			}
