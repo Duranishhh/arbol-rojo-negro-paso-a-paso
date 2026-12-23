@@ -603,7 +603,7 @@ export const FAMILIAS = [
 				alias: ['min-max heap', 'deap', 'interval heap', 'doble extremo']
 			},
 			{
-				id: 'monticulo-izquierdista', titulo: 'Montículo izquierdista', nivel: 3, antes: ['monticulo'], pendiente: true,
+				id: 'monticulo-izquierdista', titulo: 'Montículo izquierdista', nivel: 3, antes: ['monticulo'],
 				resumen: 'Unir dos montículos por el lado corto.',
 				alias: ['leftist heap', 'fusionable']
 			},
