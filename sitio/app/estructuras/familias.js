@@ -896,7 +896,7 @@ export const FAMILIAS = [
 				alias: ['max flow', 'Ford-Fulkerson', 'Edmonds-Karp', 'Dinic', 'corte mínimo']
 			},
 			{
-				id: 'emparejamiento', titulo: 'Emparejamiento máximo', nivel: 3, antes: ['bipartito', 'flujo-maximo'], pendiente: true,
+				id: 'emparejamiento', titulo: 'Emparejamiento máximo', nivel: 3, antes: ['bipartito', 'flujo-maximo'],
 				resumen: 'Formar tantas parejas como se pueda.',
 				alias: ['bipartite matching', 'Hopcroft-Karp']
 			},
