@@ -15,6 +15,10 @@ import { seLogra } from '../../sitio/app/nucleo/reto.js';
 const PALABRAS_POR_PASO = 42;
 const PARECE_CODIGO = /[{}]|;\s*$|==|!=|=>|->|<-|\+\+|&&|\|\||\(\)|\bnull\b|\bNULL\b|\bNone\b|\bvoid\b|\breturn\b|\bwhile\b|\w\.\w+\(|\w\[\w+\]/;
 
+// «Quedan 1 nodos». Se libran «la posición 1 dejamos» y otras en las que el 1 no cuenta nada.
+const MAL_CONCORDADO = /(?<!\b(posición|casilla|puesto|nivel|cubeta|grupo|ronda|vuelta|versión|cola|número|componente|bloque|fila|columna|dice|el|un|los|a|y|,)[ ,]*)(?<![\d.,−-])\b1 (?!(más|menos|es|tras|veces más|vez|entonces|además|después|antes|detrás|dos|tres|seis|pues|sus|los|las|nos|mientras|jamás|ambos)\b)(?!\w+mos\b)[a-záéíóúñ]+s\b/;
+const DATO_ROTO = /undefined|NaN|\[object/;
+
 /** Pruebas de todas las estructuras de una familia. */
 export async function probarFamilia(idFamilia) {
 	const familia = FAMILIAS.find(f => f.id === idFamilia);
@@ -148,17 +152,20 @@ function revisarCuadro(estructura, cuadro, contexto, { vistas, preguntadas, esta
 	const frase = rellenar(texto.t, cuadro.datos);
 	const palabras = frase.split(/\s+/).length;
 	assert.ok(palabras <= PALABRAS_POR_PASO, `${contexto}: ${palabras} palabras son demasiadas para un paso: «${frase}»`);
+	bienEscrito(frase, contexto);
+	bienEscrito(cuadro.descripcion, contexto);
 	if (texto.porque) {
-		rellenar(texto.porque, cuadro.datos);
+		bienEscrito(rellenar(texto.porque, cuadro.datos), contexto);
 	}
 	if (cuadro.respuesta !== undefined) {
 		assert.ok(texto.pregunta, `${contexto}: tiene respuesta pero el texto no tiene pregunta`);
 		preguntadas.add(cuadro.clave);
-		rellenar(texto.pregunta.t, cuadro.datos);
+		bienEscrito(rellenar(texto.pregunta.t, cuadro.datos), contexto);
 		const opciones = texto.pregunta.opciones || cuadro.respuesta.opciones;
 		const correcta = typeof cuadro.respuesta === 'object' ? cuadro.respuesta.correcta : cuadro.respuesta;
 		assert.ok(opciones.length >= 2 && correcta >= 0 && correcta < opciones.length, `${contexto}: la respuesta ${correcta} no está entre las opciones`);
 		const rellenas = opciones.map(o => rellenar(o, cuadro.datos));
+		rellenas.forEach(o => bienEscrito(o, contexto));
 		assert.equal(rellenas.filter(o => o === rellenas[correcta]).length, 1, `${contexto}: hay dos opciones iguales a la correcta (${rellenas.join(' / ')}). No preguntes cuando coincidan`);
 	}
 	assert.ok(cuadro.figura.piezas.size > 0, `${contexto}: el dibujo está vacío`);
@@ -168,6 +175,12 @@ function revisarCuadro(estructura, cuadro, contexto, { vistas, preguntadas, esta
 			estados.add(p.estado);
 		}
 	}
+}
+
+/** La frase ya rellena: con sus datos y con el singular cuando hay uno. */
+function bienEscrito(frase, contexto) {
+	assert.doesNotMatch(frase, DATO_ROTO, `${contexto}: falta un dato: «${frase}»`);
+	assert.doesNotMatch(frase, MAL_CONCORDADO, `${contexto}: mala concordancia con 1 (usa {n|uno|varios}): «${frase}»`);
 }
 
 /** Dos piezas del mismo tipo no pueden pisarse. */
@@ -213,7 +226,7 @@ function revisarTextos(estructura, vistas, preguntadas) {
 	assert.deepEqual(nunca, [], `${id}: textos que ningún ejemplo ni operación al azar llega a mostrar`);
 	for (const [clave, { t, porque, pregunta }] of Object.entries(textos)) {
 		for (const frase of [t, porque, pregunta?.t, ...(pregunta?.opciones || [])].filter(Boolean)) {
-			sinCodigo(frase.replace(/\{\w+\}/g, '7'), `${id}, ${clave}`);
+			sinCodigo(frase.replace(/\{\w+\|[^|{}]*\|([^|{}]*)\}/g, '$1').replace(/\{\w+\}/g, '7'), `${id}, ${clave}`);
 		}
 		assert.match(t, /[.!?:…]$/, `${id}, ${clave}: la frase no termina en punto`);
 		assert.ok(!pregunta || preguntadas.has(clave), `${id}, ${clave}: la pregunta nunca se hace (falta la respuesta en el modelo)`);

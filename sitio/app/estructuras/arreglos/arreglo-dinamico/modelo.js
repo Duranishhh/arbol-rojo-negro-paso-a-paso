@@ -204,7 +204,7 @@ class ArregloDinamico extends Modelo {
 
 	describir() {
 		const contenido = this.tamano > 0 ? `: ${this.valores().map(mostrar).join(', ')}` : '';
-		return `Arreglo dinámico con tamaño ${this.tamano} en un bloque de ${this.capacidad}${contenido}. Media: ${mostrar(this.media)} escrituras por operación.`;
+		return `Arreglo dinámico con tamaño ${this.tamano} en un bloque de ${this.capacidad}${contenido}. Escrituras por operación, de media: ${mostrar(this.media)}.`;
 	}
 }
 

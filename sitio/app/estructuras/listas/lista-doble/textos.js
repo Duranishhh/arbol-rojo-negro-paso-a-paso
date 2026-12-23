@@ -36,7 +36,7 @@ export default {
 
 	'buscar.igual': { t: 'Comparamos {valor} con {actual}: son iguales.' },
 	'buscar.distinto': { t: 'Comparamos {valor} con {actual}: no es. Seguimos por su enlace siguiente.' },
-	'buscar.si': { t: '{valor} está en la lista. Se ha encontrado tras {pasos} comparaciones.' },
+	'buscar.si': { t: '{valor} está en la lista. Se ha encontrado tras {pasos} {pasos|comparación|comparaciones}.' },
 	'buscar.no': { t: 'El siguiente es nulo: hemos llegado al final y {valor} no está.', porque: 'No se puede saltar a mitad de una lista. Para saber que algo no está hay que mirarlos todos.' },
 
 	'eliminar.finalDirecto': {
@@ -52,7 +52,7 @@ export default {
 	},
 	'eliminar.nuevaCabeza': { t: 'La cabeza pasa a {vecino}, cuyo anterior ahora es nulo.', caso: 'La cabeza' },
 	'eliminar.nuevaCola': { t: 'La cola pasa a {vecino}, cuyo siguiente ahora es nulo.', caso: 'La cola' },
-	'eliminar.fin': { t: 'Se libera la memoria de {nodo}. Quedan {tamano} nodos.' },
+	'eliminar.fin': { t: 'Se libera la memoria de {nodo}. {tamano|Queda|Quedan} {tamano} {tamano|nodo|nodos}.' },
 
 	'recorrer.visita': { t: 'Visitamos {actual} y seguimos por su enlace {sentido}.' },
 	'recorrer.fin': { t: 'El enlace es nulo: fin del recorrido. Han salido {valores}.' },

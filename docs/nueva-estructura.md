@@ -128,7 +128,7 @@ El lienzo es apaisado, más o menos 2 de ancho por 1 de alto. Lo auxiliar suele 
 - **Nada de código**: ni nombres de variables, ni corchetes, ni `null`, ni `i++`. «Nulo», «la posición 3», «el siguiente de 7».
 - Nunca «el nodo resaltado»: se nombra por su valor.
 - Vocabulario del sitio: arreglo, casilla, posición, puntero, enlace, nulo, nodo, cabeza y cola (lista), cima y base (pila), frente y final (cola), raíz, hoja, padre, hijo, altura, giro, montículo, cubeta, colisión, vértice, arista. «Clave» en tablas y árboles multicamino; «valor» en el resto.
-- Ojo con la concordancia y los plurales: «Quedan {n} nodos» falla con 1. Mejor «Nodos que quedan: {n}».
+- Ojo con la concordancia: «Quedan {n} nodos» falla con 1. Se escribe «{n|Queda|Quedan} {n} {n|nodo|nodos}», que elige según haya uno o varios. «Y» y «o» cambian solas a «e» y «u» delante de un dato que lo pida.
 
 ## 4. La guía
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { crearAzar, sortear } from '../sitio/app/nucleo/azar.js';
 import { Modelo } from '../sitio/app/nucleo/modelo.js';
 import { definir, leerCampo, proponerCampo, numero, posicion, lista, opcion } from '../sitio/app/nucleo/definir.js';
-import { trocear, rellenar, mostrar, resumir } from '../sitio/app/nucleo/textos.js';
+import { trocear, rellenar, mostrar, resumir, enumerar } from '../sitio/app/nucleo/textos.js';
 import { escribirAcciones, leerAcciones } from '../sitio/app/nucleo/enlace.js';
 import { Sesion } from '../sitio/app/nucleo/sesion.js';
 
@@ -179,4 +179,20 @@ test('definir() rechaza una estructura incompleta diciendo qué falta', () => {
 	assert.throws(con({ operaciones: { volar: { titulo: 'Volar' } } }), /no tiene el método volar/);
 	assert.throws(con({ escenarios: [{ titulo: 'a', texto: 'b', mostrar: [['nada', {}]], muestra: ['mete'] }] }), /usa la operación nada/);
 	assert.throws(con({ reglas: [{ texto: 'x' }] }), /cada regla necesita/);
+});
+
+test('las frases concuerdan con uno y con varios', () => {
+	const frase = n => rellenar('{n|Queda|Quedan} {n} {n|nodo|nodos}.', { n: { texto: mostrar(n) } });
+	assert.deepEqual([0, 1, 2, 11].map(frase), ['Quedan 0 nodos.', 'Queda 1 nodo.', 'Quedan 2 nodos.', 'Quedan 11 nodos.']);
+	assert.throws(() => rellenar('{falta|uno|varios}', {}), /Falta el dato/);
+});
+
+test('«y» y «o» cambian delante de su mismo sonido', () => {
+	const con = (plantilla, b) => rellenar(plantilla, { a: { texto: 'Ana' }, b: { texto: b } });
+	assert.equal(con('{a} y {b}', 'Inés'), 'Ana e Inés');
+	assert.equal(con('{a} y {b}', 'Hielo'), 'Ana y Hielo');
+	assert.equal(con('{a} o {b}', 'Óscar'), 'Ana u Óscar');
+	assert.deepEqual(['8', '80', '11', '110', '7'].map(b => con('6 o {b}', b)), ['6 u 8', '6 u 80', '6 u 11', '6 o 110', '6 o 7']);
+	assert.equal(enumerar([3, 5, 8]), '3, 5 y 8');
+	assert.equal(enumerar(['G', 'H', 'I']), 'G, H e I');
 });

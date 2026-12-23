@@ -28,9 +28,18 @@ export function enumerar(lista) {
 	if (partes.length < 2) {
 		return partes.join('');
 	}
-	// Delante del sonido i se dice «e»: «Ana e Inés».
-	const nexo = /^h?[ií](?![aeou])/i.test(partes.at(-1)) ? 'e' : 'y';
-	return `${partes.slice(0, -1).join(', ')} ${nexo} ${partes.at(-1)}`;
+	return `${partes.slice(0, -1).join(', ')}${enlazar(' y ', partes.at(-1))}${partes.at(-1)}`;
+}
+
+/** «Ana e Inés», «7 u 8»: la conjunción cambia delante de su mismo sonido. */
+function enlazar(antes, despues) {
+	if (antes.endsWith(' y ') && /^[«(]?h?[ií](?![aeou])/i.test(despues)) {
+		return `${antes.slice(0, -2)}e `;
+	}
+	if (antes.endsWith(' o ') && /^[«(]?(h?[oó]|8|11(?!\d))/i.test(despues)) {
+		return `${antes.slice(0, -2)}u `;
+	}
+	return antes;
 }
 
 /** Número o texto tal y como se lee en español. */
@@ -48,18 +57,24 @@ export function mostrar(v) {
 	return String(v);
 }
 
-/** 'Va {a} y {b}' → ['Va ', {texto, id}, ' y ', {texto, id}] */
+/**
+ * 'Va {a} y {b}' → ['Va ', {texto, id}, ' y ', {texto, id}]
+ * Con {n|nodo|nodos} se escribe una palabra u otra según haya uno o varios.
+ */
 export function trocear(plantilla, datos = {}) {
 	const trozos = [];
 	let desde = 0;
-	for (const hueco of plantilla.matchAll(/\{(\w+)\}/g)) {
+	for (const hueco of plantilla.matchAll(/\{(\w+)(?:\|([^|{}]*)\|([^|{}]*))?\}/g)) {
+		const [, nombre, uno, varios] = hueco;
+		if (!(nombre in datos)) {
+			throw new Error(`Falta el dato {${nombre}} en «${plantilla}»`);
+		}
+		const dato = datos[nombre];
+		const elegido = uno === undefined ? dato : (String(dato.texto ?? dato) === '1' ? uno : varios);
 		if (hueco.index > desde) {
-			trozos.push(plantilla.slice(desde, hueco.index));
+			trozos.push(enlazar(plantilla.slice(desde, hueco.index), String(elegido.texto ?? elegido)));
 		}
-		if (!(hueco[1] in datos)) {
-			throw new Error(`Falta el dato {${hueco[1]}} en «${plantilla}»`);
-		}
-		trozos.push(datos[hueco[1]]);
+		trozos.push(elegido);
 		desde = hueco.index + hueco[0].length;
 	}
 	if (desde < plantilla.length) {
