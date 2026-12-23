@@ -288,7 +288,7 @@ export const FAMILIAS = [
 				alias: ['cuckoo hashing', 'hash del cuco']
 			},
 			{
-				id: 'hash-rayuela', titulo: 'Hash rayuela', nivel: 3, antes: ['hash-abierto'], pendiente: true,
+				id: 'hash-rayuela', titulo: 'Hash rayuela', nivel: 3, antes: ['hash-abierto'],
 				resumen: 'Nadie vive lejos de su casilla.',
 				alias: ['hopscotch hashing']
 			},
