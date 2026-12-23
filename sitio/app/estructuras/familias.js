@@ -831,7 +831,7 @@ export const FAMILIAS = [
 				alias: ['shortest path', 'camino mínimo']
 			},
 			{
-				id: 'prim', titulo: 'Prim', nivel: 2, antes: ['dijkstra'], pendiente: true,
+				id: 'prim', titulo: 'Prim', nivel: 2, antes: ['dijkstra'],
 				resumen: 'Unirlo todo con el menor cable, creciendo desde un punto.',
 				alias: ['minimum spanning tree', 'MST', 'árbol de expansión mínima', 'árbol recubridor']
 			},
