@@ -385,7 +385,7 @@ export const FAMILIAS = [
 				alias: ['misra-gries', 'space-saving', 'heavy hitters', 'boyer-moore majority']
 			},
 			{
-				id: 'contar-distintos', titulo: 'Contar distintos', nivel: 3, antes: ['funciones-hash'], pendiente: true,
+				id: 'contar-distintos', titulo: 'Contar distintos', nivel: 3, antes: ['funciones-hash'],
 				resumen: 'Cuántos valores diferentes hay, mirando solo ceros.',
 				alias: ['hyperloglog', 'cardinalidad']
 			},
