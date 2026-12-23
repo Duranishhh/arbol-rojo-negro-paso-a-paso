@@ -685,7 +685,7 @@ export const FAMILIAS = [
 				alias: ['suffix array', 'LCP']
 			},
 			{
-				id: 'automata-sufijos', titulo: 'Autómata de sufijos', nivel: 3, antes: ['trie-sufijos'], pendiente: true,
+				id: 'automata-sufijos', titulo: 'Autómata de sufijos', nivel: 3, antes: ['trie-sufijos'],
 				resumen: 'El menor dibujo que reconoce todos los trozos de un texto.',
 				alias: ['suffix automaton', 'DAWG']
 			},
