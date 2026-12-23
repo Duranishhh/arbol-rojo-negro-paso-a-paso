@@ -2,6 +2,8 @@
 
 **[▶ Abrir el laboratorio](https://duranishhh.github.io/estructuras-de-datos-paso-a-paso/)**
 
+![Dijkstra a mitad de camino: el grafo, la cola, la tabla de distancias y la frase que explica el paso](docs/captura.png)
+
 Un laboratorio visual, en español, para aprender estructuras de datos viéndolas cambiar. Eliges una, haces operaciones y avanzas a tu ritmo: cada paso dice **qué ha cambiado y por qué**. Sin una línea de código.
 
 De los arreglos y las listas a los árboles B, los grafos o los filtros de Bloom: 166 estructuras en 17 familias, muchas con varias versiones (estática y dinámica, simple y doble, lineal y circular).
