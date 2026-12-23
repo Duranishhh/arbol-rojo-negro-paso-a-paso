@@ -484,7 +484,7 @@ export const FAMILIAS = [
 				alias: ['red-black tree', 'rojinegro']
 			},
 			{
-				id: 'splay', titulo: 'Árbol biselado', nivel: 3, antes: ['rotaciones'], pendiente: true,
+				id: 'splay', titulo: 'Árbol biselado', nivel: 3, antes: ['rotaciones'],
 				resumen: 'Lo último que se toca sube a la raíz.',
 				alias: ['splay tree', 'árbol splay']
 			},
