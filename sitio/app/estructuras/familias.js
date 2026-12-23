@@ -298,7 +298,7 @@ export const FAMILIAS = [
 				alias: ['coalesced hashing', 'encadenamiento fusionado']
 			},
 			{
-				id: 'hash-swiss', titulo: 'Tabla Swiss', nivel: 3, antes: ['hash-abierto'], pendiente: true,
+				id: 'hash-swiss', titulo: 'Tabla Swiss', nivel: 3, antes: ['hash-abierto'],
 				resumen: 'Un resumen de cada casilla para mirar muchas de golpe.',
 				alias: ['swiss table', 'abseil', 'flat hash map']
 			},
