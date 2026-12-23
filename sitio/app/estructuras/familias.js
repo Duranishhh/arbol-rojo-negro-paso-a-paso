@@ -876,7 +876,7 @@ export const FAMILIAS = [
 				alias: ['johnson', 'all pairs']
 			},
 			{
-				id: 'cierre-transitivo', titulo: 'Cierre transitivo', nivel: 2, antes: ['floyd-warshall'], pendiente: true,
+				id: 'cierre-transitivo', titulo: 'Cierre transitivo', nivel: 2, antes: ['floyd-warshall'],
 				resumen: 'Quién puede llegar a quién.',
 				alias: ['transitive closure', 'Warshall']
 			},
