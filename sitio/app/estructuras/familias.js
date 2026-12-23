@@ -58,7 +58,7 @@ export const FAMILIAS = [
 				alias: ['prefix sum', 'suma acumulada', 'difference array']
 			},
 			{
-				id: 'arreglo-bits', titulo: 'Arreglo de bits', nivel: 2, antes: ['arreglo'], pendiente: true,
+				id: 'arreglo-bits', titulo: 'Arreglo de bits', nivel: 2, antes: ['arreglo'],
 				resumen: 'Un sí o un no por elemento, en el mínimo espacio.',
 				alias: ['bitset', 'bitmap', 'bit array', 'mapa de bits', 'conjunto de bits']
 			},
