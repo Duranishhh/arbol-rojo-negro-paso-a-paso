@@ -90,7 +90,7 @@ export const FAMILIAS = [
 				alias: ['doubly linked list', 'lista doble']
 			},
 			{
-				id: 'lista-circular', titulo: 'Lista circular', nivel: 2, antes: ['lista-simple', 'lista-doble'], pendiente: true,
+				id: 'lista-circular', titulo: 'Lista circular', nivel: 2, antes: ['lista-simple', 'lista-doble'],
 				resumen: 'El último señala al primero: no hay final.',
 				alias: ['circular linked list', 'anillo', 'josefo', 'josephus']
 			},
