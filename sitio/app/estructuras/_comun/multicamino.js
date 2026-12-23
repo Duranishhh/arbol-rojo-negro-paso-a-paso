@@ -1,9 +1,9 @@
 // Lo que comparten el árbol 2-3 y el 2-3-4: los nodos con varias claves, bajar
 // por ellos, buscar y recorrer. Cómo se arreglan es cosa de cada uno.
 
-import { Modelo } from '../../../nucleo/modelo.js';
-import { mostrar } from '../../../nucleo/textos.js';
-import { caminoHasta, corrienteCon } from './corriente.js';
+import { Modelo } from '../../nucleo/modelo.js';
+import { mostrar } from '../../nucleo/textos.js';
+import { caminoHasta, corrienteCon } from '../multicamino/arbol-2-3/corriente.js';
 
 /** Cómo se llama a un nodo en las frases: por sus claves. */
 export const nombre = nodo => ({ texto: nodo.claves.map(c => mostrar(c.v)).join(' · ') || 'vacío', id: nodo.id });

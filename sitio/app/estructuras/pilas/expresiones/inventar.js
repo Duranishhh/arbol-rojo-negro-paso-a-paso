@@ -1,6 +1,6 @@
 // Expresiones al azar bien escritas, para el botón de proponer y las pruebas.
 
-import { prioridad } from './lectura.js';
+import { prioridad } from '../../_comun/expresiones.js';
 
 const SIGNOS = ['+', '−', '×', '÷'];
 

@@ -1,4 +1,4 @@
-import { Ordenacion, nombreDe } from '../ordenacion-simple/modelo.js';
+import { Ordenacion, nombreDe } from '../../_comun/ordenacion.js';
 import { enumerar as enFrase } from '../../../nucleo/textos.js';
 
 /** Varios valores dentro de una frase: «2, 5 y 6». */

@@ -1,5 +1,5 @@
 import { definir, opcion } from '../../../nucleo/definir.js';
-import { campoCasilla, elegirMapa, operacionGenerar, operacionMover } from '../laberinto/rejilla.js';
+import { campoCasilla, elegirMapa, operacionGenerar, operacionMover } from '../../_comun/rejilla.js';
 import { COLUMNAS, FILAS, MAPAS } from './mapas.js';
 import { AEstrella, Dijkstra, Exagerada, VECES, Voraz } from './modelo.js';
 import { dibujarSoloSumas, dibujarSoloUnNumero, dibujarSumas, dibujarUnNumero } from './dibujo.js';

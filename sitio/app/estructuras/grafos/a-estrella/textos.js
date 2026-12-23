@@ -1,4 +1,4 @@
-import { textosGenerar, textosMover } from '../laberinto/rejilla.js';
+import { textosGenerar, textosMover } from '../../_comun/rejilla.js';
 
 const CUENTA = { t: 'Le toca hacer su cuenta a {vecina}. ¿Qué número tendrá?' };
 const PRIMERA = { t: 'Las casillas nuevas que toca {actual} hacen su cuenta. ¿Cuál quedará la primera de la espera?' };

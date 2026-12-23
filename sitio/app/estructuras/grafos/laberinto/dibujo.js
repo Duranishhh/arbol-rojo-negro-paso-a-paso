@@ -1,4 +1,4 @@
-import { letraDe } from './rejilla.js';
+import { letraDe } from '../../_comun/rejilla.js';
 
 const ANCHO = 42;
 const ALTO = 38;

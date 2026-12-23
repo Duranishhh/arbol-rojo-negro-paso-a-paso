@@ -1,4 +1,4 @@
-import { AvlAnotado } from '../estadisticas-orden/avl-anotado.js';
+import { AvlAnotado } from '../../_comun/avl-anotado.js';
 
 export const MAXIMO = 15;
 /** La recta va de 0 a este número. */

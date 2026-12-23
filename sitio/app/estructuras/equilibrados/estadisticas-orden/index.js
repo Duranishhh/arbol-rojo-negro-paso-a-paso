@@ -1,6 +1,6 @@
 import { definir, numero, presente } from '../../../nucleo/definir.js';
 import { insertar, reglaOrden, MAXIMO } from '../../_comun/arbol.js';
-import { cadaNodo, reglaEquilibrio } from './avl-anotado.js';
+import { cadaNodo, reglaEquilibrio } from '../../_comun/avl-anotado.js';
 import { ArbolPosiciones } from './modelo.js';
 import { dibujar } from './dibujo.js';
 import textos from './textos.js';

@@ -1,4 +1,4 @@
-import { letraDe } from '../laberinto/rejilla.js';
+import { letraDe } from '../../_comun/rejilla.js';
 
 const ANCHO = 58;
 const ALTO = 50;

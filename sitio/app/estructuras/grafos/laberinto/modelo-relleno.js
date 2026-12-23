@@ -1,4 +1,4 @@
-import { LADOS, Rejilla, elegirCasilla, nombres } from './rejilla.js';
+import { LADOS, Rejilla, elegirCasilla, nombres } from '../../_comun/rejilla.js';
 import { DIBUJOS } from './mapas.js';
 
 const ESQUINAS = [[-1, -1], [-1, 1], [1, 1], [1, -1]].map(([filas, columnas]) => ({ filas, columnas }));

@@ -1,4 +1,4 @@
-import { esSigno, prioridad } from './lectura.js';
+import { esSigno, prioridad } from '../../_comun/expresiones.js';
 
 // Todo va en un mismo lienzo, sin grupos, para que cada símbolo se vea viajar de
 // la cinta a la pila y de la pila a la cuenta o a la salida.

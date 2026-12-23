@@ -1,6 +1,6 @@
 import { definir, numero, presente } from '../../../nucleo/definir.js';
 import { Arbol23, MAXIMO_CLAVES } from './modelo.js';
-import { reglaClaves, reglaHojas, reglaOrden } from './multicamino.js';
+import { reglaClaves, reglaHojas, reglaOrden } from '../../_comun/multicamino.js';
 import { dibujar, dibujarComparado } from './dibujo.js';
 import textos from './textos.js';
 import guia from './guia.js';

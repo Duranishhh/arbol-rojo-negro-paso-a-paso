@@ -1,4 +1,4 @@
-import { nombreDe } from '../ordenacion-simple/modelo.js';
+import { nombreDe } from '../../_comun/ordenacion.js';
 
 const W = 46;
 const H = 42;

@@ -1,5 +1,5 @@
 import { definir, lista, opcion } from '../../../nucleo/definir.js';
-import { MAXIMO } from '../ordenacion-simple/modelo.js';
+import { MAXIMO } from '../../_comun/ordenacion.js';
 import { Shell } from './modelo.js';
 import { dibujarFila, dibujarColumnas } from './dibujo.js';
 import textos from './textos.js';

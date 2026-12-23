@@ -1,5 +1,5 @@
 import { textosArbol } from '../../_comun/arbol.js';
-import { textosAvlAnotado } from '../estadisticas-orden/avl-anotado.js';
+import { textosAvlAnotado } from '../../_comun/avl-anotado.js';
 
 const LADO = { t: 'Estamos en {actual}, y el árbol se ordena por el inicio. ¿Por dónde sigue {valor}?', opciones: ['Por la izquierda', 'Por la derecha'] };
 const LADO_EMPATE = { ...LADO, t: '{valor} y {actual} empiezan a la vez. En ese caso va antes el que antes acaba. ¿Por dónde sigue {valor}?' };

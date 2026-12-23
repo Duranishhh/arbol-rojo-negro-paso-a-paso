@@ -1,8 +1,8 @@
 // Lo que comparten el trie y el trie comprimido: un árbol en el que cada rama
 // lleva letras y cada nodo es el texto que se lee al llegar a él desde la raíz.
 
-import { Modelo } from '../../../nucleo/modelo.js';
-import { texto } from '../../../nucleo/definir.js';
+import { Modelo } from '../../nucleo/modelo.js';
+import { texto } from '../../nucleo/definir.js';
 
 export const MAX_PALABRAS = 10;
 export const MAX_LETRAS = 8;

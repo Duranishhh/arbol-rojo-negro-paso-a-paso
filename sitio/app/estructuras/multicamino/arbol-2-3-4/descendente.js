@@ -1,4 +1,4 @@
-import { esHoja, nombre, numeradas, quitada } from '../arbol-2-3/multicamino.js';
+import { esHoja, nombre, numeradas, quitada } from '../../_comun/multicamino.js';
 import { Ascendente } from './modelo.js';
 
 /**

@@ -3,7 +3,7 @@
 // Un nodo es { id, v, izq, der }. Los operandos no tienen hijos. El cambio de
 // signo se escribe ~ y tiene un solo hijo, el derecho.
 
-import { operar, escribir } from '../../pilas/expresiones/lectura.js';
+import { operar, escribir } from '../../_comun/expresiones.js';
 
 /** Símbolos que caben en la cinta. */
 export const MAXIMO = 15;

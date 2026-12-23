@@ -1,7 +1,7 @@
 import { definir, texto } from '../../../nucleo/definir.js';
 import { Postfija, Conversion, Calculo } from './modelo.js';
 import { dibujarPostfija, dibujarConversion, dibujarCalculo } from './dibujo.js';
-import { esNumero, esSigno, prioridad } from './lectura.js';
+import { esNumero, esSigno, prioridad } from '../../_comun/expresiones.js';
 import { inventarPostfija, inventarInfija } from './inventar.js';
 import textos from './textos.js';
 import guia from './guia.js';

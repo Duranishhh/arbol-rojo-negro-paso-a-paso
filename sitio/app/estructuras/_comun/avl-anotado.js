@@ -5,8 +5,8 @@
 // La nota de un nodo sale de él mismo y de las de sus dos hijos. Por eso basta con
 // rehacerla en el camino que ha cambiado y en los dos nodos de cada giro.
 
-import { ArbolBusqueda } from '../../_comun/arbol.js';
-import { mostrar } from '../../../nucleo/textos.js';
+import { ArbolBusqueda } from './arbol.js';
+import { mostrar } from '../../nucleo/textos.js';
 
 const NOMBRE = { izq: 'izquierda', der: 'derecha' };
 

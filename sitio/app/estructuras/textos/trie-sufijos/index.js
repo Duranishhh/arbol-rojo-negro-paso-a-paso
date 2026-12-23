@@ -1,5 +1,5 @@
 import { definir, texto } from '../../../nucleo/definir.js';
-import { leer } from '../trie/palabras.js';
+import { leer } from '../../_comun/palabras.js';
 import { TrieDeSufijos, textoDe } from './modelo.js';
 import { dibujar } from './dibujo.js';
 import textos from './textos.js';

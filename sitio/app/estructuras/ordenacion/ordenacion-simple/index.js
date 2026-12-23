@@ -1,5 +1,6 @@
 import { definir, lista, opcion } from '../../../nucleo/definir.js';
-import { Insercion, Seleccion, Burbuja, MAXIMO } from './modelo.js';
+import { MAXIMO } from '../../_comun/ordenacion.js';
+import { Insercion, Seleccion, Burbuja } from './modelo.js';
 import { dibujarInsercion, dibujarSeleccion, dibujarBurbuja } from './dibujo.js';
 import textos from './textos.js';
 import guia from './guia.js';

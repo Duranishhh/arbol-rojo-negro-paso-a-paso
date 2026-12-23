@@ -1,5 +1,5 @@
 import { Modelo } from '../../../nucleo/modelo.js';
-import { separar, esNumero, esSigno, prioridad, alturaPostfija, alturasInfija, operar, escribir, enLinea, trasUnSigno } from './lectura.js';
+import { separar, esNumero, esSigno, prioridad, alturaPostfija, alturasInfija, operar, escribir, enLinea, trasUnSigno } from '../../_comun/expresiones.js';
 
 export const MAXIMO = 15;
 /** Lo más lejos de cero que puede quedar un resultado: más allá no cabe en su casilla. */

@@ -1,5 +1,5 @@
 import { Modelo } from '../../../nucleo/modelo.js';
-import { MAX_PALABRAS, compararLetras, entreComillas, leer } from '../trie/palabras.js';
+import { MAX_PALABRAS, compararLetras, entreComillas, leer } from '../../_comun/palabras.js';
 
 /** Las tres salidas de cada nodo, en orden alfabético. */
 export const SALIDAS = ['menor', 'igual', 'mayor'];

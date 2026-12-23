@@ -1,4 +1,4 @@
-import { ArbolDePalabras, entreComillas } from './palabras.js';
+import { ArbolDePalabras, entreComillas } from '../../_comun/palabras.js';
 
 /** Trie: cada rama lleva una sola letra. */
 export class Trie extends ArbolDePalabras {

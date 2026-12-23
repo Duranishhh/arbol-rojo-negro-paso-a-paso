@@ -1,4 +1,4 @@
-import { nombreDe } from '../ordenacion-simple/modelo.js';
+import { nombreDe } from '../../_comun/ordenacion.js';
 import { dibujarBarras, posicionX, ANCHO } from '../ordenacion-simple/dibujo.js';
 import { letraDe } from './modelo.js';
 

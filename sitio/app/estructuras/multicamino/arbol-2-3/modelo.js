@@ -1,4 +1,4 @@
-import { Multicamino, esHoja, nombre, numeradas, quitada } from './multicamino.js';
+import { Multicamino, esHoja, nombre, numeradas, quitada } from '../../_comun/multicamino.js';
 
 export const MAXIMO_CLAVES = 24;
 

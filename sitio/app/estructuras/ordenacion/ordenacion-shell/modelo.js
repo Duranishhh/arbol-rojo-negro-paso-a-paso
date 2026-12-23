@@ -1,4 +1,4 @@
-import { Ordenacion } from '../ordenacion-simple/modelo.js';
+import { Ordenacion } from '../../_comun/ordenacion.js';
 import { enumerar } from '../../../nucleo/textos.js';
 
 export const letraDe = grupo => 'ABCDEFGHIJ'[grupo];

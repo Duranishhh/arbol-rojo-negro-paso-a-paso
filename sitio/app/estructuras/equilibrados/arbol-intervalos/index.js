@@ -1,5 +1,5 @@
 import { definir, texto } from '../../../nucleo/definir.js';
-import { cadaNodo, reglaEquilibrio } from '../estadisticas-orden/avl-anotado.js';
+import { cadaNodo, reglaEquilibrio } from '../../_comun/avl-anotado.js';
 import { ArbolIntervalos, comparar, FINAL, MAXIMO } from './modelo.js';
 import { dibujarAlLado, dibujarDebajo } from './dibujo.js';
 import textos from './textos.js';

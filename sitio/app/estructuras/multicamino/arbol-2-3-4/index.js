@@ -1,5 +1,5 @@
 import { definir, numero, presente } from '../../../nucleo/definir.js';
-import { reglaClaves, reglaHojas, reglaOrden } from '../arbol-2-3/multicamino.js';
+import { reglaClaves, reglaHojas, reglaOrden } from '../../_comun/multicamino.js';
 import { Ascendente, MAXIMO_CLAVES } from './modelo.js';
 import { Descendente } from './descendente.js';
 import { dibujar, dibujarConRojoNegro } from './dibujo.js';

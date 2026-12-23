@@ -1,5 +1,5 @@
 import { definir, opcion } from '../../../nucleo/definir.js';
-import { campoCasilla, elegirMapa, operacionGenerar, operacionMover } from './rejilla.js';
+import { campoCasilla, elegirMapa, operacionGenerar, operacionMover } from '../../_comun/rejilla.js';
 import { COLUMNAS, DIBUJOS, FILAS, MAPAS } from './mapas.js';
 import { Anchura } from './modelo.js';
 import { Profundidad } from './modelo-profundidad.js';

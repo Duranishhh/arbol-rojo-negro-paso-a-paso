@@ -1,4 +1,4 @@
-import { Rejilla, elegirCasilla, nombres } from '../laberinto/rejilla.js';
+import { Rejilla, elegirCasilla, nombres } from '../../_comun/rejilla.js';
 import { MAPAS } from './mapas.js';
 
 /** Lo que cuesta entrar en una casilla. */

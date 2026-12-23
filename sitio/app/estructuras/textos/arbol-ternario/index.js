@@ -1,5 +1,5 @@
 import { definir } from '../../../nucleo/definir.js';
-import { MAX_PALABRAS, compararLetras, insertar, palabraNueva, palabraPresente, prefijo, marcasJustas } from '../trie/palabras.js';
+import { MAX_PALABRAS, compararLetras, insertar, palabraNueva, palabraPresente, prefijo, marcasJustas } from '../../_comun/palabras.js';
 import { ArbolTernario, SALIDAS } from './modelo.js';
 import { dibujar, dibujarDePie } from './dibujo.js';
 import textos from './textos.js';

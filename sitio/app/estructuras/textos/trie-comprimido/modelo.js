@@ -1,4 +1,4 @@
-import { ArbolDePalabras, entreComillas, leer } from '../trie/palabras.js';
+import { ArbolDePalabras, entreComillas, leer } from '../../_comun/palabras.js';
 
 // Los cuatro finales posibles al seguir una palabra. Son también el orden de las
 // opciones cuando se pregunta qué va a pasar.

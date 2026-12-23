@@ -1,5 +1,5 @@
 import { definir } from '../../../nucleo/definir.js';
-import { MAX_PALABRAS, insertar, palabraNueva, palabraPresente, prefijo, ramasDistintas, marcasJustas } from '../trie/palabras.js';
+import { MAX_PALABRAS, insertar, palabraNueva, palabraPresente, prefijo, ramasDistintas, marcasJustas } from '../../_comun/palabras.js';
 import { TrieComprimido } from './modelo.js';
 import { dibujar } from './dibujo.js';
 import textos from './textos.js';

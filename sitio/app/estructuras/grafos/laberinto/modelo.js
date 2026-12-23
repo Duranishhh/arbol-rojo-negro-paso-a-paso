@@ -1,4 +1,4 @@
-import { LADOS, Rejilla, nombres } from './rejilla.js';
+import { LADOS, Rejilla, nombres } from '../../_comun/rejilla.js';
 import { MAPAS } from './mapas.js';
 
 // Hasta esta distancia la onda se cuenta de una en una. Después, de tres en tres.

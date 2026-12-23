@@ -1,5 +1,5 @@
 import { MAXIMO } from '../../_comun/arbol.js';
-import { AvlAnotado } from './avl-anotado.js';
+import { AvlAnotado } from '../../_comun/avl-anotado.js';
 
 /** Cuántos nodos hay en una rama, según lo que tiene anotado el primero. */
 const tamano = n => (n ? n.nota : 0);

@@ -1,5 +1,5 @@
 import { textosArbol } from '../../_comun/arbol.js';
-import { textosAvlAnotado } from './avl-anotado.js';
+import { textosAvlAnotado } from '../../_comun/avl-anotado.js';
 
 const DONDE = {
 	t: 'Miramos {nodo}. Dentro de su rama buscamos el puesto {k}. ¿Dónde está?',

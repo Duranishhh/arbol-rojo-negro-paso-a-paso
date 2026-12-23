@@ -1,4 +1,4 @@
-import { textosDePalabras } from '../trie/palabras.js';
+import { textosDePalabras } from '../../_comun/palabras.js';
 
 const COMPARAR = {
 	t: 'Estamos en {nodo} y queda por leer {resto}. ¿Qué rama encontramos?',

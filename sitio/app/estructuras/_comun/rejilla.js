@@ -2,8 +2,8 @@
 // Es un grafo que no se guarda: las aristas se calculan mirando alrededor.
 // También lo usa A*.
 
-import { Modelo } from '../../../nucleo/modelo.js';
-import { elemento, opcion } from '../../../nucleo/definir.js';
+import { Modelo } from '../../nucleo/modelo.js';
+import { elemento, opcion } from '../../nucleo/definir.js';
 
 /** El orden en que se mira alrededor de una casilla. */
 export const LADOS = [

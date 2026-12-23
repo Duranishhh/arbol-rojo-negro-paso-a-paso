@@ -1,5 +1,5 @@
 import { Modelo } from '../../../nucleo/modelo.js';
-import { compararLetras, entreComillas, leer } from '../trie/palabras.js';
+import { compararLetras, entreComillas, leer } from '../../_comun/palabras.js';
 
 /** Señala dónde acaba el texto. Va antes que cualquier letra del alfabeto. */
 export const MARCA = '$';

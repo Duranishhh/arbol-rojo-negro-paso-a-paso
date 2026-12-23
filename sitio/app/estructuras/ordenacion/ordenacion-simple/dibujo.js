@@ -1,4 +1,4 @@
-import { nombreDe } from './modelo.js';
+import { nombreDe } from '../../_comun/ordenacion.js';
 
 export const ANCHO = 56;
 const ALTO_MAYOR = 150;

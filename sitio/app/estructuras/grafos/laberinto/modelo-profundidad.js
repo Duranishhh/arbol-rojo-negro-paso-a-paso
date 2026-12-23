@@ -1,4 +1,4 @@
-import { LADOS, Rejilla, elegirCasilla, nombres } from './rejilla.js';
+import { LADOS, Rejilla, elegirCasilla, nombres } from '../../_comun/rejilla.js';
 import { MAPAS } from './mapas.js';
 
 /** Recorrido en profundidad sobre el plano: un pasillo hasta el fondo y, si falla, atrás. */

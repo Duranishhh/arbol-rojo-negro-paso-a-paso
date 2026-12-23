@@ -1,5 +1,5 @@
 import { mostrar } from '../../../nucleo/textos.js';
-import { nombreDe } from '../ordenacion-simple/modelo.js';
+import { nombreDe } from '../../_comun/ordenacion.js';
 
 const ANCHO = 56;
 const BARRA = 36;

@@ -1,4 +1,4 @@
-import { textosDePalabras } from './palabras.js';
+import { textosDePalabras } from '../../_comun/palabras.js';
 
 const HAY_RAMA = { t: 'Estamos en {nodo} y toca la {letra}. ¿Se puede seguir?', opciones: ['Sí, hay una rama con esa letra', 'No, falta esa rama'] };
 const CREAR = { t: 'Estamos en {nodo} y toca la {letra}. ¿Qué hacemos?', opciones: ['Seguir por la rama que ya existe', 'Crear una rama nueva'] };

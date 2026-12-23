@@ -1,4 +1,4 @@
-import { textosGenerar, textosMover } from './rejilla.js';
+import { textosGenerar, textosMover } from '../../_comun/rejilla.js';
 
 const SALE = { t: 'Le toca salir a {actual}, la del frente. ¿A cuántas casillas les pondrá número?', opciones: ['A ninguna', 'A una', 'A dos', 'A tres'] };
 const ESQUINA = { t: '{actual} y {vecina} solo se tocan por una esquina, entre dos muros. ¿Pasará por ahí la pintura?', opciones: ['Sí, pasa por la esquina', 'No, por ahí no pasa'] };

@@ -1,5 +1,5 @@
 import { alturaDe, corrienteCon } from './corriente.js';
-import { esHoja } from './multicamino.js';
+import { esHoja } from '../../_comun/multicamino.js';
 
 const NIVEL = 92;
 
