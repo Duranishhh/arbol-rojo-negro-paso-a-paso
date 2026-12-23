@@ -278,7 +278,7 @@ export const FAMILIAS = [
 				alias: ['bucket hashing', 'overflow area', 'zona de desbordamiento']
 			},
 			{
-				id: 'hash-robin-hood', titulo: 'Hash Robin Hood', nivel: 3, antes: ['hash-abierto'], pendiente: true,
+				id: 'hash-robin-hood', titulo: 'Hash Robin Hood', nivel: 3, antes: ['hash-abierto'],
 				resumen: 'Quien está lejos de casa le quita el sitio a quien está cerca.',
 				alias: ['robin hood hashing']
 			},
