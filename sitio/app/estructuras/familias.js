@@ -509,7 +509,7 @@ export const FAMILIAS = [
 				alias: ['scapegoat tree']
 			},
 			{
-				id: 'arbol-peso', titulo: 'Árbol equilibrado por peso', nivel: 3, antes: ['avl'], pendiente: true,
+				id: 'arbol-peso', titulo: 'Árbol equilibrado por peso', nivel: 3, antes: ['avl'],
 				resumen: 'Cuenta nodos en vez de niveles.',
 				alias: ['weight-balanced tree', 'BB alpha']
 			},
