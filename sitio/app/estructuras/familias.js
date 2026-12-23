@@ -923,7 +923,7 @@ export const FAMILIAS = [
 		resumen: 'Versiones, integridad y memoria.',
 		estructuras: [
 			{
-				id: 'lista-persistente', titulo: 'Lista persistente', nivel: 2, antes: ['lista-simple', 'pila'], pendiente: true,
+				id: 'lista-persistente', titulo: 'Lista persistente', nivel: 2, antes: ['lista-simple', 'pila'],
 				resumen: 'Cambiarla crea otra versión sin copiarla entera.',
 				alias: ['persistent list', 'immutable', 'inmutable']
 			},
