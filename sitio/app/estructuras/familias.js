@@ -494,7 +494,7 @@ export const FAMILIAS = [
 				alias: ['treap', 'árbol montículo aleatorio']
 			},
 			{
-				id: 'rojo-negro-izquierdo', titulo: 'Rojo-negro inclinado', nivel: 3, antes: ['rojo-negro', 'arbol-2-3'], pendiente: true,
+				id: 'rojo-negro-izquierdo', titulo: 'Rojo-negro inclinado', nivel: 3, antes: ['rojo-negro', 'arbol-2-3'],
 				resumen: 'Los rojos, solo a la izquierda: menos casos.',
 				alias: ['LLRB', 'left-leaning red-black']
 			},
