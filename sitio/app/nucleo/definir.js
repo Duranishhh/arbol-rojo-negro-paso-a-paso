@@ -84,7 +84,8 @@ const resolver = (v, m) => (typeof v === 'function' ? v(m) : v);
 
 /** Lee lo escrito en un campo. Devuelve { valor } o { error } con cómo arreglarlo. */
 export function leerCampo(campo, escrito, modelo) {
-	const crudo = String(escrito ?? '').trim();
+	// Con espacios: true, los espacios del principio y del final cuentan.
+	const crudo = campo.espacios ? String(escrito ?? '') : String(escrito ?? '').trim();
 	if (campo.tipo === 'numero') {
 		const n = Number(crudo.replace(',', '.').replace('−', '-'));
 		const [min, max] = [resolver(campo.min, modelo), resolver(campo.max, modelo)];

@@ -42,7 +42,12 @@ export class Sesion {
 		for (const [nombre, a] of Object.entries(this.variante.ajustes || {})) {
 			this.ajustes[nombre] = this.ajustes[nombre] ?? a.inicial;
 		}
+		// En una pantalla estrecha, la vista que mejor cabe, si el alumno no eligió otra.
+		if (this.ajustes.estrecho && this.variante.vistaMovil && !this.elegidos.vista) {
+			this.ajustes.vista = this.variante.vistaMovil;
+		}
 		this.modelo = new this.variante.modelo();
+		this.modelo.parametros = { ...this.parametros };
 		this.modelo.crear(this.parametros);
 		this.modelo.cuenta = {};
 		this.historial = [];
@@ -151,7 +156,7 @@ export class Sesion {
 				const r = regla.revisar(this.modelo);
 				return r === true ? { cumple: true } : { cumple: false, culpables: Array.isArray(r) ? r.map(idDe) : [] };
 			}),
-			descripcion: this.modelo.describir()
+			descripcion: this.modelo.describir().replace(/(^|[\s(,:])-(?=\d)/g, '$1−')
 		};
 	}
 

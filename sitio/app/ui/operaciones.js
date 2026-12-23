@@ -45,7 +45,10 @@ export class Operaciones {
 
 	campoCompartido(ops) {
 		const candidatos = ops.flatMap(([, op]) => (op.campos?.length === 1 && ['numero', 'texto'].includes(op.campos[0].tipo) ? op.campos : []));
-		return candidatos.find(c => c.nombre === 'valor') || candidatos.find(c => candidatos.filter(o => o.nombre === c.nombre).length > 1) || null;
+		// Sale a la barra si lo usa la operación principal o lo comparten varias.
+		const deLaPrincipal = ops.find(([, op]) => op.principal)?.[1].campos || [];
+		const util = c => deLaPrincipal.some(o => o.nombre === c.nombre) || candidatos.filter(o => o.nombre === c.nombre).length > 1;
+		return candidatos.find(c => c.nombre === 'valor' && util(c)) || candidatos.find(util) || null;
 	}
 
 	soloCompartido(op) {
@@ -84,7 +87,10 @@ export class Operaciones {
 			if (campo.tipo === 'opcion' || campo.tipo === 'elemento') {
 				control = h('select.campo', { name: campo.nombre }, opcionesDe(campo, m).map(([v, rotulo]) => h('option', { value: String(v) }, rotulo)));
 				// Dos elementos seguidos no salen iguales: unir A con A no tiene sentido.
-				if (campo.tipo === 'elemento' && control.options.length > 0) {
+				if (campo.nombre in juntos) {
+					control.value = String(juntos[campo.nombre]);
+				}
+				else if (campo.tipo === 'elemento' && control.options.length > 0) {
 					control.selectedIndex = Math.min(elementos++, control.options.length - 1);
 				}
 			}

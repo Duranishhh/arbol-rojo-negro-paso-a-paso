@@ -167,21 +167,27 @@ export class Laboratorio {
 		this.pregunta = proximo;
 		this.pausar();
 		const opciones = (pregunta.opciones || proximo.respuesta.opciones).map((o, i) => h('button.boton', { type: 'button', onclick: () => this.responder(i) }, conFichas(trocear(o, proximo.datos))));
+		// Con tres o más opciones se barajan, para que la buena no esté siempre en el mismo sitio.
+		this.ordenOpciones = opciones.map((_, i) => i);
+		if (opciones.length > 2) {
+			barajar(this.ordenOpciones);
+		}
 		this.tarjeta.replaceChildren(
 			h('p.pregunta-texto', {}, h('strong', {}, '¿Qué pasará ahora? '), conFichas(trocear(pregunta.t, proximo.datos), id => this.escena.resaltar(id))),
-			h('div.pregunta-opciones', {}, opciones),
+			h('div.pregunta-opciones', {}, this.ordenOpciones.map(i => opciones[i])),
 			h('p.pregunta-respuesta', { role: 'status', hidden: true })
 		);
 		this.tarjeta.hidden = false;
 		this.subtitulo.classList.add('preguntando');
-		opciones[0].focus({ preventScroll: true });
+		opciones[this.ordenOpciones[0]].focus({ preventScroll: true });
 		this.pintarReproduccion();
 	}
 
 	responder(i) {
 		const { respuesta, clave, datos } = this.pregunta;
 		const correcta = typeof respuesta === 'object' ? respuesta.correcta : respuesta;
-		const botones = [...this.tarjeta.querySelectorAll('.pregunta-opciones button')];
+		const pintados = [...this.tarjeta.querySelectorAll('.pregunta-opciones button')];
+		const botones = this.ordenOpciones.map((_, k) => pintados[this.ordenOpciones.indexOf(k)]);
 		const bien = i === correcta;
 		if (!this.yaFallo) {
 			this.aciertos.total++;
@@ -378,3 +384,11 @@ export class Laboratorio {
 }
 
 const espera = ms => new Promise(listo => setTimeout(listo, ms));
+
+/** Desordena sin preferir ningún orden (Fisher-Yates). */
+function barajar(lista) {
+	for (let i = lista.length - 1; i > 0; i--) {
+		const j = Math.floor(Math.random() * (i + 1));
+		[lista[i], lista[j]] = [lista[j], lista[i]];
+	}
+}

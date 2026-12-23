@@ -36,9 +36,8 @@ async function montar() {
 		laboratorio.pausar();
 		laboratorio.cerrarPregunta();
 		sesion.empezar(sesion.idVariante, escenario.parametros || {});
-		const ajustes = { ...vistaInicial(), ...escenario.ajustes };
-		if (Object.keys(ajustes).length > 0) {
-			sesion.ajustar(ajustes);
+		if (escenario.ajustes) {
+			sesion.ajustar(escenario.ajustes);
 		}
 		const preparar = escenario.preparar || [];
 		sesion.ejecutarVarias([...preparar, ...escenario.mostrar], preparar.length);
@@ -57,12 +56,6 @@ async function montar() {
 		reto: r => cargar({ parametros: r.parametros, preparar: r.preparar || [], mostrar: [] }),
 		solucion: r => cargar({ parametros: r.parametros, preparar: r.preparar, mostrar: r.solucion })
 	});
-
-	/** En pantallas estrechas, la vista que mejor cabe, si el alumno no eligió otra. */
-	function vistaInicial() {
-		const { vistaMovil } = sesion.variante;
-		return vistaMovil && !sesion.elegidos.vista && innerWidth < 720 ? { vista: vistaMovil } : {};
-	}
 
 	const variantes = Object.values(estructura.variantes);
 	const selector = variantes.length > 1 && h('div.variantes', { role: 'radiogroup', 'aria-label': 'Variante' }, variantes.map(v =>
@@ -93,10 +86,20 @@ async function montar() {
 			v.vistas && h('label.opcion', {}, h('span', {}, 'Vista'), h('select.campo', { onchange: e => sesion.elegir({ vista: e.target.value }) },
 				Object.entries(v.vistas).map(([id, vista]) => h('option', { value: id, selected: (sesion.ajustes.vista || Object.keys(v.vistas)[0]) === id }, vista.titulo)))),
 			...Object.entries(v.ajustes || {}).map(([nombre, a]) => h('label.opcion.casilla-opcion', {},
-				h('input', { type: 'checkbox', checked: Boolean(sesion.ajustes[nombre]), onchange: e => sesion.elegir({ [nombre]: e.target.checked }) }), h('span', {}, a.titulo))),
-			botonIcono('enlace', 'Copiar un enlace a este punto', e => compartir(e.currentTarget))
+				h('input', { type: 'checkbox', checked: Boolean(sesion.ajustes[nombre]), onchange: e => sesion.elegir({ [nombre]: e.target.checked }) }), h('span', {}, a.titulo)))
 		].filter(Boolean));
+		opciones.hidden = opciones.children.length === 0;
 	}
+
+	// La cabecera sigue a la sesión, la cambie quien la cambie.
+	let puesto = '';
+	sesion.alCambiar(() => {
+		const ahora = JSON.stringify([sesion.idVariante, sesion.parametros, sesion.ajustes.vista, sesion.ajustes.nulos]);
+		if (ahora !== puesto) {
+			puesto = ahora;
+			pintarOpciones();
+		}
+	});
 
 	async function compartir(boton) {
 		const url = new URL(direccion(ficha.id, sesion.idVariante), location.href);
@@ -123,7 +126,7 @@ async function montar() {
 	const [anterior, siguiente] = vecinas(ficha.id);
 	principal.append(
 		h('div.titular', {},
-			h('div', {}, h('h1', {}, ficha.titulo), h('p.resumen', {}, ficha.resumen, h(`span.nivel.nivel-${ficha.nivel}`, {}, NIVELES[ficha.nivel]))),
+			h('div', {}, h('h1', {}, ficha.titulo, botonIcono('enlace', 'Copiar un enlace a este punto', e => compartir(e.currentTarget))), h('p.resumen', {}, ficha.resumen, h(`span.nivel.nivel-${ficha.nivel}`, {}, NIVELES[ficha.nivel]))),
 			selector, opciones),
 		laboratorio.el, panel.el,
 		h('nav.vecinas', { 'aria-label': 'Seguir' },
