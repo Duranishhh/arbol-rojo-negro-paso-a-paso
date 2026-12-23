@@ -806,7 +806,7 @@ export const FAMILIAS = [
 				alias: ['connected components', 'islas']
 			},
 			{
-				id: 'ciclos', titulo: 'Detectar ciclos', nivel: 2, antes: ['profundidad'], pendiente: true,
+				id: 'ciclos', titulo: 'Detectar ciclos', nivel: 2, antes: ['profundidad'],
 				resumen: '¿Se puede volver al punto de partida?',
 				alias: ['cycle detection']
 			},
