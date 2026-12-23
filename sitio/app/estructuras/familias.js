@@ -447,7 +447,7 @@ export const FAMILIAS = [
 				alias: ['huffman coding', 'compresión', 'código']
 			},
 			{
-				id: 'arbol-enhebrado', titulo: 'Árbol enhebrado', nivel: 3, antes: ['recorridos'], pendiente: true,
+				id: 'arbol-enhebrado', titulo: 'Árbol enhebrado', nivel: 3, antes: ['recorridos'],
 				resumen: 'Los enlaces vacíos sirven de atajo.',
 				alias: ['threaded binary tree', 'hilvanado', 'morris']
 			},
