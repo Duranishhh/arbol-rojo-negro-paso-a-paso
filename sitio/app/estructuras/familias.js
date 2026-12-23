@@ -63,7 +63,7 @@ export const FAMILIAS = [
 				alias: ['bitset', 'bitmap', 'bit array', 'mapa de bits', 'conjunto de bits']
 			},
 			{
-				id: 'matriz-dispersa', titulo: 'Matriz dispersa', nivel: 2, antes: ['matriz'], pendiente: true,
+				id: 'matriz-dispersa', titulo: 'Matriz dispersa', nivel: 2, antes: ['matriz'],
 				resumen: 'Si casi todo es cero, solo se guarda lo demás.',
 				alias: ['sparse matrix', 'CSR', 'COO', 'listas cruzadas']
 			},
