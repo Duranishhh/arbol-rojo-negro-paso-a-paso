@@ -851,7 +851,7 @@ export const FAMILIAS = [
 				alias: ['negative weights', 'ciclo negativo']
 			},
 			{
-				id: 'floyd-warshall', titulo: 'Floyd-Warshall', nivel: 2, antes: ['matriz', 'grafo'], pendiente: true,
+				id: 'floyd-warshall', titulo: 'Floyd-Warshall', nivel: 2, antes: ['matriz', 'grafo'],
 				resumen: 'Todas las distancias a la vez, en una tabla.',
 				alias: ['all pairs shortest path']
 			},
