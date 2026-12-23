@@ -253,7 +253,7 @@ export const FAMILIAS = [
 		resumen: 'Un cálculo dice dónde está cada cosa.',
 		estructuras: [
 			{
-				id: 'funciones-hash', titulo: 'Funciones hash', nivel: 1, antes: ['arreglo'], pendiente: true,
+				id: 'funciones-hash', titulo: 'Funciones hash', nivel: 1, antes: ['arreglo'],
 				resumen: 'De una clave cualquiera a un número de casilla.',
 				alias: ['hash function', 'función de dispersión', 'módulo', 'direccionamiento directo']
 			},
