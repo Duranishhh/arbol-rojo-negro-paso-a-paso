@@ -541,7 +541,7 @@ export const FAMILIAS = [
 		resumen: 'Muchas claves por nodo y muy pocos niveles.',
 		estructuras: [
 			{
-				id: 'arbol-2-3', titulo: 'Árbol 2-3', nivel: 2, antes: ['abb'], pendiente: true,
+				id: 'arbol-2-3', titulo: 'Árbol 2-3', nivel: 2, antes: ['abb'],
 				resumen: 'Crece hacia arriba, así que nunca se tuerce.',
 				alias: ['2-3 tree']
 			},
