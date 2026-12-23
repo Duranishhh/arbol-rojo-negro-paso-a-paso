@@ -906,7 +906,7 @@ export const FAMILIAS = [
 				alias: ['eulerian path', 'Hierholzer', 'Fleury', 'Königsberg']
 			},
 			{
-				id: 'hamiltoniano', titulo: 'Ciclo hamiltoniano y viajante', nivel: 3, antes: ['recursion', 'grafo'], pendiente: true,
+				id: 'hamiltoniano', titulo: 'Ciclo hamiltoniano y viajante', nivel: 3, antes: ['recursion', 'grafo'],
 				resumen: 'Visitar todas las ciudades y volver.',
 				alias: ['TSP', 'travelling salesman', 'hamiltonian']
 			},
