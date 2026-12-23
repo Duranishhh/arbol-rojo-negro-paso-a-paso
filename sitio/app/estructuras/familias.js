@@ -340,7 +340,7 @@ export const FAMILIAS = [
 				alias: ['union-find', 'disjoint set', 'unir-buscar', 'compresión de caminos', 'DSU']
 			},
 			{
-				id: 'mapa-ordenado', titulo: 'Mapa con orden de llegada', nivel: 2, antes: ['hash-encadenado', 'lista-doble'], pendiente: true,
+				id: 'mapa-ordenado', titulo: 'Mapa con orden de llegada', nivel: 2, antes: ['hash-encadenado', 'lista-doble'],
 				resumen: 'Busca como un hash y recuerda quién llegó antes.',
 				alias: ['linked hash map', 'ordered dict', 'diccionario ordenado']
 			},
