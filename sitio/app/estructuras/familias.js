@@ -462,7 +462,7 @@ export const FAMILIAS = [
 				alias: ['DSW', 'Day-Stout-Warren', 'balanceo global']
 			},
 			{
-				id: 'abb-optimo', titulo: 'Árbol de búsqueda óptimo', nivel: 3, antes: ['abb', 'matriz'], pendiente: true,
+				id: 'abb-optimo', titulo: 'Árbol de búsqueda óptimo', nivel: 3, antes: ['abb', 'matriz'],
 				resumen: 'La mejor forma cuando se sabe qué se buscará más.',
 				alias: ['optimal BST', 'programación dinámica']
 			}
