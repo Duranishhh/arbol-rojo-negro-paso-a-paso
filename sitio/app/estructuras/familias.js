@@ -712,7 +712,7 @@ export const FAMILIAS = [
 				alias: ['binary indexed tree', 'BIT', 'árbol binario indexado']
 			},
 			{
-				id: 'segmentos', titulo: 'Árbol de segmentos', nivel: 2, antes: ['arbol-binario', 'sumas-prefijas'], pendiente: true,
+				id: 'segmentos', titulo: 'Árbol de segmentos', nivel: 2, antes: ['arbol-binario', 'sumas-prefijas'],
 				resumen: 'Cada nodo resume la mitad de su padre.',
 				alias: ['segment tree', 'lazy propagation', 'propagación perezosa']
 			},
