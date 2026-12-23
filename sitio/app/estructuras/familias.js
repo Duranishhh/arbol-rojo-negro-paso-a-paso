@@ -675,7 +675,7 @@ export const FAMILIAS = [
 				alias: ['suffix trie']
 			},
 			{
-				id: 'arbol-sufijos', titulo: 'Árbol de sufijos', nivel: 3, antes: ['trie-sufijos', 'trie-comprimido'], pendiente: true,
+				id: 'arbol-sufijos', titulo: 'Árbol de sufijos', nivel: 3, antes: ['trie-sufijos', 'trie-comprimido'],
 				resumen: 'El trie de sufijos, plegado.',
 				alias: ['suffix tree', 'Ukkonen']
 			},
