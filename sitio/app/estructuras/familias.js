@@ -345,7 +345,7 @@ export const FAMILIAS = [
 				alias: ['linked hash map', 'ordered dict', 'diccionario ordenado']
 			},
 			{
-				id: 'conjunto-disperso', titulo: 'Conjunto disperso', nivel: 3, antes: ['arreglo'], pendiente: true,
+				id: 'conjunto-disperso', titulo: 'Conjunto disperso', nivel: 3, antes: ['arreglo'],
 				resumen: 'Vaciarlo no cuesta nada.',
 				alias: ['sparse set']
 			},
