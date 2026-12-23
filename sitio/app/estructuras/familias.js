@@ -231,7 +231,7 @@ export const FAMILIAS = [
 				alias: ['merge sort', 'mergesort', 'mezcla']
 			},
 			{
-				id: 'ordenacion-rapida', titulo: 'Ordenación rápida', nivel: 2, antes: ['recursion', 'arreglo'], pendiente: true,
+				id: 'ordenacion-rapida', titulo: 'Ordenación rápida', nivel: 2, antes: ['recursion', 'arreglo'],
 				resumen: 'Un pivote separa los menores de los mayores.',
 				alias: ['quicksort', 'quick sort', 'partición', 'Lomuto', 'Hoare']
 			},
